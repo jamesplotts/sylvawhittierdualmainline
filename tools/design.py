@@ -3,47 +3,62 @@
 Design generator for Sylva/Whittier Dual Mainline (Data/Map.json).
 
 Stage 1: Sylva Depot to Paperboard Throat (~385 m, incl. 46.3 m wooden bridge).
-- Runs parallel 4.45 m south of the existing mainline from Sylva Depot's south siding
-  (No9a) straight east across a new parallel wooden bridge beside Srrh (flags=2),
-  parallel to S377, and curves into a new turnout on Stvw west of N1oo (and clear
-  of the sy-cross-road grade crossing).
-- Keeps Sqq3 (No9a -> Ngcv) as a built-in west crossover and stays clear of
-  Sylva Coal & Lumber (Sve0) and SylvaTie (sylvatie) on the north side of S377.
-- All Stage 1 new segments live in group "jamesplotts/swdm/stage1" so the
-  TrackConstructionMilestone can hide them until started, stake them for MOW
-  construction (including wooden bridge beams/abutments), and enable them in Sandbox.
+Stage 2: Sylva Depot to Dillsboro Depot (~1,958 m / 1.22 mi, incl. 27.6 m wooden bridge).
+- Leaves Sylva Depot's south siding (Nocr, deg 2 -> 3) straight west, keeping S5w1
+  (Nocr -> Nj2f) as a built-in east crossover.
+- Runs parallel 4.45 m south of the existing mainline past Scott Tie Plant and
+  CaptiveScottTie (both north of the main), crosses a new 27.6 m parallel wooden
+  bridge alongside Sa9y (flags=2), and ties into Nldf (deg 2 -> 3) at Dillsboro
+  Depot East, keeping S3wh (Nldf -> Navi) as a built-in west crossover.
+- Zero existing segments split in Stage 2!
 """
 import json, math, os
-from track import N, S, bez, length, min_radius, sample_at_dist, node_obj, check_frog
+from track import N, S, bez, length, min_radius, sample_at_dist, node_obj, tdir
 
 PREFIX = "jamesplotts/swdm/"
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Data", "Map.json")
 
 
-def offset_pt(p, h_deg, pitch_deg, south_m):
-    """Offset a point to the right (+south_m when heading east ~90 deg)."""
+def offset_pt(p, h_deg, pitch_deg, right_m):
+    """Offset a point to the right of heading h_deg (+right_m = south when heading ~90 deg east)."""
     h = math.radians(h_deg)
     rx, rz = math.cos(h), -math.sin(h)
-    return node_obj([p[0] + rx * south_m, p[1], p[2] + rz * south_m], h_deg, pitch_deg)
+    return node_obj([p[0] + rx * right_m, p[1], p[2] + rz * right_m], h_deg, pitch_deg)
 
 
-def offset_node(nid, south_m):
+def offset_node(nid, right_m):
     n = N[nid]
-    return offset_pt(n["position"], n["rotation"][1], n["rotation"][0], south_m)
+    return offset_pt(n["position"], n["rotation"][1], n["rotation"][0], right_m)
+
+
+def oriented_dir(nid, toward_nid):
+    """Unit 3D tangent of node nid pointing toward toward_nid, plus (yaw, pitch) in that direction."""
+    n = N[nid]
+    t = tdir(n["position"], n["rotation"], N[toward_nid]["position"])
+    yaw = math.degrees(math.atan2(t[0], t[2])) % 360.0
+    pitch = -math.degrees(math.atan2(t[1], math.hypot(t[0], t[2])))
+    return t, yaw, pitch
+
+
+def south_offset_westbound(nid, toward_west_nid, off_m=4.45):
+    """Offset node nid to the SOUTH/SE (left when traveling east->west toward toward_west_nid)."""
+    p = N[nid]["position"]
+    t, yaw, pitch = oriented_dir(nid, toward_west_nid)
+    L = math.hypot(t[0], t[2]) or 1.0
+    sx, sz = -t[2] / L, t[0] / L
+    return node_obj([p[0] + sx * off_m, p[1], p[2] + sz * off_m], yaw, pitch)
 
 
 def build_stage1():
     grp = PREFIX + "stage1"
     off = 4.45  # matches Sylva Depot siding spacing (No9a vs Nopo = 4.45 m)
 
-    # Parallel nodes 4.45 m south of existing mainline nodes
     n_tr2 = offset_node("Ntr2", off)
     n_br_w = offset_node("Nomx", off)
     n_br_e = offset_node("N11c", off)
     n_tan_e = offset_node("Ntbb", off)
 
-    # Sample Stvw (Ntbb -> N1oo, 113.93 m) for the east curve and tie-in switch.
-    # Place east switch at d=85 m (28.9 m west of N1oo, 10 m west of sy-cross-road).
+    # Place east switch on Stvw at d=85 m (28.9 m west of N1oo, 10 m west of sy-cross-road).
     stvw_pts = bez(N["Ntbb"], N["N1oo"], 400)
     p_c, h_c, pitch_c = sample_at_dist(stvw_pts, 30.0)
     n_curve = offset_pt(p_c, h_c, pitch_c, off)
@@ -60,8 +75,6 @@ def build_stage1():
         PREFIX + "s1-east-sw": n_east_sw,
     }
 
-    # Split Stvw at s1-east-sw, keeping the original Stvw id on the west half (both in sy-db
-    # so existing track stays intact before Stage 1 is started).
     segments = {
         "Stvw": {
             "a": "Ntbb",
@@ -73,7 +86,6 @@ def build_stage1():
             "b": "N1oo",
             "groupId": "sy-db",
         },
-        # Stage 1 new double-track segments (all in jamesplotts/swdm/stage1)
         PREFIX + "s1-west": {
             "a": "No9a",
             "b": PREFIX + "s1-tr2",
@@ -88,7 +100,7 @@ def build_stage1():
             "a": PREFIX + "s1-br-w",
             "b": PREFIX + "s1-br-e",
             "groupId": grp,
-            "flags": 2,  # TrackSegment.Flags.Bridge (wooden bridge -> requires bridge beams/wood & abutments)
+            "flags": 2,  # wooden bridge -> bridge wood/beams & abutments
         },
         PREFIX + "s1-mid": {
             "a": PREFIX + "s1-br-e",
@@ -108,17 +120,82 @@ def build_stage1():
     }
 
     groups = {
-        grp: {
-            "enabled": True,
-            "available": False,
-        }
+        grp: {"enabled": True, "available": False},
+    }
+    return groups, nodes, segments
+
+
+def build_stage2():
+    grp = PREFIX + "stage2"
+    off = 4.45
+
+    # Mainline nodes from Sylva Depot West (Nj2f) to Dillsboro approach (Nss3)
+    chain = [
+        "Nj2f", "N6hy", "Nrji", "Nscu", "Nqu3", "Ntky0mm38",
+        "Ns1w", "Ngm4", "N0in", "Nnwt", "Nul0", "N9hw", "Nss3", "Navi",
+    ]
+    node_names = [
+        "s2-nj2f", "s2-n6hy", "s2-nrji", "s2-nscu", "s2-nqu3", "s2-tie-w",
+        "s2-ns1w", "s2-ngm4", "s2-n0in", "s2-nnwt", "s2-br-e", "s2-br-w", "s2-nss3",
+    ]
+
+    nodes = {}
+    for i, name in enumerate(node_names):
+        nodes[PREFIX + name] = south_offset_westbound(chain[i], chain[i + 1], off)
+
+    # Intermediate curve node 30 m NE of Navi along Svj2 (offset 4.45 m SE) for a clean
+    # R=174 m turnout into Nldf (frog at 22.5 m, dy=+0.067 cm).
+    svj2_pts = bez(N["Navi"], N["Nss3"], 400)
+    p_m, h_m, pitch_m = sample_at_dist(svj2_pts, 30.0)
+    nodes[PREFIX + "s2-dill-curve"] = offset_pt(p_m, h_m, pitch_m, off)
+
+    segments = {
+        # East tie-in straight west off Nocr (Sylva Depot south siding; S5w1 stays as crossover)
+        PREFIX + "s2-east": {
+            "a": "Nocr",
+            "b": PREFIX + "s2-nj2f",
+            "groupId": grp,
+        },
+        PREFIX + "s2-01": {"a": PREFIX + "s2-nj2f", "b": PREFIX + "s2-n6hy", "groupId": grp},
+        PREFIX + "s2-02": {"a": PREFIX + "s2-n6hy", "b": PREFIX + "s2-nrji", "groupId": grp},
+        PREFIX + "s2-03": {"a": PREFIX + "s2-nrji", "b": PREFIX + "s2-nscu", "groupId": grp},
+        PREFIX + "s2-04": {"a": PREFIX + "s2-nscu", "b": PREFIX + "s2-nqu3", "groupId": grp},
+        PREFIX + "s2-05": {"a": PREFIX + "s2-nqu3", "b": PREFIX + "s2-tie-w", "groupId": grp},
+        PREFIX + "s2-06": {"a": PREFIX + "s2-tie-w", "b": PREFIX + "s2-ns1w", "groupId": grp},
+        PREFIX + "s2-07": {"a": PREFIX + "s2-ns1w", "b": PREFIX + "s2-ngm4", "groupId": grp},
+        PREFIX + "s2-08": {"a": PREFIX + "s2-ngm4", "b": PREFIX + "s2-n0in", "groupId": grp},
+        PREFIX + "s2-09": {"a": PREFIX + "s2-n0in", "b": PREFIX + "s2-nnwt", "groupId": grp},
+        PREFIX + "s2-10": {"a": PREFIX + "s2-nnwt", "b": PREFIX + "s2-br-e", "groupId": grp},
+        PREFIX + "s2-bridge": {
+            "a": PREFIX + "s2-br-e",
+            "b": PREFIX + "s2-br-w",
+            "groupId": grp,
+            "flags": 2,  # 27.6 m parallel wooden bridge alongside Sa9y
+        },
+        PREFIX + "s2-11": {"a": PREFIX + "s2-br-w", "b": PREFIX + "s2-nss3", "groupId": grp},
+        PREFIX + "s2-12": {"a": PREFIX + "s2-nss3", "b": PREFIX + "s2-dill-curve", "groupId": grp},
+        # West tie-in into Nldf (Dillsboro Depot east; S3wh stays as crossover to Navi/siding)
+        PREFIX + "s2-west": {
+            "a": PREFIX + "s2-dill-curve",
+            "b": "Nldf",
+            "groupId": grp,
+        },
     }
 
+    groups = {
+        grp: {"enabled": True, "available": False},
+    }
     return groups, nodes, segments
 
 
 def main():
-    groups, nodes, segments = build_stage1()
+    groups, nodes, segments = {}, {}, {}
+    for builder in (build_stage1, build_stage2):
+        g, n, s = builder()
+        groups.update(g)
+        nodes.update(n)
+        segments.update(s)
+
     out = {
         "graph": {
             "groups": groups,
@@ -132,10 +209,9 @@ def main():
         json.dump(out, f, indent=2)
         f.write("\n")
 
-    # Print summary metrics
     allN = dict(N)
     allN.update(nodes)
-    total_s1 = 0.0
+    totals = {}
     print("=== Generated Data/Map.json ===")
     for sid, s in segments.items():
         pts = bez(allN[s["a"]], allN[s["b"]], 120)
@@ -143,11 +219,14 @@ def main():
         R = min_radius(pts)
         dy = allN[s["b"]]["position"][1] - allN[s["a"]]["position"][1]
         grade = 100.0 * abs(dy) / L if L > 0 else 0.0
-        if s["groupId"] == PREFIX + "stage1":
-            total_s1 += L
+        gid = s["groupId"]
+        totals[gid] = totals.get(gid, 0.0) + L
         flg = f" flags={s['flags']}" if "flags" in s else ""
-        print(f"  {sid:32s} len={L:6.2f}m  minR={R:8.1f}m  grade={grade:.2f}%  grp={s['groupId']}{flg}")
-    print(f"Total Stage 1 construction length: {total_s1:.2f} m ({total_s1 / 1609.344:.3f} mi)")
+        print(f"  {sid:32s} len={L:6.2f}m  minR={R:10.1f}m  grade={grade:.2f}%  grp={gid}{flg}")
+    print("\n=== Stage Totals ===")
+    for gid, tot in sorted(totals.items()):
+        if gid.startswith(PREFIX):
+            print(f"  {gid:28s}: {tot:7.2f} m ({tot / 1609.344:.3f} mi)")
 
 
 if __name__ == "__main__":

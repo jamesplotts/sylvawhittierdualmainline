@@ -3,8 +3,8 @@
 Standalone verification of Data/Map.json for Sylva/Whittier Dual Mainline:
 - Validates graph integrity (all segment node refs exist, all touched node degrees in 1..3)
 - Checks 3D frog intersections (< 2.0 cm vertical error) on all new/affected switches
-- Verifies clearances against Sylva Coal & Lumber (Sve0) and SylvaTie (if present)
-- Verifies bridge flags on bridge segments
+- Verifies bridge flags on wooden bridge segments
+- Verifies clearances against Sylva Coal & Lumber (Sve0), SylvaTie, and CaptiveScottTie
 """
 import json, math, os, sys
 from track import N, S, bez, length, min_radius, check_frog
@@ -12,6 +12,7 @@ from track import N, S, bez, length, min_radius, check_frog
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_PATH = os.path.join(ROOT, "Data", "Map.json")
 SYLVATIE_PATH = "/home/jamesp/railroadermods/sylvatie/Data/Map.json"
+CST_PATH = "/home/jamesp/railroadermods/captivescotttie/Data/Map.json"
 P = "jamesplotts/swdm/"
 
 
@@ -44,7 +45,7 @@ def main():
         deg[sv["a"]] = deg.get(sv["a"], 0) + 1
         deg[sv["b"]] = deg.get(sv["b"], 0) + 1
 
-    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo"}
+    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi"}
     for nk in sorted(touched_nodes):
         if nk not in allN:
             continue
@@ -61,8 +62,12 @@ def main():
         return pts if s["a"] == sw else pts[::-1]
 
     switches = [
+        # Stage 1
         ("No9a", "Sqq3", P + "s1-west"),
         (P + "s1-east-sw", "Stvw", P + "s1-east"),
+        # Stage 2
+        ("Nocr", "S5w1", P + "s2-east"),
+        ("Nldf", "S3wh", P + "s2-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -74,28 +79,34 @@ def main():
             if abs(diff_cm) >= 2.0:
                 errors.append(f"Switch {sw}: frog vertical diff {diff_cm:.2f} cm >= 2.0 cm")
 
-    # 3. Verify wooden bridge flag
-    br = allS.get(P + "s1-bridge")
-    if not br or br.get("flags") != 2:
-        errors.append("s1-bridge missing flags=2 (wooden bridge)")
-    else:
-        print(f"BRDG OK  {P + 's1-bridge':32s}: flags=2 (wooden bridge)")
+    # 3. Verify wooden bridge flags
+    for bseg in (P + "s1-bridge", P + "s2-bridge"):
+        br = allS.get(bseg)
+        if not br or br.get("flags") != 2:
+            errors.append(f"{bseg} missing flags=2 (wooden bridge)")
+        else:
+            L = length(bez(allN[br["a"]], allN[br["b"]], 60))
+            print(f"BRDG OK  {bseg:32s}: flags=2 (wooden bridge, {L:.1f} m)")
 
-    # 4. Clearance check against Sve0 (Sylva Coal & Lumber) and SylvaTie
-    s1_segs = [k for k, v in mod["graph"]["segments"].items() if v.get("groupId") == P + "stage1"]
-    s1_pts = []
-    for sk in s1_segs:
-        s1_pts.extend(bez(allN[allS[sk]["a"]], allN[allS[sk]["b"]], 60))
+    # 4. Clearance checks vs Sve0, SylvaTie, and CaptiveScottTie
+    def stage_pts(grp):
+        pts = []
+        for sk, sv in mod["graph"]["segments"].items():
+            if sv.get("groupId") == grp:
+                pts.extend(bez(allN[sv["a"]], allN[sv["b"]], 60))
+        return pts
+
+    s1_pts = stage_pts(P + "stage1")
+    s2_pts = stage_pts(P + "stage2")
 
     sve0_pts = bez(allN[allS["Sve0"]["a"]], allN[allS["Sve0"]["b"]], 60)
     d_sve0 = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s1_pts for b in sve0_pts)
-    print(f"CLR  OK  {'vs Sve0 (Coal & Lumber)':32s}: min_dist={d_sve0:.2f} m")
+    print(f"CLR  OK  {'S1 vs Sve0 (Coal & Lumber)':32s}: min_dist={d_sve0:.2f} m")
     if d_sve0 < 4.0:
-        errors.append(f"Too close to Sve0: {d_sve0:.2f} m")
+        errors.append(f"Stage 1 too close to Sve0: {d_sve0:.2f} m")
 
     if os.path.exists(SYLVATIE_PATH):
         st = json.load(open(SYLVATIE_PATH))
-        # Check for node/segment ID clashes with SylvaTie
         node_clash = set(mod["graph"]["nodes"]) & set(st["graph"]["nodes"])
         seg_clash = set(mod["graph"]["segments"]) & set(st["graph"]["segments"])
         if node_clash:
@@ -108,9 +119,32 @@ def main():
             s = st["graph"]["segments"][tsid]
             tpts = bez(stN[s["a"]], stN[s["b"]], 60)
             d_t = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s1_pts for b in tpts)
-            print(f"CLR  OK  {'vs ' + tsid:32s}: min_dist={d_t:.2f} m")
+            print(f"CLR  OK  {'S1 vs ' + tsid.split('/')[-1]:32s}: min_dist={d_t:.2f} m")
             if d_t < 4.0:
-                errors.append(f"Too close to {tsid}: {d_t:.2f} m")
+                errors.append(f"Stage 1 too close to {tsid}: {d_t:.2f} m")
+
+    if os.path.exists(CST_PATH):
+        cst = json.load(open(CST_PATH))
+        node_clash = set(mod["graph"]["nodes"]) & set(cst["graph"]["nodes"])
+        seg_clash = set(mod["graph"]["segments"]) & set(cst["graph"]["segments"])
+        if node_clash:
+            errors.append(f"Node clash with CaptiveScottTie: {node_clash}")
+        if seg_clash:
+            errors.append(f"Segment clash with CaptiveScottTie: {seg_clash}")
+        cstN = dict(allN)
+        for k, v in cst["graph"]["nodes"].items():
+            if v is not None and "position" in v:
+                cstN[k] = v
+        min_cst = 1e9
+        for csid, s in cst["graph"]["segments"].items():
+            if s is None or s["a"] not in cstN or s["b"] not in cstN:
+                continue
+            cpts = bez(cstN[s["a"]], cstN[s["b"]], 30)
+            d_c = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s2_pts for b in cpts)
+            min_cst = min(min_cst, d_c)
+        print(f"CLR  OK  {'S2 vs CaptiveScottTie':32s}: min_dist={min_cst:.2f} m")
+        if min_cst < 4.0:
+            errors.append(f"Stage 2 too close to CaptiveScottTie: {min_cst:.2f} m")
 
     if errors:
         print("\nERRORS:")

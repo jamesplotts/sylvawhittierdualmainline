@@ -34,6 +34,16 @@ namespace SylvaWhittierDualMainline
                 Title = "Dual Mainline 1: Sylva Depot to Paperboard",
                 Description = "Survey and construct the first dual-mainline section east of Sylva Depot (~0.24 miles, including a parallel wooden bridge over Scott's Creek). Shifts the mainline onto Sylva Depot's south track while leaving the old north depot track parallel to the Paperboard throat. Stage your MoW train on the Sylva Depot siding to build east without blocking mainline traffic.",
                 Cost = 250
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage2",
+                FeatureId = "swdm-stage2",
+                TrackGroupId = "jamesplotts/swdm/stage2",
+                PrerequisiteId = "swdm-stage1",
+                Title = "Dual Mainline 2: Sylva Depot to Dillsboro",
+                Description = "Survey and construct the second dual-mainline section from Sylva Depot west past Scott Tie Plant to Dillsboro Depot (~1.25 miles, including a 27.6 m parallel wooden bridge east of Dillsboro). Extends straight west off Sylva Depot's south siding and ties into Dillsboro Depot's south track while keeping crossovers at both ends. Stage your MoW train on Sylva Depot's south siding or completed Stage 1 track to build west off the mainline.",
+                Cost = 500
             }
         };
     }

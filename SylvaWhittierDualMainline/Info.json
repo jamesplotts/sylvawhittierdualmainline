@@ -1,0 +1,14 @@
+{
+  "identifier": "jamesplotts/sylvawhittierdualmainline",
+  "version": "__VERSION__",
+  "name": "Sylva/Whittier Dual Mainline",
+  "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/sylvawhittierdualmainline",
+  "description": "Adds a staged dual-mainline expansion between Sylva and East Whittier Yard, built section by section as MOW track construction milestones. Stage 1 doubles the line between Sylva Depot and the Paperboard throat with a parallel wooden bridge.",
+  "assemblies": ["SylvaWhittierDualMainline.dll"],
+  "dependencies": {
+    "required": [
+      "rr/game >=0.6.0"
+    ]
+  }
+}

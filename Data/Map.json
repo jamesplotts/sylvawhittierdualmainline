@@ -1,0 +1,127 @@
+{
+  "graph": {
+    "groups": {
+      "jamesplotts/swdm/stage1": {
+        "enabled": true,
+        "available": false
+      }
+    },
+    "nodes": {
+      "jamesplotts/swdm/s1-tr2": {
+        "position": [
+          24733.7775,
+          620.597,
+          -939.6296
+        ],
+        "rotation": [
+          0.0,
+          89.2594,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s1-br-w": {
+        "position": [
+          24763.913,
+          620.75,
+          -939.2406
+        ],
+        "rotation": [
+          -0.1432,
+          89.2594,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s1-br-e": {
+        "position": [
+          24810.2122,
+          621.002,
+          -938.6176
+        ],
+        "rotation": [
+          -0.3114,
+          89.2549,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s1-tan-e": {
+        "position": [
+          24971.8759,
+          621.88,
+          -936.5336
+        ],
+        "rotation": [
+          -0.2542,
+          89.2594,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s1-curve": {
+        "position": [
+          25002.0563,
+          621.9765,
+          -935.6567
+        ],
+        "rotation": [
+          -0.1411,
+          86.7381,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s1-east-sw": {
+        "position": [
+          25055.9512,
+          622.1651,
+          -922.3727
+        ],
+        "rotation": [
+          -0.3269,
+          73.0923,
+          0.0
+        ]
+      }
+    },
+    "segments": {
+      "Stvw": {
+        "a": "Ntbb",
+        "b": "jamesplotts/swdm/s1-east-sw",
+        "groupId": "sy-db"
+      },
+      "jamesplotts/swdm/stvw-east": {
+        "a": "jamesplotts/swdm/s1-east-sw",
+        "b": "N1oo",
+        "groupId": "sy-db"
+      },
+      "jamesplotts/swdm/s1-west": {
+        "a": "No9a",
+        "b": "jamesplotts/swdm/s1-tr2",
+        "groupId": "jamesplotts/swdm/stage1"
+      },
+      "jamesplotts/swdm/s1-br-approach": {
+        "a": "jamesplotts/swdm/s1-tr2",
+        "b": "jamesplotts/swdm/s1-br-w",
+        "groupId": "jamesplotts/swdm/stage1"
+      },
+      "jamesplotts/swdm/s1-bridge": {
+        "a": "jamesplotts/swdm/s1-br-w",
+        "b": "jamesplotts/swdm/s1-br-e",
+        "groupId": "jamesplotts/swdm/stage1",
+        "flags": 2
+      },
+      "jamesplotts/swdm/s1-mid": {
+        "a": "jamesplotts/swdm/s1-br-e",
+        "b": "jamesplotts/swdm/s1-tan-e",
+        "groupId": "jamesplotts/swdm/stage1"
+      },
+      "jamesplotts/swdm/s1-curve-seg": {
+        "a": "jamesplotts/swdm/s1-tan-e",
+        "b": "jamesplotts/swdm/s1-curve",
+        "groupId": "jamesplotts/swdm/stage1"
+      },
+      "jamesplotts/swdm/s1-east": {
+        "a": "jamesplotts/swdm/s1-curve",
+        "b": "jamesplotts/swdm/s1-east-sw",
+        "groupId": "jamesplotts/swdm/stage1"
+      }
+    }
+  }
+}

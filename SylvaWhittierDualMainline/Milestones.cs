@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Game.Progression;
+using HarmonyLib;
+using UnityEngine;
+
+namespace SylvaWhittierDualMainline
+{
+    internal sealed class StageDef
+    {
+        public string MilestoneId;
+        public string FeatureId;
+        public string TrackGroupId;
+        public string PrerequisiteId;
+        public string Title;
+        public string Description;
+        public int Cost;
+    }
+
+    internal static class StageCatalog
+    {
+        // Base game milestone "s1" = "East to Dillsboro & Sylva".
+        // Each subsequent dual-mainline stage chains onto the previous stage's MilestoneId.
+        public static readonly StageDef[] Stages =
+        {
+            new StageDef
+            {
+                MilestoneId = "swdm-stage1",
+                FeatureId = "swdm-stage1",
+                TrackGroupId = "jamesplotts/swdm/stage1",
+                PrerequisiteId = "s1",
+                Title = "Dual Mainline 1: Sylva Depot to Paperboard",
+                Description = "Survey and construct the first dual-mainline section east of Sylva Depot (~0.24 miles, including a parallel wooden bridge over Scott's Creek). Shifts the mainline onto Sylva Depot's south track while leaving the old north depot track parallel to the Paperboard throat. Stage your MoW train on the Sylva Depot siding to build east without blocking mainline traffic.",
+                Cost = 250
+            }
+        };
+    }
+
+    [HarmonyPatch(typeof(MapFeatureManager), "Awake")]
+    internal static class MapFeatureManagerAwakePatch
+    {
+        private static void Prefix(MapFeatureManager __instance)
+        {
+            if (__instance == null)
+            {
+                return;
+            }
+
+            var existing = new HashSet<string>(
+                __instance.GetComponentsInChildren<MapFeature>(true)
+                    .Where(f => f != null && !string.IsNullOrEmpty(f.identifier))
+                    .Select(f => f.identifier));
+
+            foreach (StageDef stage in StageCatalog.Stages)
+            {
+                if (existing.Contains(stage.FeatureId))
+                {
+                    continue;
+                }
+
+                var go = new GameObject("SWDM_Feature_" + stage.FeatureId);
+                go.transform.SetParent(__instance.transform, false);
+
+                var feature = go.AddComponent<MapFeature>();
+                feature.identifier = stage.FeatureId;
+                feature.displayName = stage.Title;
+                feature.description = stage.Description;
+                feature.defaultEnableInSandbox = true;
+                feature.prerequisites = Array.Empty<MapFeature>();
+                feature.trackGroupsEnableOnUnlock = new[] { stage.TrackGroupId };
+                feature.trackGroupsAvailableOnUnlock = new[] { stage.TrackGroupId };
+                feature.gameObjectsEnableOnUnlock = Array.Empty<GameObject>();
+                feature.mapObjectsEnableOnUnlock = Array.Empty<string>();
+                feature.areaIdsEnableOnUnlock = Array.Empty<string>();
+                feature.excludeIndustryIds = Array.Empty<string>();
+                feature.includeIndustryIds = Array.Empty<string>();
+                feature.includeIndustryComponentIds = Array.Empty<string>();
+
+                existing.Add(stage.FeatureId);
+                ModEntry.Log?.Info($"Registered MapFeature '{stage.FeatureId}' for track group '{stage.TrackGroupId}' (sandbox=true).");
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Progression), nameof(Progression.Configure))]
+    internal static class ProgressionConfigurePatch
+    {
+        private static readonly FieldInfo FieldIdentifier = AccessTools.Field(typeof(Milestone), "identifier");
+        private static readonly FieldInfo FieldTitle = AccessTools.Field(typeof(Milestone), "title");
+        private static readonly FieldInfo FieldDescription = AccessTools.Field(typeof(Milestone), "description");
+        private static readonly FieldInfo FieldCost = AccessTools.Field(typeof(Milestone), "cost");
+        private static readonly FieldInfo FieldPrerequisites = AccessTools.Field(typeof(Milestone), "prerequisites");
+
+        private static void Prefix(Progression __instance)
+        {
+            if (__instance == null)
+            {
+                return;
+            }
+
+            var manager = __instance.mapFeatureManager ?? MapFeatureManager.Shared;
+            if (manager == null)
+            {
+                ModEntry.Log?.Warning("MapFeatureManager not found when configuring Progression; skipping dual-mainline milestones.");
+                return;
+            }
+
+            var featuresById = manager.GetComponentsInChildren<MapFeature>(true)
+                .Where(f => f != null && !string.IsNullOrEmpty(f.identifier))
+                .GroupBy(f => f.identifier)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            var milestonesById = __instance.GetComponentsInChildren<Milestone>(true)
+                .Where(m => m != null && !string.IsNullOrEmpty(m.Identifier))
+                .GroupBy(m => m.Identifier)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            foreach (StageDef stage in StageCatalog.Stages)
+            {
+                if (milestonesById.ContainsKey(stage.MilestoneId))
+                {
+                    continue;
+                }
+
+                if (!featuresById.TryGetValue(stage.FeatureId, out var feature))
+                {
+                    ModEntry.Log?.Warning($"MapFeature '{stage.FeatureId}' missing; skipping milestone '{stage.MilestoneId}'.");
+                    continue;
+                }
+
+                var prereqs = new List<Milestone>();
+                if (!string.IsNullOrEmpty(stage.PrerequisiteId))
+                {
+                    if (milestonesById.TryGetValue(stage.PrerequisiteId, out var prereq))
+                    {
+                        prereqs.Add(prereq);
+                    }
+                    else
+                    {
+                        ModEntry.Log?.Warning($"Prerequisite milestone '{stage.PrerequisiteId}' not found for '{stage.MilestoneId}'.");
+                    }
+                }
+
+                var go = new GameObject("SWDM_Milestone_" + stage.MilestoneId);
+                go.transform.SetParent(__instance.transform, false);
+
+                var ms = go.AddComponent<TrackConstructionMilestone>();
+                FieldIdentifier.SetValue(ms, stage.MilestoneId);
+                FieldTitle.SetValue(ms, stage.Title);
+                FieldDescription.SetValue(ms, stage.Description);
+                FieldCost.SetValue(ms, stage.Cost);
+                FieldPrerequisites.SetValue(ms, prereqs);
+
+                ms.constructTrackGroups = new List<string> { stage.TrackGroupId };
+                ms.enableFeaturesOnStart = new List<MapFeature> { feature };
+                ms.enableFeaturesOnComplete = new List<MapFeature>();
+                ms.disableFeaturesOnComplete = new List<MapFeature>();
+
+                milestonesById[stage.MilestoneId] = ms;
+                ModEntry.Log?.Info($"Registered TrackConstructionMilestone '{stage.MilestoneId}' (cost=${stage.Cost}, prereq='{stage.PrerequisiteId}').");
+            }
+        }
+    }
+}

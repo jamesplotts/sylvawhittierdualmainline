@@ -1,0 +1,32 @@
+# Sylva/Whittier Dual Mainline
+
+A staged track and milestone mod for Railroader 0.6 (Maintenance of Way) that adds a second mainline track between **Sylva** and **East Whittier Yard / Interchange**, divided into sequential **Track Construction Milestones** separated by existing sidings.
+
+Each stage must be constructed by the player with a Maintenance of Way (MoW) work train and materials (ballast, ties, rail, and bridge materials where applicable) before the next stage unlocks. Starting from the adjacent siding lets your MoW train build outward without backing up mainline traffic.
+
+In **Sandbox mode**, all dual-mainline stages are enabled automatically.
+
+## Stages
+
+### Stage 1 — Sylva Depot to Paperboard (~0.24 mi / 385 m)
+- **Prerequisite:** *East to Dillsboro & Sylva* (`s1`)
+- **Survey / Start Cost:** $250
+- **Layout:** Extends straight east from the east end of Sylva Depot's south siding (`No9a`), crosses Scott's Creek on a **new 46.3 m parallel wooden bridge** (requiring bridge beams/wood and abutments), runs 4.45 m south of the existing mainline (`S377`), and ties back in on the curve west of the Sylva wye (`N1oo`), clear of the road crossing.
+- **Operations:** Keeps the existing Sylva Depot east turnout (`Sqq3`) as a west-end crossover and stays completely clear of Sylva Coal & Lumber (`Sve0`) and the **Sylva Paperboard Tie-In** (`sylvatie`) mod on the north side of the main. Park your MoW train on the Sylva Depot south siding to build east off the active mainline.
+
+*(Subsequent stages west toward Dillsboro, Barkers Creek, Wilmot, and East Whittier Yard will be added in future releases.)*
+
+## Installation
+
+1. Enable **Preferences → Features → Experimental → Allow Unsafe DLL Mods** in Railroader.
+2. Install the release `.zip` with [Switchyard](https://github.com/jamesplotts/switchyard) or extract the `SylvaWhittierDualMainline/` folder into `Documents/Railroader/Mods/`.
+3. Enable **Sylva/Whittier Dual Mainline** on the main menu **Mods** screen.
+
+Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
+
+## Changelog
+
+### 0.1.0 (2026-12-20)
+- Initial release with Stage 1: **Dual Mainline 1: Sylva Depot to Paperboard** (~385 m including a 46.3 m parallel wooden bridge over Scott's Creek).
+- Chained native `TrackConstructionMilestone` requiring *East to Dillsboro & Sylva* (`s1`), $250 survey fee, full MoW track and wooden bridge material requirements, and auto-enabled in Sandbox mode.
+- Verified 3D switch frogs (< 0.5 cm vertical error) and full compatibility with Sylva Paperboard Tie-In (`sylvatie`) and Sylva Coal & Lumber.

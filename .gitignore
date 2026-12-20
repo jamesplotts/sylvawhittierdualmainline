@@ -1,0 +1,9 @@
+bin/
+obj/
+Paths.user
+*.user
+.vs/
+.vscode/
+Screenshot_*.png
+__pycache__/
+*.pyc

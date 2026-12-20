@@ -51,8 +51,18 @@ namespace SylvaWhittierDualMainline
                 FeatureId = "swdm-stage3",
                 TrackGroupId = "jamesplotts/swdm/stage3",
                 PrerequisiteId = "swdm-stage2",
-                Title = "Dual Mainline 3: Dillsboro North Bypass",
-                Description = "Survey and construct the third dual-mainline section bypassing Dillsboro Yard and Engine Service on the north side (~0.85 miles). Extends west from Dillsboro Depot's north siding under the US-441 overpass, sweeps cleanly north of the roundhouse and engine facility, and ties into West Dillsboro Siding while keeping crossovers at both ends. Stage your MoW train on Dillsboro Depot's north siding to build west off the mainline.",
+                Title = "Dual Mainline 3: Dillsboro Depot to Dillsboro Yard",
+                Description = "Survey and construct the short dual-mainline section on the east side of Dillsboro Yard (~0.17 miles). Extends west from Dillsboro Depot's north siding under the US-441 overpass and ties into the mainline past the Dillsboro Yard east switch while keeping crossovers at both ends. Stage your MoW train on Dillsboro Depot's north siding to build west off the mainline.",
+                Cost = 250
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage4",
+                FeatureId = "swdm-stage4",
+                TrackGroupId = "jamesplotts/swdm/stage4",
+                PrerequisiteId = "swdm-stage3",
+                Title = "Dual Mainline 4: Dillsboro Yard to West Dillsboro",
+                Description = "Survey and construct the short dual-mainline section on the west side of Dillsboro Yard (~0.22 miles). Doubles the mainline from just east of the Dillsboro Yard west switch along the northeast side into West Dillsboro Passing Siding while keeping a crossover at West Dillsboro. Stage your MoW train on West Dillsboro Siding to build east off the mainline.",
                 Cost = 250
             }
         };

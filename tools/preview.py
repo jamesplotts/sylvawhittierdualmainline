@@ -163,10 +163,12 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
             r = max(2, int(3.2 * scale))
             d.rectangle([x - r, y - r, x + r, y + r], fill=(45, 48, 55), outline=(70, 75, 85), width=1)
 
+    hl_set = {highlight_grp} if isinstance(highlight_grp, str) else set(highlight_grp)
+
     # Base tracks
     for sk, sv in allS.items():
         grp = sv.get("groupId", "")
-        if grp == highlight_grp or grp in prev_grps:
+        if grp in hl_set or grp in prev_grps:
             continue
         na, nb = allN[sv["a"]], allN[sv["b"]]
         pa, pb = na["position"], nb["position"]
@@ -218,7 +220,7 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
 
     # Highlighted stage track & bridges
     for sk, sv in allS.items():
-        if sv.get("groupId") != highlight_grp:
+        if sv.get("groupId") not in hl_set:
             continue
         na, nb = allN[sv["a"]], allN[sv["b"]]
         pa, pb = na["position"], nb["position"]
@@ -377,7 +379,7 @@ def render_stage2(allN, allS, compN, compS):
     print("Saved:", OUT_STAGE2)
 
 
-def render_stage3(allN, allS, compN, compS):
+def render_stage3_4(allN, allS, compN, compS):
     W, H = 1800, 1200
     im = Image.new("RGB", (W, H), (14, 16, 20))
     d = ImageDraw.Draw(im)
@@ -386,12 +388,12 @@ def render_stage3(allN, allS, compN, compS):
     title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
 
-    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 3 Overhead Track Plan (v0.3.0)", font=h1, fill=(240, 244, 250))
-    d.text((22, 46), "1,377 m (0.86 mi) North Bypass  |  R >= 233 m curves  |  Zero segment splits  |  Prereq: Stage 2 ($250)", font=small, fill=(165, 175, 190))
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stages 3 & 4 Overhead Track Plan (v0.4.0)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "Stage 3: Dillsboro Depot -> Yard E (273 m, $250)  |  Stage 4: Yard W -> West Dillsboro (350 m, $250)  |  Dillsboro Yard untouched", font=small, fill=(165, 175, 190))
 
     d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
     row1 = [
-        ((255, 90, 54), "Stage 3 North Bypass"),
+        ((255, 90, 54), "Stage 3 & 4 New Track"),
         ((215, 220, 228), "Existing Main / Sidings"),
         ((95, 155, 110), "Dillsboro Yard"),
     ]
@@ -412,14 +414,15 @@ def render_stage3(allN, allS, compN, compS):
         lx += 28 + len(txt) * 7 + 26
     d.text((W - 42, 38), "N ↑", font=title_f, fill=(200, 210, 225), anchor="mm")
 
-    # Top panel: Full Stage 3 overview (West Dillsboro Siding -> Dillsboro Yard/Engine Svc -> Dillsboro Depot)
+    # Top panel: Full Dillsboro overview showing BOTH Stage 3 (right) and Stage 4 (left)!
+    # Pass highlight_grp as a tuple/set? Let's temporarily highlight stage3 and put stage4 in a set - wait draw_panel checks equality,
+    # so let's make draw_panel accept a set for highlight_grp!
     overview_labels = [
-        ("N5ur", "West Tie-In (N5ur, West Dillsboro Siding)", 115, -14, (255, 130, 95)),
-        ("N6cv", "Ssua Crossover (N6cv)", -60, 28, (215, 220, 228)),
-        (P + "s3-bp-w", "North Bypass (10.4m N of DillsboroSanity, 15.5m S of Haywood Rd)", 115, -42, (255, 130, 95)),
-        ("Nlbz", "Dillsboro Yard (South)", 15, 36, (95, 155, 110)),
-        ("Noie", "US-441 Overpass", -20, -30, (190, 195, 205)),
-        ("Nahq", "East Tie-In (Nahq)", -25, -28, (255, 130, 95)),
+        ("N5ur", "Stage 4 West (N5ur, West Dillsboro Siding)", 115, -16, (255, 130, 95)),
+        (P + "s4-east-sw", "Stage 4 East (s4-east-sw)", 75, -24, (255, 130, 95)),
+        ("Nlbz", "Dillsboro Yard & Engine Service (untouched)", 0, 42, (95, 155, 110)),
+        ("Ntky0olv6", "Stage 3 West (Ntky0olv6)", -40, -34, (255, 130, 95)),
+        ("Nahq", "Stage 3 East (Nahq)", -25, -28, (255, 130, 95)),
         ("Nldf", "<- Stage 2", 36, 20, (160, 115, 245)),
     ]
     draw_panel(
@@ -427,60 +430,47 @@ def render_stage3(allN, allS, compN, compS):
         (20, 78, W - 20, 620),
         (20830, 22600, -1775, -1230),
         allN, allS, compN, compS,
-        P + "stage3", {P + "stage1", P + "stage2"},
-        "FULL STAGE 3 OVERVIEW  —  West Dillsboro Siding (N5ur)  ←  Dillsboro North Bypass  ←  Dillsboro Depot (Nahq)",
+        {P + "stage3", P + "stage4"}, {P + "stage1", P + "stage2"},
+        "FULL DILLSBORO OVERVIEW  —  Stage 4 West End (350 m)  |  Dillsboro Yard  |  Stage 3 East End (273 m)",
         overview_labels, small, title_f,
     )
 
-    # Bottom-Left: West Detail (West Dillsboro Siding, N5ur/N6cv Ssua crossover)
+    # Bottom-Left: Stage 4 Detail (Dillsboro Yard West -> West Dillsboro Siding)
     west_labels = [
-        ("N5ur", "N5ur (New Turnout, dy=-0.01cm)", 92, -26, (255, 130, 95)),
-        ("N6cv", "N6cv (Ssua Crossover)", -68, 26, (215, 220, 228)),
-        (P + "s3-n6cv", "s3-n6cv (4.45m NE)", 72, -14, (255, 130, 95)),
-        (P + "s3-nfqs", "s3-nfqs (R=233m merge)", -74, 24, (255, 130, 95)),
+        ("N5ur", "N5ur (New Turnout, dy=-0.01cm)", 105, -16, (255, 130, 95)),
+        ("N6cv", "N6cv (Ssua Crossover)", -74, 24, (215, 220, 228)),
+        (P + "s4-nfqs", "s4-nfqs (4.45m NE)", 72, -18, (255, 130, 95)),
+        ("N4jx", "Dillsboro Yard W (N4jx, SW)", -88, 22, (95, 155, 110)),
+        (P + "s4-east-sw", "s4-east-sw (R=150m, dy=0.00cm)", 102, -20, (255, 130, 95)),
+        ("Nhnf", "Nhnf (77.5m SE)", -62, 22, (215, 220, 228)),
     ]
     draw_panel(
         im,
-        (20, 636, 595, H - 18),
-        (20850, 21165, -1485, -1185),
+        (20, 636, W // 2 - 8, H - 18),
+        (20870, 21310, -1650, -1240),
         allN, allS, compN, compS,
-        P + "stage3", {P + "stage1", P + "stage2"},
-        "WEST DETAIL  —  West Dillsboro Siding (N5ur / N6cv)",
+        {P + "stage4"}, {P + "stage1", P + "stage2", P + "stage3"},
+        "STAGE 4 DETAIL  —  Dillsboro Yard West (s4-east-sw)  →  West Dillsboro Siding (N5ur)",
         west_labels, small, title_f,
     )
 
-    # Bottom-Center: Roundhouse / Engine Service / DillsboroSanity Bypass Detail
-    mid_labels = [
-        (P + "s3-bp-e", "s3-bp-e (R=420m, 20m N of EngSvc)", 12, -38, (255, 130, 95)),
-        (P + "s3-bp-w", "s3-bp-w (10.4m N of rip2, 15.5m S of Rd)", 72, -36, (255, 130, 95)),
-        ("Nlbz", "Old Mainline + Dillsboro Yard (South)", 15, 36, (215, 220, 228)),
-        ("Nhnf", "Nhnf", -20, 22, (215, 220, 228)),
-    ]
-    draw_panel(
-        im,
-        (607, 636, 1215, H - 18),
-        (21210, 21740, -1765, -1510),
-        allN, allS, compN, compS,
-        P + "stage3", {P + "stage1", P + "stage2"},
-        "BYPASS DETAIL  —  Clear of Engine Service, DillsboroSanity & Haywood Rd",
-        mid_labels, small, title_f,
-    )
-
-    # Bottom-Right: East Detail (Dillsboro Depot West, Nahq/Njl4 Ssag crossover, US-441 Overpass)
+    # Bottom-Right: Stage 3 Detail (Dillsboro Depot West -> Dillsboro Yard East)
     east_labels = [
-        ("Nahq", "Nahq (New Turnout, dy=-0.03cm)", -28, -36, (255, 130, 95)),
-        ("Njl4", "Njl4 (Ssag Crossover)", 28, 34, (215, 220, 228)),
-        (P + "s3-njl4", "s3-njl4 (5.65m N)", -30, -32, (255, 130, 95)),
-        ("Noie", "US-441 Overpass (60m wide)", -25, -36, (190, 195, 205)),
-        ("Nmt7", "Dillsboro Yard E (Nmt7, South)", 42, 34, (95, 155, 110)),
+        ("Nahq", "Nahq (New Turnout, dy=-0.03cm)", -20, -38, (255, 130, 95)),
+        ("Njl4", "Njl4 (Ssag Crossover)", 28, 36, (215, 220, 228)),
+        (P + "s3-njl4", "s3-njl4 (5.65m N)", -28, -32, (255, 130, 95)),
+        ("Noie", "US-441 Overpass (60m wide)", -24, -36, (190, 195, 205)),
+        ("Nmt7", "Dillsboro Yard E (Nmt7, S)", 36, 36, (95, 155, 110)),
+        ("Ntky0olv6", "Ntky0olv6 (New Turnout, dy=-0.01cm)", -22, -38, (255, 130, 95)),
+        ("Npzd", "db-yard Lead (Npzd, South)", 30, 36, (95, 155, 110)),
     ]
     draw_panel(
         im,
-        (1227, 636, W - 20, H - 18),
-        (21920, 22300, -1660, -1425),
+        (W // 2 + 8, 636, W - 20, H - 18),
+        (21860, 22300, -1700, -1420),
         allN, allS, compN, compS,
-        P + "stage3", {P + "stage1", P + "stage2"},
-        "EAST DETAIL  —  Dillsboro Depot W (Nahq / Ssag) & US-441",
+        {P + "stage3"}, {P + "stage1", P + "stage2", P + "stage4"},
+        "STAGE 3 DETAIL  —  Dillsboro Depot (Nahq)  →  US-441 Overpass  →  Dillsboro Yard E (Ntky0olv6)",
         east_labels, small, title_f,
     )
 
@@ -492,7 +482,7 @@ def render_stage3(allN, allS, compN, compS):
 def main():
     mod, allN, allS, compN, compS = load_merged()
     render_stage2(allN, allS, compN, compS)
-    render_stage3(allN, allS, compN, compS)
+    render_stage3_4(allN, allS, compN, compS)
 
 
 if __name__ == "__main__":

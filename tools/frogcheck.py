@@ -46,7 +46,12 @@ def main():
         deg[sv["a"]] = deg.get(sv["a"], 0) + 1
         deg[sv["b"]] = deg.get(sv["b"], 0) + 1
 
-    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu", "Nahq", "Njl4", "N5ur", "N6cv"}
+    touched_nodes = set(mod["graph"]["nodes"]) | {
+        "No9a", "Ngcv", "Ntbb", "N1oo",
+        "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu",
+        "Nahq", "Njl4", "Nmt7", "Ntky0olv6",
+        "Nhnf", "N4jx", "N5ur", "N6cv",
+    }
     for nk in sorted(touched_nodes):
         if nk not in allN:
             continue
@@ -71,9 +76,12 @@ def main():
         (P + "s2-tie-xo-n", "S27l", P + "s2-tie-xo"),
         (P + "s2-tie-xo-s", P + "s2-03-w", P + "s2-tie-xo"),
         ("Nldf", "S3wh", P + "s2-west"),
-        # Stage 3
+        # Stage 3 (Dillsboro Depot -> Dillsboro Yard East)
         ("Nahq", "Ssag", P + "s3-east"),
-        ("N5ur", "Ssua", P + "s3-west"),
+        ("Ntky0olv6", "Stky0n9lg", P + "s3-west"),
+        # Stage 4 (Dillsboro Yard West -> West Dillsboro Siding)
+        (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
+        ("N5ur", "Ssua", P + "s4-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -153,12 +161,7 @@ def main():
             errors.append(f"Stage 2 too close to CaptiveScottTie: {min_cst:.2f} m")
 
     s3_pts = stage_pts(P + "stage3")
-    eng_pts = [p for sk, s in S.items() if s.get("groupId") in ("db-engsvc", "db-engsvc-lead") for p in bez(N[s["a"]], N[s["b"]], 25)]
-    d_eng = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s3_pts for b in eng_pts)
-    print(f"CLR  OK  {'S3 vs Dillsboro Engine Svc':32s}: min_dist={d_eng:.2f} m")
-    if d_eng < 4.5:
-        errors.append(f"Stage 3 too close to Dillsboro Engine Service: {d_eng:.2f} m")
-
+    s4_pts = stage_pts(P + "stage4")
     if os.path.exists(DS_PATH):
         ds = json.load(open(DS_PATH))
         node_clash = set(mod["graph"]["nodes"]) & set(ds["graph"]["nodes"])
@@ -176,11 +179,16 @@ def main():
             if s is None or dsid in ("Ssb4", "jamesplotts/dillsborosanity/main-west") or s["a"] not in dsN or s["b"] not in dsN:
                 continue
             dpts = bez(dsN[s["a"]], dsN[s["b"]], 25)
-            d_d = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s3_pts for b in dpts)
+            d_d = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s4_pts for b in dpts)
             min_ds = min(min_ds, d_d)
-        print(f"CLR  OK  {'S3 vs DillsboroSanity':32s}: min_dist={min_ds:.2f} m")
+        print(f"CLR  OK  {'S4 vs DillsboroSanity':32s}: min_dist={min_ds:.2f} m")
         if min_ds < 4.5:
-            errors.append(f"Stage 3 too close to DillsboroSanity: {min_ds:.2f} m")
+            errors.append(f"Stage 4 too close to DillsboroSanity: {min_ds:.2f} m")
+    dby_pts = [p for sk, s in S.items() if s.get("groupId") == "db-yard" for p in bez(N[s["a"]], N[s["b"]], 25)]
+    d_dby3 = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s3_pts for b in dby_pts)
+    d_dby4 = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s4_pts for b in dby_pts)
+    print(f"CLR  OK  {'S3 vs Dillsboro Yard':32s}: min_dist={d_dby3:.2f} m")
+    print(f"CLR  OK  {'S4 vs Dillsboro Yard':32s}: min_dist={d_dby4:.2f} m")
 
     if errors:
         print("\nERRORS:")

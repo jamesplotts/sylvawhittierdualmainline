@@ -401,9 +401,80 @@ def build_stage5():
     return groups, nodes, segments
 
 
+def build_stage6():
+    """
+    Stage 6: Barkers Creek to Wilmot (~4,347 m / 2.70 mi).
+    - Leaves Barkers Creek Passing Siding's SW track (N97g, deg 2 -> 3), keeping Sn4t
+      (N97g <-> N8ua) as a built-in east crossover.
+    - Runs 4.45 m SW/S of the entire mainline (100% clear of the Tuckasegee River on the
+      NE side, Wilmot Station, and Sley Mica & Schist on the NE side; all mainline curves
+      R >= 184 m, spacing 4.45-4.48 m).
+    - Adds a 60 m backing crossover from Track 2 SW into existing degree-2 node N4a4
+      (58 m east of N28g) so trains on the south track can back west straight into Sley
+      Mica & Schist (S92v).
+    - Ties straight into Wilmot Passing Siding's SW track (Nwrb, deg 2 -> 3), keeping Soe2
+      (Nwrb <-> Nfif) as a built-in west crossover.
+    - Zero existing segments split in Stage 6!
+    """
+    grp = PREFIX + "stage6"
+    off = 4.45
+
+    chain = [
+        "Nvsj", "Nkxw", "Niyi", "Njy4", "N0bs", "N7tp", "N5pp", "N1f1",
+        "Nl96", "Nunu", "Ndi1", "N6fz", "Ng49", "Nuy4", "N228", "Nbt1", "Nimb",
+        "N2fl", "Nef4", "Nu2v", "N4a4", "N28g", "N385", "Nvcv", "N1ql", "Ntky09f9o", "Nfif",
+    ]
+
+    nodes = {}
+    # East entry node 25 m west of N8ua along Saqz, offset 4.45 m SW (R=143 m turnout at N97g, dy=-0.16 cm)
+    saqz_pts = bez(N["N8ua"], N["Nvsj"], 400)
+    pm, hm, pitchm = sample_at_dist(saqz_pts, 25.0)
+    hr = math.radians(hm)
+    # Left of westbound heading hm is SW: (-cos h, sin h)
+    nodes[PREFIX + "s6-saqz-25"] = node_obj([pm[0] - math.cos(hr) * off, pm[1], pm[2] + math.sin(hr) * off], hm, pitchm)
+
+    node_ids = []
+    for i, nid in enumerate(chain):
+        nxt = chain[i + 1] if i < len(chain) - 1 else "Nwrb"
+        new_id = f"{PREFIX}s6-{i:02d}-{nid.lower()}"
+        nodes[new_id] = south_offset_westbound(nid, nxt, off)
+        node_ids.append(new_id)
+
+    # Sley Mica & Schist backing crossover: connects existing degree-2 node N4a4 (58 m east of N28g)
+    # to a new switch 60 m east of N4a4 along Snt3 on Track 2 SW.
+    snt3_e = bez(N["N4a4"], N["Nu2v"], 400)  # eastbound from N4a4 -> Nu2v
+    ps_base, hs, pitchs = sample_at_dist(snt3_e, 60.0)
+    nodes[PREFIX + "s6-schist-xo-sw"] = offset_pt(ps_base, hs, pitchs, off)
+
+    segments = {
+        PREFIX + "s6-east": {"a": "N97g", "b": PREFIX + "s6-saqz-25", "groupId": grp},
+        PREFIX + "s6-00": {"a": PREFIX + "s6-saqz-25", "b": node_ids[0], "groupId": grp},
+    }
+    for i in range(len(node_ids) - 1):
+        u, v = chain[i], chain[i + 1]
+        if (u, v) == ("Nu2v", "N4a4"):
+            segments[f"{PREFIX}s6-{i + 1:02d}"] = {"a": node_ids[i], "b": PREFIX + "s6-schist-xo-sw", "groupId": grp}
+            segments[f"{PREFIX}s6-{i + 1:02d}-w"] = {"a": PREFIX + "s6-schist-xo-sw", "b": node_ids[i + 1], "groupId": grp}
+            segments[PREFIX + "s6-schist-xo"] = {
+                "a": PREFIX + "s6-schist-xo-sw",
+                "b": "N4a4",
+                "groupId": grp,
+                "priority": -1,
+            }
+        else:
+            segments[f"{PREFIX}s6-{i + 1:02d}"] = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp}
+
+    segments[PREFIX + "s6-west"] = {"a": node_ids[-1], "b": "Nwrb", "groupId": grp}
+
+    groups = {
+        grp: {"enabled": True, "available": False},
+    }
+    return groups, nodes, segments
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
-    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5):
+    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5, build_stage6):
         g, n, s = builder()
         groups.update(g)
         nodes.update(n)

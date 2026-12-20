@@ -38,7 +38,13 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Leaves West Dillsboro Passing Siding's northeast track (`N9rz`), crosses a **new 60.0 m parallel wooden Cowee Bridge** (`flags = 2`), widens smoothly to **8.0 m** track centers through a **new 268.9 m parallel Cowee Tunnel bore** (`flags = 8`, requiring blasting/explosives and tunnel portals with rock separation between portals), tapers smoothly back to 4.45 m NE, adds a **55 m backing crossover east of `Nnns`** (clear of the road crossing) so trains on the north track can back directly into Barkers Creek Pulpwood Spur (`Sl75`), crosses a **new 35.4 m parallel wooden bridge** beside `S2aq` (`flags = 2`), and ties directly into Barkers Creek Passing Siding's northeast track (`Nson`).
 - **Operations:** Keeps `Skm6` (`N9rz` ↔ `N3d7`), `s5-bc-xo` (Pulpwood Spur access), and `Sv8d` (`Nson` ↔ `Nn83`) as crossovers, letting MoW trains build from either West Dillsboro Siding or Barkers Creek Siding off the active mainline.
 
-*(Subsequent stages west from Barkers Creek to Wilmot and East Whittier Yard will be added in future releases.)*
+### Stage 6 — Barkers Creek to Wilmot (~2.70 mi / 4,347 m)
+- **Prerequisite:** *Dual Mainline 5: West Dillsboro to Barkers Creek* (`swdm-stage5`)
+- **Survey / Start Cost:** $750
+- **Layout:** Leaves Barkers Creek Passing Siding's southwest track (`N97g`), runs 4.45 m south/southwest of the mainline along the river valley (100% clear of the Tuckasegee River, Wilmot Station, and Sley Mica & Schist on the northeast side; all mainline curves `R ≥ 184 m`), adds a **60 m backing crossover into `N4a4`** (58 m east of `N28g`) so trains on the south track can back west straight into Sley Mica & Schist (`S92v`), and ties directly into Wilmot Passing Siding's southwest track (`Nwrb`).
+- **Operations:** Zero existing segments split; keeps `Sn4t` (`N97g` ↔ `N8ua`), `s6-schist-xo` (`N4a4`), and `Soe2` (`Nwrb` ↔ `Nfif`) as crossovers, letting MoW trains build from either Barkers Creek Siding or Wilmot Siding off the active mainline.
+
+*(Final stage west from Wilmot Siding to East Whittier Yard will be added next.)*
 
 ## Installation
 
@@ -49,6 +55,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.6.0 (2026-12-20)
+- Added Stage 6: **Dual Mainline 6: Barkers Creek to Wilmot** (~2.70 mi / 4,347 m), chained onto Stage 5 (`swdm-stage5`), $750 survey fee, auto-enabled in Sandbox.
+- Includes a 60 m backing crossover (`s6-schist-xo`, `R = 120 m`) into existing node `N4a4` east of `N28g` for direct Sley Mica & Schist access from the south mainline.
+- Zero existing segments split across all 2.70 miles (`N97g`, `N4a4`, and `Nwrb` turnouts), verified all 18 switch frogs (< 0.5 cm), and full clearance from the Tuckasegee River, Wilmot Station, and Sley Mica & Schist.
 
 ### 0.5.1 (2026-12-20)
 - Added a 55.4 m backing crossover (`s5-bc-xo`, `R = 108 m`, frogs `dy = -0.20 cm` / `-0.06 cm`) 35 m southeast of `Nnns` (27 m clear of the `bc-barkers` road crossing) so trains on the north track can back straight across into Barkers Creek Pulpwood Spur (`Sl75`).

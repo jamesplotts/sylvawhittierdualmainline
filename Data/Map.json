@@ -20,6 +20,10 @@
       "jamesplotts/swdm/stage5": {
         "enabled": true,
         "available": false
+      },
+      "jamesplotts/swdm/stage6": {
+        "enabled": true,
+        "available": false
       }
     },
     "nodes": {
@@ -766,6 +770,354 @@
           136.0103,
           0.0
         ]
+      },
+      "jamesplotts/swdm/s6-saqz-25": {
+        "position": [
+          17793.553,
+          579.2985,
+          1174.4799
+        ],
+        "rotation": [
+          0.0662,
+          355.6837,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-00-nvsj": {
+        "position": [
+          17791.3328,
+          579.323,
+          1203.8145
+        ],
+        "rotation": [
+          -0.2153,
+          355.6507,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-01-nkxw": {
+        "position": [
+          17784.6116,
+          579.294,
+          1292.1835
+        ],
+        "rotation": [
+          -0.1252,
+          355.6508,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-02-niyi": {
+        "position": [
+          17793.2567,
+          579.675,
+          1395.153
+        ],
+        "rotation": [
+          -0.136,
+          13.5954,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-03-njy4": {
+        "position": [
+          17812.3587,
+          579.663,
+          1502.4316
+        ],
+        "rotation": [
+          0.1506,
+          13.6163,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-04-n0bs": {
+        "position": [
+          17857.7391,
+          578.995,
+          1620.5978
+        ],
+        "rotation": [
+          0.228,
+          31.1634,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-05-n7tp": {
+        "position": [
+          18025.7602,
+          577.369,
+          1793.6962
+        ],
+        "rotation": [
+          0.6517,
+          56.8846,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-06-n5pp": {
+        "position": [
+          18151.2211,
+          576.066,
+          1875.5302
+        ],
+        "rotation": [
+          0.6517,
+          56.8846,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-07-n1f1": {
+        "position": [
+          18250.8033,
+          575.235,
+          1950.2875
+        ],
+        "rotation": [
+          0.2262,
+          46.8673,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-08-nl96": {
+        "position": [
+          18343.1387,
+          575.395,
+          2141.388
+        ],
+        "rotation": [
+          -0.0584,
+          356.0443,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-09-nunu": {
+        "position": [
+          18219.7858,
+          575.64,
+          2372.2408
+        ],
+        "rotation": [
+          0.1816,
+          311.2988,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-10-ndi1": {
+        "position": [
+          18138.5494,
+          575.037,
+          2443.6058
+        ],
+        "rotation": [
+          0.1816,
+          311.2988,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-11-n6fz": {
+        "position": [
+          17887.4786,
+          574.546,
+          2479.9005
+        ],
+        "rotation": [
+          0.0293,
+          244.802,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-12-ng49": {
+        "position": [
+          17809.1466,
+          574.626,
+          2443.0435
+        ],
+        "rotation": [
+          -0.0526,
+          244.802,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-13-nuy4": {
+        "position": [
+          17725.9844,
+          574.523,
+          2386.9717
+        ],
+        "rotation": [
+          0.2517,
+          225.2503,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-14-n228": {
+        "position": [
+          17607.1152,
+          573.302,
+          2269.1337
+        ],
+        "rotation": [
+          0.2517,
+          225.2503,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-15-nbt1": {
+        "position": [
+          17432.4597,
+          572.904,
+          2157.3445
+        ],
+        "rotation": [
+          0.1373,
+          257.9831,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-16-nimb": {
+        "position": [
+          17227.9193,
+          572.743,
+          2169.8654
+        ],
+        "rotation": [
+          0.9658,
+          273.7333,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-17-n2fl": {
+        "position": [
+          17086.4759,
+          570.838,
+          2179.0954
+        ],
+        "rotation": [
+          0.9658,
+          273.7333,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-18-nef4": {
+        "position": [
+          17001.0988,
+          570.762,
+          2198.4021
+        ],
+        "rotation": [
+          -0.3296,
+          291.0894,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-19-nu2v": {
+        "position": [
+          16875.3188,
+          571.3,
+          2246.9101
+        ],
+        "rotation": [
+          -0.0,
+          291.0894,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-20-n4a4": {
+        "position": [
+          16696.4796,
+          570.241,
+          2283.3274
+        ],
+        "rotation": [
+          0.2864,
+          273.0815,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-21-n28g": {
+        "position": [
+          16638.3984,
+          569.924,
+          2285.9891
+        ],
+        "rotation": [
+          0.0,
+          272.1393,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-22-n385": {
+        "position": [
+          16324.481,
+          569.924,
+          2297.6571
+        ],
+        "rotation": [
+          -0.0,
+          272.132,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-23-nvcv": {
+        "position": [
+          16212.1452,
+          569.073,
+          2284.8525
+        ],
+        "rotation": [
+          -0.2759,
+          257.1475,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-24-n1ql": {
+        "position": [
+          16070.9399,
+          569.77,
+          2252.6355
+        ],
+        "rotation": [
+          -0.2759,
+          257.1475,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-25-ntky09f9o": {
+        "position": [
+          15857.9706,
+          569.246,
+          2256.0139
+        ],
+        "rotation": [
+          0.3739,
+          281.792,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-26-nfif": {
+        "position": [
+          15698.0635,
+          568.427,
+          2329.6083
+        ],
+        "rotation": [
+          0.0,
+          306.2272,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s6-schist-xo-sw": {
+        "position": [
+          16755.8248,
+          570.6445,
+          2277.7814
+        ],
+        "rotation": [
+          -0.4464,
+          97.9362,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -1140,6 +1492,162 @@
         "a": "jamesplotts/swdm/s5-30-nn83",
         "b": "Nson",
         "groupId": "jamesplotts/swdm/stage5"
+      },
+      "jamesplotts/swdm/s6-east": {
+        "a": "N97g",
+        "b": "jamesplotts/swdm/s6-saqz-25",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-00": {
+        "a": "jamesplotts/swdm/s6-saqz-25",
+        "b": "jamesplotts/swdm/s6-00-nvsj",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-01": {
+        "a": "jamesplotts/swdm/s6-00-nvsj",
+        "b": "jamesplotts/swdm/s6-01-nkxw",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-02": {
+        "a": "jamesplotts/swdm/s6-01-nkxw",
+        "b": "jamesplotts/swdm/s6-02-niyi",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-03": {
+        "a": "jamesplotts/swdm/s6-02-niyi",
+        "b": "jamesplotts/swdm/s6-03-njy4",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-04": {
+        "a": "jamesplotts/swdm/s6-03-njy4",
+        "b": "jamesplotts/swdm/s6-04-n0bs",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-05": {
+        "a": "jamesplotts/swdm/s6-04-n0bs",
+        "b": "jamesplotts/swdm/s6-05-n7tp",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-06": {
+        "a": "jamesplotts/swdm/s6-05-n7tp",
+        "b": "jamesplotts/swdm/s6-06-n5pp",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-07": {
+        "a": "jamesplotts/swdm/s6-06-n5pp",
+        "b": "jamesplotts/swdm/s6-07-n1f1",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-08": {
+        "a": "jamesplotts/swdm/s6-07-n1f1",
+        "b": "jamesplotts/swdm/s6-08-nl96",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-09": {
+        "a": "jamesplotts/swdm/s6-08-nl96",
+        "b": "jamesplotts/swdm/s6-09-nunu",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-10": {
+        "a": "jamesplotts/swdm/s6-09-nunu",
+        "b": "jamesplotts/swdm/s6-10-ndi1",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-11": {
+        "a": "jamesplotts/swdm/s6-10-ndi1",
+        "b": "jamesplotts/swdm/s6-11-n6fz",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-12": {
+        "a": "jamesplotts/swdm/s6-11-n6fz",
+        "b": "jamesplotts/swdm/s6-12-ng49",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-13": {
+        "a": "jamesplotts/swdm/s6-12-ng49",
+        "b": "jamesplotts/swdm/s6-13-nuy4",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-14": {
+        "a": "jamesplotts/swdm/s6-13-nuy4",
+        "b": "jamesplotts/swdm/s6-14-n228",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-15": {
+        "a": "jamesplotts/swdm/s6-14-n228",
+        "b": "jamesplotts/swdm/s6-15-nbt1",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-16": {
+        "a": "jamesplotts/swdm/s6-15-nbt1",
+        "b": "jamesplotts/swdm/s6-16-nimb",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-17": {
+        "a": "jamesplotts/swdm/s6-16-nimb",
+        "b": "jamesplotts/swdm/s6-17-n2fl",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-18": {
+        "a": "jamesplotts/swdm/s6-17-n2fl",
+        "b": "jamesplotts/swdm/s6-18-nef4",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-19": {
+        "a": "jamesplotts/swdm/s6-18-nef4",
+        "b": "jamesplotts/swdm/s6-19-nu2v",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-20": {
+        "a": "jamesplotts/swdm/s6-19-nu2v",
+        "b": "jamesplotts/swdm/s6-schist-xo-sw",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-20-w": {
+        "a": "jamesplotts/swdm/s6-schist-xo-sw",
+        "b": "jamesplotts/swdm/s6-20-n4a4",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-schist-xo": {
+        "a": "jamesplotts/swdm/s6-schist-xo-sw",
+        "b": "N4a4",
+        "groupId": "jamesplotts/swdm/stage6",
+        "priority": -1
+      },
+      "jamesplotts/swdm/s6-21": {
+        "a": "jamesplotts/swdm/s6-20-n4a4",
+        "b": "jamesplotts/swdm/s6-21-n28g",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-22": {
+        "a": "jamesplotts/swdm/s6-21-n28g",
+        "b": "jamesplotts/swdm/s6-22-n385",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-23": {
+        "a": "jamesplotts/swdm/s6-22-n385",
+        "b": "jamesplotts/swdm/s6-23-nvcv",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-24": {
+        "a": "jamesplotts/swdm/s6-23-nvcv",
+        "b": "jamesplotts/swdm/s6-24-n1ql",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-25": {
+        "a": "jamesplotts/swdm/s6-24-n1ql",
+        "b": "jamesplotts/swdm/s6-25-ntky09f9o",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-26": {
+        "a": "jamesplotts/swdm/s6-25-ntky09f9o",
+        "b": "jamesplotts/swdm/s6-26-nfif",
+        "groupId": "jamesplotts/swdm/stage6"
+      },
+      "jamesplotts/swdm/s6-west": {
+        "a": "jamesplotts/swdm/s6-26-nfif",
+        "b": "Nwrb",
+        "groupId": "jamesplotts/swdm/stage6"
       }
     }
   }

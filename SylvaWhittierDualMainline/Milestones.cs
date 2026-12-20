@@ -74,6 +74,16 @@ namespace SylvaWhittierDualMainline
                 Title = "Dual Mainline 5: West Dillsboro to Barkers Creek",
                 Description = "Survey and construct the mountain dual-mainline section from West Dillsboro through Cowee to Barkers Creek (~1.98 miles). Includes a 60 m parallel wooden Cowee Bridge, a 269 m parallel second Cowee Tunnel bore (requiring explosives/blasting and tunnel portals), a backing crossover for Barkers Creek Pulpwood Spur, and a 35 m parallel wooden bridge east of Barkers Creek. Stage your MoW train on West Dillsboro Siding or Barkers Creek Siding to build off the mainline.",
                 Cost = 750
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage6",
+                FeatureId = "swdm-stage6",
+                TrackGroupId = "jamesplotts/swdm/stage6",
+                PrerequisiteId = "swdm-stage5",
+                Title = "Dual Mainline 6: Barkers Creek to Wilmot",
+                Description = "Survey and construct the river-valley dual-mainline section from Barkers Creek Passing Siding west past Wilmot Station and Sley Mica & Schist to Wilmot Siding (~2.70 miles). Runs along the south side completely clear of the Tuckasegee River and Wilmot industries, with a backing crossover east of Wilmot for Sley Mica & Schist. Stage your MoW train on Barkers Creek Siding or Wilmot Siding to build off the mainline.",
+                Cost = 750
             }
         };
     }

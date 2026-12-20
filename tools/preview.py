@@ -18,6 +18,7 @@ OUT_STAGE1 = os.path.join(ROOT, "bin", "Screenshots", "stage1_overhead.png")
 OUT_STAGE2 = os.path.join(ROOT, "bin", "Screenshots", "stage2_overhead.png")
 OUT_STAGE3 = os.path.join(ROOT, "bin", "Screenshots", "stage3_overhead.png")
 OUT_STAGE5 = os.path.join(ROOT, "bin", "Screenshots", "stage5_overhead.png")
+OUT_STAGE6 = os.path.join(ROOT, "bin", "Screenshots", "stage6_overhead.png")
 P = "jamesplotts/swdm/"
 
 
@@ -179,12 +180,13 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
         p = obj.get("position")
         if not p or not (x0 - 30 <= p[0] <= x1 + 30 and z0 - 30 <= p[2] <= z1 + 30):
             continue
-        if oid in ("agent-sylva", "agent-dillsboro"):
+        if oid in ("agent-sylva", "agent-dillsboro", "agent-wilmot"):
             x, y = tps(p)
             r = max(5, int(4.5 * scale))
             d.rectangle([x - r * 2.0, y - r * 0.85, x + r * 2.0, y + r * 0.85], fill=(65, 85, 110), outline=(140, 175, 215), width=2)
-            lbl = "Sylva Depot" if oid == "agent-sylva" else "Dillsboro Depot"
-            d.text((x, y + r + 8), lbl, font=small, fill=(175, 205, 235), anchor="mt")
+            lbl = {"agent-sylva": "Sylva Depot", "agent-dillsboro": "Dillsboro Depot", "agent-wilmot": "Wilmot Station"}[oid]
+            dy_lbl = -(r + 14) if oid == "agent-wilmot" else (r + 8)
+            d.text((x, y + dy_lbl), lbl, font=small, fill=(175, 205, 235), anchor="mt")
         elif oid.startswith("sy-downtown-storefront") or oid.startswith("sy-store"):
             x, y = tps(p)
             r = max(2, int(3.2 * scale))
@@ -629,11 +631,121 @@ def render_stage5(allN, allS, compN, compS):
     print("Saved:", OUT_STAGE5)
 
 
+def render_stage6(allN, allS, compN, compS):
+    W, H = 1800, 1200
+    im = Image.new("RGB", (W, H), (14, 16, 20))
+    d = ImageDraw.Draw(im)
+
+    h1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 6 Overhead Track Plan (v0.6.0)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "4,347 m (2.70 mi)  |  4.45 m south centers (clear of river & Wilmot)  |  Sley Mica & Schist backing XO  |  Zero splits  |  Prereq: Stage 5 ($750)", font=small, fill=(165, 175, 190))
+
+    d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
+    row1 = [
+        ((255, 90, 54), "Stage 6 New Track & Schist XO"),
+        ((215, 220, 228), "Existing Mainline / Sidings"),
+    ]
+    row2 = [
+        ((31, 56, 84), "Tuckasegee River (North/NE)"),
+        ((160, 115, 245), "Earlier Stages"),
+    ]
+    lx = 985
+    for col, txt in row1:
+        d.line([(lx, 26), (lx + 22, 26)], fill=col, width=5)
+        d.text((lx + 28, 26), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 30
+    lx = 985
+    for col, txt in row2:
+        d.line([(lx, 49), (lx + 22, 49)], fill=col, width=5)
+        d.text((lx + 28, 49), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 30
+    d.text((W - 42, 38), "N ↑", font=title_f, fill=(200, 210, 225), anchor="mm")
+
+    # Top panel: Full Stage 6 overview (Wilmot Siding -> Wilmot Station/Schist -> Big River Bend -> Barkers Creek W)
+    overview_labels = [
+        ("Nwrb", "West Tie-In: Wilmot Siding (Nwrb)", 115, 28, (255, 130, 95)),
+        ("N28g", "Wilmot / Sley Schist (N)", -20, -34, (215, 220, 228)),
+        ("N4a4", "Schist Backing XO (N4a4)", 30, 32, (255, 130, 95)),
+        ("Nbt1", "South of Mainline (R >= 184m)", 0, 34, (255, 130, 95)),
+        ("Nl96", "Big River Bend (Tuckasegee NE)", -120, 10, (255, 130, 95)),
+        ("N97g", "East Tie-In: Barkers Creek W (N97g)", -115, -14, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (20, 78, W - 20, 620),
+        (15450, 18580, 1020, 2620),
+        allN, allS, compN, compS,
+        {P + "stage6"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5"},
+        "FULL STAGE 6 OVERVIEW  —  Wilmot Siding (Nwrb)  ←  Wilmot / Schist  ←  River Bend  ←  Barkers Creek (N97g)",
+        overview_labels, small, title_f,
+    )
+
+    # Bottom-Left: Wilmot Siding East Detail (Nwrb, Nfif, Soe2 crossover, Nvzw)
+    west_labels = [
+        ("Nvzw", "Wilmot NE Siding (Nvzw)", 68, -24, (215, 220, 228)),
+        ("Nwrb", "Nwrb (New Turnout, dy=+0.01cm)", -68, 34, (255, 130, 95)),
+        ("Nfif", "Nfif (Soe2 Crossover)", 48, -28, (215, 220, 228)),
+        (P + "s6-26-nfif", "s6-nfif (4.45m SW, R=259m)", -25, 34, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (20, 636, 595, H - 18),
+        (15500, 15920, 2180, 2530),
+        allN, allS, compN, compS,
+        {P + "stage6"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5"},
+        "WEST DETAIL  —  Wilmot Siding East (Nwrb / Soe2)",
+        west_labels, small, title_f,
+    )
+
+    # Bottom-Center: Wilmot Station, Sley Mica & Schist & Backing Crossover (N4a4)
+    mid_labels = [
+        ("N79s", "Sley Mica & Schist Spur (North)", 0, -28, (215, 220, 228)),
+        ("N28g", "Schist Switch (N28g)", 0, -28, (215, 220, 228)),
+        ("N4a4", "XO North (N4a4, dy=-0.21cm)", 22, -36, (255, 130, 95)),
+        (P + "s6-schist-xo-sw", "XO South (60m, R=120m, dy=-0.06cm)", -10, 40, (255, 130, 95)),
+        (P + "s6-21-n28g", "Stage 6 South (4.45m S, clear of Wilmot)", -20, 36, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (607, 636, 1215, H - 18),
+        (16420, 16840, 2190, 2400),
+        allN, allS, compN, compS,
+        {P + "stage6"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5"},
+        "WILMOT DETAIL  —  Sley Mica & Schist Backing Crossover (N4a4)",
+        mid_labels, small, title_f,
+    )
+
+    # Bottom-Right: Barkers Creek West End Detail (N97g, Nkih, N8ua, s6-saqz-25)
+    east_labels = [
+        ("Nkih", "Barkers NE Siding (Nkih)", 88, 10, (215, 220, 228)),
+        ("N97g", "N97g (New Turnout, dy=-0.16cm)", -98, 12, (255, 130, 95)),
+        ("N8ua", "N8ua (Sn4t Crossover)", 78, -6, (215, 220, 228)),
+        (P + "s6-saqz-25", "s6-saqz-25 (R=143m, 4.45m SW)", -96, -12, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (1227, 636, W - 20, H - 18),
+        (17640, 17960, 1060, 1360),
+        allN, allS, compN, compS,
+        {P + "stage6"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5"},
+        "EAST DETAIL  —  Barkers Creek West (N97g / Sn4t)",
+        east_labels, small, title_f,
+    )
+
+    os.makedirs(os.path.dirname(OUT_STAGE6), exist_ok=True)
+    im.save(OUT_STAGE6)
+    print("Saved:", OUT_STAGE6)
+
+
 def main():
     mod, allN, allS, compN, compS = load_merged()
     render_stage2(allN, allS, compN, compS)
     render_stage3_4(allN, allS, compN, compS)
     render_stage5(allN, allS, compN, compS)
+    render_stage6(allN, allS, compN, compS)
 
 
 if __name__ == "__main__":

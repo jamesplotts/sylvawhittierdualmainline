@@ -52,6 +52,7 @@ def main():
         "Nahq", "Njl4", "Nmt7", "Ntky0olv6",
         "Nhnf", "N4jx", "N5ur", "N6cv",
         "N9rz", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
+        "N97g", "N8ua", "N4a4", "Nwrb", "Nfif",
     }
     for nk in sorted(touched_nodes):
         if nk not in allN:
@@ -88,6 +89,11 @@ def main():
         (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),
         (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
         ("Nson", "Sv8d", P + "s5-west"),
+        # Stage 6 (Barkers Creek -> Wilmot, Sley Mica & Schist XO)
+        ("N97g", "Sn4t", P + "s6-east"),
+        ("N4a4", "Snt3", P + "s6-schist-xo"),
+        (P + "s6-schist-xo-sw", P + "s6-20-w", P + "s6-schist-xo"),
+        ("Nwrb", "Soe2", P + "s6-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -210,6 +216,13 @@ def main():
     print(f"CLR  OK  {'S5 vs Barkers Pulpwood Spur':32s}: min_dist={d_bc:.2f} m")
     if d_bc < 4.0:
         errors.append(f"Stage 5 too close to Barkers Creek Pulpwood Spur: {d_bc:.2f} m")
+
+    s6_pts = stage_pts(P + "stage6")
+    sch_pts = [p for sk in ("S92v", "Ssnb", "Sip2") for p in bez(N[S[sk]["a"]], N[S[sk]["b"]], 30)]
+    d_sch = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s6_pts for b in sch_pts)
+    print(f"CLR  OK  {'S6 vs Sley Mica & Schist':32s}: min_dist={d_sch:.2f} m")
+    if d_sch < 4.0:
+        errors.append(f"Stage 6 too close to Sley Mica & Schist: {d_sch:.2f} m")
 
     if errors:
         print("\nERRORS:")

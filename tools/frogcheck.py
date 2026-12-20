@@ -45,7 +45,7 @@ def main():
         deg[sv["a"]] = deg.get(sv["a"], 0) + 1
         deg[sv["b"]] = deg.get(sv["b"], 0) + 1
 
-    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi"}
+    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu"}
     for nk in sorted(touched_nodes):
         if nk not in allN:
             continue
@@ -67,6 +67,8 @@ def main():
         (P + "s1-east-sw", "Stvw", P + "s1-east"),
         # Stage 2
         ("Nocr", "S5w1", P + "s2-east"),
+        (P + "s2-tie-xo-n", "S27l", P + "s2-tie-xo"),
+        (P + "s2-tie-xo-s", P + "s2-03-w", P + "s2-tie-xo"),
         ("Nldf", "S3wh", P + "s2-west"),
     ]
     for sw, s1, s2 in switches:

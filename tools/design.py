@@ -149,7 +149,28 @@ def build_stage2():
     p_m, h_m, pitch_m = sample_at_dist(svj2_pts, 30.0)
     nodes[PREFIX + "s2-dill-curve"] = offset_pt(p_m, h_m, pitch_m, off)
 
+    # Scott Tie Plant crossover (east of Nscu along straight S27l):
+    # Allows trains on Track 2 (south, opposite Scott Tie Plant) to back west across onto
+    # Track 1 just east of Nscu and straight into the Scott Tie Plant spur (Spug).
+    s27l_e_pts = bez(N["Nscu"], N["Nrji"], 400)  # Nscu -> Nrji (eastbound)
+    pn_xo, hn_xo, pitchn_xo = sample_at_dist(s27l_e_pts, 30.0)
+    nodes[PREFIX + "s2-tie-xo-n"] = node_obj(pn_xo, hn_xo, pitchn_xo)
+
+    ps_xo_base, hs_xo, pitchs_xo = sample_at_dist(s27l_e_pts, 85.0)  # 55 m crossover length
+    nodes[PREFIX + "s2-tie-xo-s"] = offset_pt(ps_xo_base, hs_xo, pitchs_xo, off)
+
     segments = {
+        # Split S27l at s2-tie-xo-n (both halves stay in sy-db so base track is intact pre-Stage 2)
+        "S27l": {
+            "a": "Nrji",
+            "b": PREFIX + "s2-tie-xo-n",
+            "groupId": "sy-db",
+        },
+        PREFIX + "s27l-west": {
+            "a": PREFIX + "s2-tie-xo-n",
+            "b": "Nscu",
+            "groupId": "sy-db",
+        },
         # East tie-in straight west off Nocr (Sylva Depot south siding; S5w1 stays as crossover)
         PREFIX + "s2-east": {
             "a": "Nocr",
@@ -158,7 +179,14 @@ def build_stage2():
         },
         PREFIX + "s2-01": {"a": PREFIX + "s2-nj2f", "b": PREFIX + "s2-n6hy", "groupId": grp},
         PREFIX + "s2-02": {"a": PREFIX + "s2-n6hy", "b": PREFIX + "s2-nrji", "groupId": grp},
-        PREFIX + "s2-03": {"a": PREFIX + "s2-nrji", "b": PREFIX + "s2-nscu", "groupId": grp},
+        PREFIX + "s2-03": {"a": PREFIX + "s2-nrji", "b": PREFIX + "s2-tie-xo-s", "groupId": grp},
+        PREFIX + "s2-03-w": {"a": PREFIX + "s2-tie-xo-s", "b": PREFIX + "s2-nscu", "groupId": grp},
+        PREFIX + "s2-tie-xo": {
+            "a": PREFIX + "s2-tie-xo-s",
+            "b": PREFIX + "s2-tie-xo-n",
+            "groupId": grp,
+            "priority": -1,
+        },
         PREFIX + "s2-04": {"a": PREFIX + "s2-nscu", "b": PREFIX + "s2-nqu3", "groupId": grp},
         PREFIX + "s2-05": {"a": PREFIX + "s2-nqu3", "b": PREFIX + "s2-tie-w", "groupId": grp},
         PREFIX + "s2-06": {"a": PREFIX + "s2-tie-w", "b": PREFIX + "s2-ns1w", "groupId": grp},

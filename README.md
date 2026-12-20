@@ -14,11 +14,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Extends straight east from the east end of Sylva Depot's south siding (`No9a`), crosses Scott's Creek on a **new 46.3 m parallel wooden bridge** (requiring bridge beams/wood and abutments), runs 4.45 m south of the existing mainline (`S377`), and ties back in on the curve west of the Sylva wye (`N1oo`), clear of the road crossing.
 - **Operations:** Keeps the existing Sylva Depot east turnout (`Sqq3`) as a west-end crossover and stays completely clear of Sylva Coal & Lumber (`Sve0`) and the **Sylva Paperboard Tie-In** (`sylvatie`) mod on the north side of the main. Park your MoW train on the Sylva Depot south siding to build east off the active mainline.
 
-### Stage 2 — Sylva Depot to Dillsboro (~1.25 mi / 2,008 m)
+### Stage 2 — Sylva Depot to Dillsboro (~1.28 mi / 2,063 m)
 - **Prerequisite:** *Dual Mainline 1: Sylva Depot to Paperboard* (`swdm-stage1`)
 - **Survey / Start Cost:** $500
-- **Layout:** Leaves the west end of Sylva Depot's south siding (`Nocr`) straight west, runs 4.45 m south of the existing mainline past Scott Tie Plant (and the **Captive Scott Tie Service** spurs on the north side), crosses a **new 27.6 m parallel wooden bridge** beside `Sa9y` (requiring bridge beams/wood and abutments), and ties into Dillsboro Depot's south main at `Nldf`.
-- **Operations:** Zero existing segments split; keeps `S5w1` (`Nocr` ↔ `Nj2f`) as the east crossover and `S3wh` (`Nldf` ↔ `Navi`) as the west crossover so both tracks run continuously through Sylva Depot and Dillsboro Depot.
+- **Layout:** Leaves the west end of Sylva Depot's south siding (`Nocr`) straight west, runs 4.45 m south of the existing mainline past Scott Tie Plant (and the **Captive Scott Tie Service** spurs on the north side), adds a **55 m backing crossover just east of `Nscu`** so trains on the south track can back straight across into the Scott Tie Plant spur (`Spug`), crosses a **new 27.6 m parallel wooden bridge** beside `Sa9y` (requiring bridge beams/wood and abutments), and ties into Dillsboro Depot's south main at `Nldf`.
+- **Operations:** Keeps `S5w1` (`Nocr` ↔ `Nj2f`) as the east crossover, `s2-tie-xo` as the Scott Tie Plant access crossover, and `S3wh` (`Nldf` ↔ `Navi`) as the west crossover so both tracks run continuously through Sylva Depot and Dillsboro Depot.
 
 *(Subsequent stages west toward West Dillsboro, Cowee Tunnel, Barkers Creek, Wilmot, and East Whittier Yard will be added in future releases.)*
 
@@ -31,6 +31,9 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.2.1 (2026-12-20)
+- Added a 55 m trailing/backing crossover (`s2-tie-xo`, `R = 126 m`, frog `dy = ±0.016 cm`) just east of the Scott Tie Plant switch (`Nscu`) in Stage 2 so trains on the south mainline can back across directly into the Scott Tie Plant spur (`Spug`).
 
 ### 0.2.0 (2026-12-20)
 - Added Stage 2: **Dual Mainline 2: Sylva Depot to Dillsboro** (~1.25 mi / 2,008 m including a 27.6 m parallel wooden bridge alongside `Sa9y`).

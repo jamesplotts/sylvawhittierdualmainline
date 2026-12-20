@@ -250,6 +250,30 @@
           39.1421,
           0.0
         ]
+      },
+      "jamesplotts/swdm/s2-tie-xo-n": {
+        "position": [
+          23883.0859,
+          615.6567,
+          -942.4577
+        ],
+        "rotation": [
+          -0.1198,
+          80.8371,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s2-tie-xo-s": {
+        "position": [
+          23938.0926,
+          615.7718,
+          -938.0926
+        ],
+        "rotation": [
+          -0.1199,
+          80.837,
+          0.0
+        ]
       }
     },
     "segments": {
@@ -294,6 +318,16 @@
         "b": "jamesplotts/swdm/s1-east-sw",
         "groupId": "jamesplotts/swdm/stage1"
       },
+      "S27l": {
+        "a": "Nrji",
+        "b": "jamesplotts/swdm/s2-tie-xo-n",
+        "groupId": "sy-db"
+      },
+      "jamesplotts/swdm/s27l-west": {
+        "a": "jamesplotts/swdm/s2-tie-xo-n",
+        "b": "Nscu",
+        "groupId": "sy-db"
+      },
       "jamesplotts/swdm/s2-east": {
         "a": "Nocr",
         "b": "jamesplotts/swdm/s2-nj2f",
@@ -311,8 +345,19 @@
       },
       "jamesplotts/swdm/s2-03": {
         "a": "jamesplotts/swdm/s2-nrji",
+        "b": "jamesplotts/swdm/s2-tie-xo-s",
+        "groupId": "jamesplotts/swdm/stage2"
+      },
+      "jamesplotts/swdm/s2-03-w": {
+        "a": "jamesplotts/swdm/s2-tie-xo-s",
         "b": "jamesplotts/swdm/s2-nscu",
         "groupId": "jamesplotts/swdm/stage2"
+      },
+      "jamesplotts/swdm/s2-tie-xo": {
+        "a": "jamesplotts/swdm/s2-tie-xo-s",
+        "b": "jamesplotts/swdm/s2-tie-xo-n",
+        "groupId": "jamesplotts/swdm/stage2",
+        "priority": -1
       },
       "jamesplotts/swdm/s2-04": {
         "a": "jamesplotts/swdm/s2-nscu",

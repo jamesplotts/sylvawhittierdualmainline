@@ -42,7 +42,7 @@ namespace SylvaWhittierDualMainline
                 TrackGroupId = "jamesplotts/swdm/stage2",
                 PrerequisiteId = "swdm-stage1",
                 Title = "Dual Mainline 2: Sylva Depot to Dillsboro",
-                Description = "Survey and construct the second dual-mainline section from Sylva Depot west past Scott Tie Plant to Dillsboro Depot (~1.25 miles, including a 27.6 m parallel wooden bridge east of Dillsboro). Extends straight west off Sylva Depot's south siding and ties into Dillsboro Depot's south track while keeping crossovers at both ends. Stage your MoW train on Sylva Depot's south siding or completed Stage 1 track to build west off the mainline.",
+                Description = "Survey and construct the second dual-mainline section from Sylva Depot west past Scott Tie Plant to Dillsboro Depot (~1.28 miles, including a 27.6 m parallel wooden bridge east of Dillsboro and a backing crossover at Scott Tie Plant). Extends straight west off Sylva Depot's south siding and ties into Dillsboro Depot's south track while keeping crossovers at both ends. Stage your MoW train on Sylva Depot's south siding or completed Stage 1 track to build west off the mainline.",
                 Cost = 500
             }
         };

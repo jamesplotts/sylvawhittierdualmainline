@@ -252,8 +252,8 @@ def render_stage2(allN, allS, compN, compS):
     title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
 
-    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 2 Overhead Track Plan (v0.2.0)", font=h1, fill=(240, 244, 250))
-    d.text((22, 46), "2,008 m (1.25 mi) new track  |  4.45 m track centers  |  27.6 m parallel wooden bridge (flags=2)  |  Prereq: Stage 1 ($500)", font=small, fill=(165, 175, 190))
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 2 Overhead Track Plan (v0.2.1)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "2,063 m (1.28 mi) new track  |  4.45 m centers  |  27.6 m wood bridge (flags=2)  |  Scott Tie backing crossover  |  Prereq: Stage 1 ($500)", font=small, fill=(165, 175, 190))
 
     d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
     row1 = [
@@ -316,20 +316,20 @@ def render_stage2(allN, allS, compN, compS):
         west_labels, small, title_f,
     )
 
-    # Bottom-Center: Scott Tie Plant & CaptiveScottTie clearance detail
+    # Bottom-Center: Scott Tie Plant & backing crossover detail
     mid_labels = [
-        ("Nscu", "Scott Tie Lead (Nscu, N)", -10, -34, (215, 220, 228)),
-        ("Nqu3", "Mainline (North)", -30, -28, (215, 220, 228)),
-        (P + "s2-nscu", "Stage 2 (4.45m S, 6.7m clear of CST)", -48, 42, (255, 130, 95)),
-        (P + "s2-tie-w", "s2-tie-w", 0, 28, (255, 130, 95)),
+        ("Nscu", "Scott Tie Switch (Nscu -> Spug)", -48, -46, (215, 220, 228)),
+        (P + "s2-tie-xo-n", "XO North (30m E, dy=-0.02cm)", -10, -24, (255, 130, 95)),
+        (P + "s2-tie-xo-s", "XO South (55m, R=126m, dy=+0.02cm)", -35, 36, (255, 130, 95)),
+        (P + "s2-nscu", "Track 2 South (6.7m clear of CST)", -35, 48, (255, 130, 95)),
     ]
     draw_panel(
         im,
         (622, 636, 1188, H - 18),
-        (23470, 23980, -1045, -865),
+        (23590, 24020, -1025, -860),
         allN, allS, compN, compS,
         P + "stage2", {P + "stage1"},
-        "SCOTT TIE PLANT  —  Clear of CaptiveScottTie (North)",
+        "SCOTT TIE PLANT  —  Backing Crossover (Track 2 -> Spug)",
         mid_labels, small, title_f,
     )
 

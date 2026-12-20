@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_PATH = os.path.join(ROOT, "Data", "Map.json")
 SYLVATIE_PATH = "/home/jamesp/railroadermods/sylvatie/Data/Map.json"
 CST_PATH = "/home/jamesp/railroadermods/captivescotttie/Data/Map.json"
+DS_PATH = "/home/jamesp/railroadermods/dillsborosanity/Data/Map.json"
 P = "jamesplotts/swdm/"
 
 
@@ -45,7 +46,7 @@ def main():
         deg[sv["a"]] = deg.get(sv["a"], 0) + 1
         deg[sv["b"]] = deg.get(sv["b"], 0) + 1
 
-    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu"}
+    touched_nodes = set(mod["graph"]["nodes"]) | {"No9a", "Ngcv", "Ntbb", "N1oo", "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu", "Nahq", "Njl4", "N5ur", "N6cv"}
     for nk in sorted(touched_nodes):
         if nk not in allN:
             continue
@@ -70,6 +71,9 @@ def main():
         (P + "s2-tie-xo-n", "S27l", P + "s2-tie-xo"),
         (P + "s2-tie-xo-s", P + "s2-03-w", P + "s2-tie-xo"),
         ("Nldf", "S3wh", P + "s2-west"),
+        # Stage 3
+        ("Nahq", "Ssag", P + "s3-east"),
+        ("N5ur", "Ssua", P + "s3-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -147,6 +151,36 @@ def main():
         print(f"CLR  OK  {'S2 vs CaptiveScottTie':32s}: min_dist={min_cst:.2f} m")
         if min_cst < 4.0:
             errors.append(f"Stage 2 too close to CaptiveScottTie: {min_cst:.2f} m")
+
+    s3_pts = stage_pts(P + "stage3")
+    eng_pts = [p for sk, s in S.items() if s.get("groupId") in ("db-engsvc", "db-engsvc-lead") for p in bez(N[s["a"]], N[s["b"]], 25)]
+    d_eng = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s3_pts for b in eng_pts)
+    print(f"CLR  OK  {'S3 vs Dillsboro Engine Svc':32s}: min_dist={d_eng:.2f} m")
+    if d_eng < 4.5:
+        errors.append(f"Stage 3 too close to Dillsboro Engine Service: {d_eng:.2f} m")
+
+    if os.path.exists(DS_PATH):
+        ds = json.load(open(DS_PATH))
+        node_clash = set(mod["graph"]["nodes"]) & set(ds["graph"]["nodes"])
+        seg_clash = set(mod["graph"]["segments"]) & set(ds["graph"]["segments"])
+        if node_clash:
+            errors.append(f"Node clash with DillsboroSanity: {node_clash}")
+        if seg_clash:
+            errors.append(f"Segment clash with DillsboroSanity: {seg_clash}")
+        dsN = dict(allN)
+        for k, v in ds["graph"]["nodes"].items():
+            if v is not None and "position" in v:
+                dsN[k] = v
+        min_ds = 1e9
+        for dsid, s in ds["graph"]["segments"].items():
+            if s is None or dsid in ("Ssb4", "jamesplotts/dillsborosanity/main-west") or s["a"] not in dsN or s["b"] not in dsN:
+                continue
+            dpts = bez(dsN[s["a"]], dsN[s["b"]], 25)
+            d_d = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s3_pts for b in dpts)
+            min_ds = min(min_ds, d_d)
+        print(f"CLR  OK  {'S3 vs DillsboroSanity':32s}: min_dist={min_ds:.2f} m")
+        if min_ds < 4.5:
+            errors.append(f"Stage 3 too close to DillsboroSanity: {min_ds:.2f} m")
 
     if errors:
         print("\nERRORS:")

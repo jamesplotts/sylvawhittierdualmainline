@@ -13,8 +13,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAP_PATH = os.path.join(ROOT, "Data", "Map.json")
 SYLVATIE_PATH = "/home/jamesp/railroadermods/sylvatie/Data/Map.json"
 CST_PATH = "/home/jamesp/railroadermods/captivescotttie/Data/Map.json"
+DS_PATH = "/home/jamesp/railroadermods/dillsborosanity/Data/Map.json"
 OUT_STAGE1 = os.path.join(ROOT, "bin", "Screenshots", "stage1_overhead.png")
 OUT_STAGE2 = os.path.join(ROOT, "bin", "Screenshots", "stage2_overhead.png")
+OUT_STAGE3 = os.path.join(ROOT, "bin", "Screenshots", "stage3_overhead.png")
 P = "jamesplotts/swdm/"
 
 
@@ -48,6 +50,14 @@ def load_merged():
                 compN[k] = v
         for k, v in cst["graph"]["segments"].items():
             if v is not None and k.startswith("jamesplotts/cst/"):
+                compS[k] = v
+    if os.path.exists(DS_PATH):
+        ds = json.load(open(DS_PATH))
+        for k, v in ds["graph"]["nodes"].items():
+            if v is not None and "position" in v:
+                compN[k] = v
+        for k, v in ds["graph"]["segments"].items():
+            if v is not None and k.startswith("jamesplotts/dillsborosanity/") and k != "jamesplotts/dillsborosanity/main-west":
                 compS[k] = v
     return mod, allN, allS, compN, compS
 
@@ -169,12 +179,23 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
         if is_br:
             draw_bridge_ties(d, pts, (145, 115, 78), width=2, half_w=max(4, int(2.0 * scale)))
             d.line(pts, fill=(210, 185, 145), width=max(3, int(1.6 * scale)))
-        elif grp == "sylva-paperboard":
+        elif grp in ("sylva-paperboard", "db-yard", "dby-ext-2st"):
             d.line(pts, fill=(95, 155, 110), width=max(2, int(1.2 * scale)))
+        elif grp in ("db-engsvc", "db-engsvc-lead"):
+            d.line(pts, fill=(145, 150, 215), width=max(2, int(1.2 * scale)))
+        elif grp == "db-rock":
+            d.line(pts, fill=(170, 130, 85), width=max(2, int(1.1 * scale)))
         elif sk in ("S2f1", "Svhn", "Sr40"):
             d.line(pts, fill=(140, 140, 165), width=max(2, int(1.2 * scale)))
         else:
             d.line(pts, fill=(215, 220, 228), width=max(2, int(1.4 * scale)))
+
+    # Draw Dillsboro turntable if in view
+    tt = m["graph"]["turntables"].get("tt-dillsboro", {}).get("position")
+    if tt and x0 - 30 <= tt[0] <= x1 + 30 and z0 - 30 <= tt[2] <= z1 + 30:
+        tx, ty = tps(tt)
+        tr = max(6, int(15.0 * scale))
+        d.ellipse([tx - tr, ty - tr, tx + tr, ty + tr], outline=(215, 175, 95), width=2)
 
     # Companion mods (SylvaTie, CaptiveScottTie) in dashed cyan
     for sk, sv in compS.items():
@@ -356,9 +377,122 @@ def render_stage2(allN, allS, compN, compS):
     print("Saved:", OUT_STAGE2)
 
 
+def render_stage3(allN, allS, compN, compS):
+    W, H = 1800, 1200
+    im = Image.new("RGB", (W, H), (14, 16, 20))
+    d = ImageDraw.Draw(im)
+
+    h1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 3 Overhead Track Plan (v0.3.0)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "1,377 m (0.86 mi) North Bypass  |  R >= 233 m curves  |  Zero segment splits  |  Prereq: Stage 2 ($250)", font=small, fill=(165, 175, 190))
+
+    d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
+    row1 = [
+        ((255, 90, 54), "Stage 3 North Bypass"),
+        ((215, 220, 228), "Existing Main / Sidings"),
+        ((95, 155, 110), "Dillsboro Yard"),
+    ]
+    row2 = [
+        ((145, 150, 215), "Engine Service"),
+        ((70, 215, 235), "DillsboroSanity (dashed)"),
+        ((160, 115, 245), "Stage 2 Track"),
+    ]
+    lx = 985
+    for col, txt in row1:
+        d.line([(lx, 26), (lx + 22, 26)], fill=col, width=5)
+        d.text((lx + 28, 26), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 26
+    lx = 985
+    for col, txt in row2:
+        d.line([(lx, 49), (lx + 22, 49)], fill=col, width=5)
+        d.text((lx + 28, 49), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 26
+    d.text((W - 42, 38), "N ↑", font=title_f, fill=(200, 210, 225), anchor="mm")
+
+    # Top panel: Full Stage 3 overview (West Dillsboro Siding -> Dillsboro Yard/Engine Svc -> Dillsboro Depot)
+    overview_labels = [
+        ("N5ur", "West Tie-In (N5ur, West Dillsboro Siding)", 115, -14, (255, 130, 95)),
+        ("N6cv", "Ssua Crossover (N6cv)", -60, 28, (215, 220, 228)),
+        (P + "s3-bp-w", "North Bypass (10.4m N of DillsboroSanity, 15.5m S of Haywood Rd)", 115, -42, (255, 130, 95)),
+        ("Nlbz", "Dillsboro Yard (South)", 15, 36, (95, 155, 110)),
+        ("Noie", "US-441 Overpass", -20, -30, (190, 195, 205)),
+        ("Nahq", "East Tie-In (Nahq)", -25, -28, (255, 130, 95)),
+        ("Nldf", "<- Stage 2", 36, 20, (160, 115, 245)),
+    ]
+    draw_panel(
+        im,
+        (20, 78, W - 20, 620),
+        (20830, 22600, -1775, -1230),
+        allN, allS, compN, compS,
+        P + "stage3", {P + "stage1", P + "stage2"},
+        "FULL STAGE 3 OVERVIEW  —  West Dillsboro Siding (N5ur)  ←  Dillsboro North Bypass  ←  Dillsboro Depot (Nahq)",
+        overview_labels, small, title_f,
+    )
+
+    # Bottom-Left: West Detail (West Dillsboro Siding, N5ur/N6cv Ssua crossover)
+    west_labels = [
+        ("N5ur", "N5ur (New Turnout, dy=-0.01cm)", 92, -26, (255, 130, 95)),
+        ("N6cv", "N6cv (Ssua Crossover)", -68, 26, (215, 220, 228)),
+        (P + "s3-n6cv", "s3-n6cv (4.45m NE)", 72, -14, (255, 130, 95)),
+        (P + "s3-nfqs", "s3-nfqs (R=233m merge)", -74, 24, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (20, 636, 595, H - 18),
+        (20850, 21165, -1485, -1185),
+        allN, allS, compN, compS,
+        P + "stage3", {P + "stage1", P + "stage2"},
+        "WEST DETAIL  —  West Dillsboro Siding (N5ur / N6cv)",
+        west_labels, small, title_f,
+    )
+
+    # Bottom-Center: Roundhouse / Engine Service / DillsboroSanity Bypass Detail
+    mid_labels = [
+        (P + "s3-bp-e", "s3-bp-e (R=420m, 20m N of EngSvc)", 12, -38, (255, 130, 95)),
+        (P + "s3-bp-w", "s3-bp-w (10.4m N of rip2, 15.5m S of Rd)", 72, -36, (255, 130, 95)),
+        ("Nlbz", "Old Mainline + Dillsboro Yard (South)", 15, 36, (215, 220, 228)),
+        ("Nhnf", "Nhnf", -20, 22, (215, 220, 228)),
+    ]
+    draw_panel(
+        im,
+        (607, 636, 1215, H - 18),
+        (21210, 21740, -1765, -1510),
+        allN, allS, compN, compS,
+        P + "stage3", {P + "stage1", P + "stage2"},
+        "BYPASS DETAIL  —  Clear of Engine Service, DillsboroSanity & Haywood Rd",
+        mid_labels, small, title_f,
+    )
+
+    # Bottom-Right: East Detail (Dillsboro Depot West, Nahq/Njl4 Ssag crossover, US-441 Overpass)
+    east_labels = [
+        ("Nahq", "Nahq (New Turnout, dy=-0.03cm)", -28, -36, (255, 130, 95)),
+        ("Njl4", "Njl4 (Ssag Crossover)", 28, 34, (215, 220, 228)),
+        (P + "s3-njl4", "s3-njl4 (5.65m N)", -30, -32, (255, 130, 95)),
+        ("Noie", "US-441 Overpass (60m wide)", -25, -36, (190, 195, 205)),
+        ("Nmt7", "Dillsboro Yard E (Nmt7, South)", 42, 34, (95, 155, 110)),
+    ]
+    draw_panel(
+        im,
+        (1227, 636, W - 20, H - 18),
+        (21920, 22300, -1660, -1425),
+        allN, allS, compN, compS,
+        P + "stage3", {P + "stage1", P + "stage2"},
+        "EAST DETAIL  —  Dillsboro Depot W (Nahq / Ssag) & US-441",
+        east_labels, small, title_f,
+    )
+
+    os.makedirs(os.path.dirname(OUT_STAGE3), exist_ok=True)
+    im.save(OUT_STAGE3)
+    print("Saved:", OUT_STAGE3)
+
+
 def main():
     mod, allN, allS, compN, compS = load_merged()
     render_stage2(allN, allS, compN, compS)
+    render_stage3(allN, allS, compN, compS)
 
 
 if __name__ == "__main__":

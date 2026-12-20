@@ -20,7 +20,13 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Leaves the west end of Sylva Depot's south siding (`Nocr`) straight west, runs 4.45 m south of the existing mainline past Scott Tie Plant (and the **Captive Scott Tie Service** spurs on the north side), adds a **55 m backing crossover just east of `Nscu`** so trains on the south track can back straight across into the Scott Tie Plant spur (`Spug`), crosses a **new 27.6 m parallel wooden bridge** beside `Sa9y` (requiring bridge beams/wood and abutments), and ties into Dillsboro Depot's south main at `Nldf`.
 - **Operations:** Keeps `S5w1` (`Nocr` ↔ `Nj2f`) as the east crossover, `s2-tie-xo` as the Scott Tie Plant access crossover, and `S3wh` (`Nldf` ↔ `Navi`) as the west crossover so both tracks run continuously through Sylva Depot and Dillsboro Depot.
 
-*(Subsequent stages west toward West Dillsboro, Cowee Tunnel, Barkers Creek, Wilmot, and East Whittier Yard will be added in future releases.)*
+### Stage 3 — Dillsboro North Bypass (~0.86 mi / 1,377 m)
+- **Prerequisite:** *Dual Mainline 2: Sylva Depot to Dillsboro* (`swdm-stage2`)
+- **Survey / Start Cost:** $250
+- **Layout:** Leaves the west end of Dillsboro Depot's north siding (`Nahq`) straight southwest, passes under the US-441 highway overpass (16+ m clear of abutments), sweeps cleanly around the **north** side of Dillsboro Engine Service (20.2 m clear) and **Dillsboro Sanity** rip tracks (10.4 m clear) while staying 15+ m south of Haywood Road (`R ≥ 233 m`), and ties into West Dillsboro Passing Siding's northeast track (`N5ur`).
+- **Operations:** Zero existing segments split; keeps `Ssag` (`Nahq` ↔ `Njl4`) as the east crossover and `Ssua` (`N5ur` ↔ `N6cv`) as the west crossover so through trains bypass Dillsboro Yard and Engine Service completely without holding up local switching.
+
+*(Subsequent stages west through Cowee Bridge & Cowee Tunnel to Barkers Creek, Wilmot, and East Whittier Yard will be added in future releases.)*
 
 ## Installation
 
@@ -31,6 +37,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.3.0 (2026-12-20)
+- Added Stage 3: **Dual Mainline 3: Dillsboro North Bypass** (~0.86 mi / 1,377 m) connecting Dillsboro Depot's north siding (`Nahq`) around the north side of Dillsboro Engine Service to West Dillsboro Passing Siding (`N5ur`).
+- Chained onto Stage 2 (`swdm-stage2`), $250 survey fee, auto-enabled in Sandbox mode.
+- Zero existing segments split, verified 3D switch frogs (< 0.03 cm vertical error), all bypass curves `R ≥ 233 m`, and full clearance from Dillsboro Yard, Dillsboro Engine Service, and Dillsboro Sanity.
 
 ### 0.2.1 (2026-12-20)
 - Added a 55 m trailing/backing crossover (`s2-tie-xo`, `R = 126 m`, frog `dy = ±0.016 cm`) just east of the Scott Tie Plant switch (`Nscu`) in Stage 2 so trains on the south mainline can back across directly into the Scott Tie Plant spur (`Spug`).

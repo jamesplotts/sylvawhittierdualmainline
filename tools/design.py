@@ -49,6 +49,15 @@ def south_offset_westbound(nid, toward_west_nid, off_m=4.45):
     return node_obj([p[0] + sx * off_m, p[1], p[2] + sz * off_m], yaw, pitch)
 
 
+def north_offset_westbound(nid, toward_west_nid, off_m=4.45):
+    """Offset node nid to the NORTH/NE (right when traveling east->west toward toward_west_nid)."""
+    p = N[nid]["position"]
+    t, yaw, pitch = oriented_dir(nid, toward_west_nid)
+    L = math.hypot(t[0], t[2]) or 1.0
+    nx, nz = t[2] / L, -t[0] / L
+    return node_obj([p[0] + nx * off_m, p[1], p[2] + nz * off_m], yaw, pitch)
+
+
 def build_stage1():
     grp = PREFIX + "stage1"
     off = 4.45  # matches Sylva Depot siding spacing (No9a vs Nopo = 4.45 m)
@@ -216,9 +225,56 @@ def build_stage2():
     return groups, nodes, segments
 
 
+def build_stage3():
+    """
+    Stage 3: Dillsboro Depot to West Dillsboro Siding (~1,365 m / 0.85 mi, North Bypass).
+    - Leaves Dillsboro Depot's north siding (Nahq, deg 2 -> 3) straight SW, keeping Ssag
+      (Nahq <-> Njl4) as a built-in east crossover.
+    - Passes under the US-441 highway overpass (16+ m clear of abutments), runs north of
+      Dillsboro Yard, sweeps cleanly around the NORTH side of Dillsboro Engine Service
+      (20+ m clear) and DillsboroSanity rip tracks (10+ m clear) while staying 15+ m south
+      of Haywood Rd (db-haywood-west), all curves R >= 238 m.
+    - Rejoins 4.45 m NE of Nfqs -> N6cv and ties into West Dillsboro Siding's NE track
+      (N5ur, deg 2 -> 3), keeping Ssua (N5ur <-> N6cv) as a built-in west crossover.
+    - Zero existing segments split in Stage 3!
+    """
+    grp = PREFIX + "stage3"
+    off = 4.45
+
+    nodes = {
+        # Match Dillsboro Depot siding's 5.65 m spacing at Njl4 for a laser-straight Nahq turnout
+        PREFIX + "s3-njl4": north_offset_westbound("Njl4", "Noie", 5.65),
+        # Narrow gently to 4.45 m north past US-441 overpass (Noie) and Dillsboro Yard east (Nmt7)
+        PREFIX + "s3-nmt7": north_offset_westbound("Nmt7", "Ntky0olv6", off),
+        PREFIX + "s3-ndig": north_offset_westbound("Ndig", "N5ko", off),
+        # Sweeping North Bypass arc (R = 420 m / 500 m / 238 m) around Engine Service & DillsboroSanity
+        PREFIX + "s3-bp-e": node_obj([21600.0, 601.5, -1670.0], 279.0, 0.0),
+        PREFIX + "s3-bp-w": node_obj([21365.0, 601.25, -1596.0], 300.0, 0.06),
+        # Rejoin 4.45 m NE of West Dillsboro approach (Nfqs -> N6cv) and tie into N5ur
+        PREFIX + "s3-nfqs": north_offset_westbound("Nfqs", "N6cv", off),
+        PREFIX + "s3-n6cv": north_offset_westbound("N6cv", "N5ur", off),
+    }
+
+    segments = {
+        PREFIX + "s3-east": {"a": "Nahq", "b": PREFIX + "s3-njl4", "groupId": grp},
+        PREFIX + "s3-01": {"a": PREFIX + "s3-njl4", "b": PREFIX + "s3-nmt7", "groupId": grp},
+        PREFIX + "s3-02": {"a": PREFIX + "s3-nmt7", "b": PREFIX + "s3-ndig", "groupId": grp},
+        PREFIX + "s3-03": {"a": PREFIX + "s3-ndig", "b": PREFIX + "s3-bp-e", "groupId": grp},
+        PREFIX + "s3-04": {"a": PREFIX + "s3-bp-e", "b": PREFIX + "s3-bp-w", "groupId": grp},
+        PREFIX + "s3-05": {"a": PREFIX + "s3-bp-w", "b": PREFIX + "s3-nfqs", "groupId": grp},
+        PREFIX + "s3-06": {"a": PREFIX + "s3-nfqs", "b": PREFIX + "s3-n6cv", "groupId": grp},
+        PREFIX + "s3-west": {"a": PREFIX + "s3-n6cv", "b": "N5ur", "groupId": grp},
+    }
+
+    groups = {
+        grp: {"enabled": True, "available": False},
+    }
+    return groups, nodes, segments
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
-    for builder in (build_stage1, build_stage2):
+    for builder in (build_stage1, build_stage2, build_stage3):
         g, n, s = builder()
         groups.update(g)
         nodes.update(n)

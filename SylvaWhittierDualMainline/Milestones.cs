@@ -44,6 +44,16 @@ namespace SylvaWhittierDualMainline
                 Title = "Dual Mainline 2: Sylva Depot to Dillsboro",
                 Description = "Survey and construct the second dual-mainline section from Sylva Depot west past Scott Tie Plant to Dillsboro Depot (~1.28 miles, including a 27.6 m parallel wooden bridge east of Dillsboro and a backing crossover at Scott Tie Plant). Extends straight west off Sylva Depot's south siding and ties into Dillsboro Depot's south track while keeping crossovers at both ends. Stage your MoW train on Sylva Depot's south siding or completed Stage 1 track to build west off the mainline.",
                 Cost = 500
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage3",
+                FeatureId = "swdm-stage3",
+                TrackGroupId = "jamesplotts/swdm/stage3",
+                PrerequisiteId = "swdm-stage2",
+                Title = "Dual Mainline 3: Dillsboro North Bypass",
+                Description = "Survey and construct the third dual-mainline section bypassing Dillsboro Yard and Engine Service on the north side (~0.85 miles). Extends west from Dillsboro Depot's north siding under the US-441 overpass, sweeps cleanly north of the roundhouse and engine facility, and ties into West Dillsboro Siding while keeping crossovers at both ends. Stage your MoW train on Dillsboro Depot's north siding to build west off the mainline.",
+                Cost = 250
             }
         };
     }

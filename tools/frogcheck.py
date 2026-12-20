@@ -51,7 +51,7 @@ def main():
         "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu",
         "Nahq", "Njl4", "Nmt7", "Ntky0olv6",
         "Nhnf", "N4jx", "N5ur", "N6cv",
-        "N9rz", "N3d7", "Nson", "Nn83",
+        "N9rz", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
     }
     for nk in sorted(touched_nodes):
         if nk not in allN:
@@ -85,6 +85,8 @@ def main():
         ("N5ur", "Ssua", P + "s4-west"),
         # Stage 5 (West Dillsboro -> Barkers Creek, Cowee Bridge & Tunnel)
         ("N9rz", "Skm6", P + "s5-east"),
+        (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),
+        (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
         ("Nson", "Sv8d", P + "s5-west"),
     ]
     for sw, s1, s2 in switches:

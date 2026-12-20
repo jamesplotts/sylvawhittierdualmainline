@@ -523,8 +523,8 @@ def render_stage5(allN, allS, compN, compS):
     title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
 
-    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 5 Overhead Track Plan (v0.5.0)", font=h1, fill=(240, 244, 250))
-    d.text((22, 46), "3,124 m (1.94 mi)  |  60m Cowee Wood Bridge + 269m Cowee Tunnel (8m twin bore, explosives) + 35m Barkers Bridge  |  Prereq: Stage 4 ($750)", font=small, fill=(165, 175, 190))
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 5 Overhead Track Plan (v0.5.1)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "3,179 m (1.98 mi)  |  60m Cowee Bridge + 269m Cowee Tunnel (8m, explosives) + Barkers Pulpwood XO + 35m Bridge  |  Prereq: Stage 4 ($750)", font=small, fill=(165, 175, 190))
 
     d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
     row1 = [
@@ -568,20 +568,22 @@ def render_stage5(allN, allS, compN, compS):
         overview_labels, small, title_f,
     )
 
-    # Bottom-Left: Barkers Creek Detail (Nson, Nn83, Barkers Bridge, Pulpwood Spur)
+    # Bottom-Left: Barkers Creek Detail (Nson, Nn83, Barkers Bridge, Pulpwood Spur + Backing Crossover)
     west_labels = [
         ("Nson", "Nson (New Turnout, dy=0.00cm)", 110, -18, (255, 130, 95)),
         ("Nn83", "Nn83 (Sv8d Crossover)", -78, 22, (215, 220, 228)),
-        (P + "s5-28-nxub", "NEW Barkers Wood Bridge (35.4m)", 105, -28, (255, 200, 60)),
-        ("Nnns", "Pulpwood Spur (SW, 4.5m clear)", -90, 28, (215, 220, 228)),
+        (P + "s5-28-nxub", "NEW Barkers Wood Bridge (35.4m)", 105, -26, (255, 200, 60)),
+        ("Nnns", "Pulpwood Spur (Nnns, SW)", -88, 24, (215, 220, 228)),
+        (P + "s5-bc-xo-sw", "XO SW (35m SE, dy=-0.20cm)", -96, 30, (255, 130, 95)),
+        (P + "s5-bc-xo-ne", "XO NE (55m, dy=-0.06cm)", 92, -26, (255, 130, 95)),
     ]
     draw_panel(
         im,
         (20, 636, 595, H - 18),
-        (18140, 18540, 100, 490),
+        (18140, 18580, 75, 490),
         allN, allS, compN, compS,
         {P + "stage5"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4"},
-        "WEST DETAIL  —  Barkers Creek Siding (Nson) & Bridge",
+        "WEST DETAIL  —  Barkers Creek Siding, Bridge & Pulpwood XO",
         west_labels, small, title_f,
     )
 

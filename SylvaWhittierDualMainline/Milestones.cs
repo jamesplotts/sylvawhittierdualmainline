@@ -72,7 +72,7 @@ namespace SylvaWhittierDualMainline
                 TrackGroupId = "jamesplotts/swdm/stage5",
                 PrerequisiteId = "swdm-stage4",
                 Title = "Dual Mainline 5: West Dillsboro to Barkers Creek",
-                Description = "Survey and construct the mountain dual-mainline section from West Dillsboro through Cowee to Barkers Creek (~1.94 miles). Includes a 60 m parallel wooden Cowee Bridge, a 269 m parallel second Cowee Tunnel bore (requiring explosives/blasting and tunnel portals), and a 35 m parallel wooden bridge east of Barkers Creek. Stage your MoW train on West Dillsboro Siding or Barkers Creek Siding to build off the mainline.",
+                Description = "Survey and construct the mountain dual-mainline section from West Dillsboro through Cowee to Barkers Creek (~1.98 miles). Includes a 60 m parallel wooden Cowee Bridge, a 269 m parallel second Cowee Tunnel bore (requiring explosives/blasting and tunnel portals), a backing crossover for Barkers Creek Pulpwood Spur, and a 35 m parallel wooden bridge east of Barkers Creek. Stage your MoW train on West Dillsboro Siding or Barkers Creek Siding to build off the mainline.",
                 Cost = 750
             }
         };

@@ -339,11 +339,32 @@ def build_stage5():
         nodes[new_id] = north_offset_westbound(nid, nxt, off)
         node_ids.append(new_id)
 
+    # Barkers Creek Pulpwood backing crossover east of Nnns along Sgtv (145.1 m, group s1):
+    # bc-barkers road crosses Sgtv at d=7.6 m SE of Nnns; placing xo-sw at d=35 m SE and
+    # xo-ne at d=90 m SE keeps both switches 27+ m clear of the road crossing and lets trains
+    # on the north/NE track back NW straight across into the Pulpwood Spur (Sl75).
+    sgtv_e_pts = bez(N["Nnns"], N["Nl0e"], 400)  # Nnns -> Nl0e (SE)
+    ps_xo, hs_xo, pitchs_xo = sample_at_dist(sgtv_e_pts, 35.0)
+    nodes[PREFIX + "s5-bc-xo-sw"] = node_obj(ps_xo, hs_xo, pitchs_xo)
+
+    pn_xo_base, hn_xo, pitchn_xo = sample_at_dist(sgtv_e_pts, 90.0)
+    # Left of SE heading hn_xo is NE: (-cos h, sin h)
+    hr_xo = math.radians(hn_xo)
+    nodes[PREFIX + "s5-bc-xo-ne"] = node_obj(
+        [pn_xo_base[0] - math.cos(hr_xo) * 4.45, pn_xo_base[1], pn_xo_base[2] + math.sin(hr_xo) * 4.45],
+        hn_xo,
+        pitchn_xo,
+    )
+
     # Identify bridge & tunnel indices in chain:
     # Nrt5 (2) -> Nen8 (3): Cowee Bridge (flags=2)
     # Nfgs (4) -> Nder (5): Cowee Tunnel (flags=8)
+    # Nl0e (25) -> Nnns (26): split for Barkers Creek Pulpwood backing crossover
     # Nxub (28) -> N2vn (29): Barkers Creek Bridge (flags=2)
     segments = {
+        # Split Sgtv at s5-bc-xo-sw (both halves stay in s1 so base track is intact pre-Stage 5)
+        "Sgtv": {"a": "Nl0e", "b": PREFIX + "s5-bc-xo-sw", "groupId": "s1"},
+        PREFIX + "sgtv-west": {"a": PREFIX + "s5-bc-xo-sw", "b": "Nnns", "groupId": "s1"},
         PREFIX + "s5-east": {"a": "N9rz", "b": node_ids[0], "groupId": grp},
     }
     for i in range(len(node_ids) - 1):
@@ -354,6 +375,16 @@ def build_stage5():
         elif (u, v) == ("Nfgs", "Nder"):
             sid = PREFIX + "s5-cowee-tunnel"
             seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp, "flags": 8}
+        elif (u, v) == ("Nl0e", "Nnns"):
+            segments[f"{PREFIX}s5-{i + 1:02d}"] = {"a": node_ids[i], "b": PREFIX + "s5-bc-xo-ne", "groupId": grp}
+            segments[f"{PREFIX}s5-{i + 1:02d}-w"] = {"a": PREFIX + "s5-bc-xo-ne", "b": node_ids[i + 1], "groupId": grp}
+            segments[PREFIX + "s5-bc-xo"] = {
+                "a": PREFIX + "s5-bc-xo-ne",
+                "b": PREFIX + "s5-bc-xo-sw",
+                "groupId": grp,
+                "priority": -1,
+            }
+            continue
         elif (u, v) == ("Nxub", "N2vn"):
             sid = PREFIX + "s5-barkers-bridge"
             seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp, "flags": 2}

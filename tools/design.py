@@ -298,9 +298,81 @@ def build_stage4():
     return groups, nodes, segments
 
 
+def build_stage5():
+    """
+    Stage 5: West Dillsboro to Barkers Creek (~3,124 m / 1.94 mi, Cowee Bridge & Cowee Tunnel).
+    - Leaves West Dillsboro Passing Siding's NE track (N9rz, deg 2 -> 3), keeping Skm6
+      (N9rz <-> N3d7) as a built-in east crossover.
+    - Runs 4.45 m NE of the mainline across a new 60.0 m parallel wooden Cowee Bridge
+      (flags=2), widens smoothly to 8.0 m NE through a new 268.9 m parallel Cowee Tunnel
+      bore (flags=8 -> requires blasting/explosives & portals!) so the twin portals have
+      clean rock separation, tapers smoothly back to 4.45 m NE, clears Barkers Creek
+      Pulpwood Spur (SW side), crosses a new 35.4 m parallel wooden bridge beside S2aq
+      (flags=2), and ties straight into Barkers Creek Passing Siding's NE track (Nson,
+      deg 2 -> 3), keeping Sv8d (Nson <-> Nn83) as a built-in west crossover.
+    - Zero existing segments split in Stage 5!
+    """
+    grp = PREFIX + "stage5"
+
+    chain = [
+        "N3d7", "Ngfy", "Nrt5", "Nen8", "Nfgs", "Nder", "Nh6i",
+        "Ntky0fu3p", "Ntky0wv29", "N9s8", "Ns8i", "Nsmh", "N2wu", "Nurm",
+        "N9ph", "N2vz", "Nosq", "Nhfo", "Njdo", "Ntq5", "Noms", "Nstz",
+        "N2hd", "Nuj8", "N3z0", "Nl0e", "Nnns", "Nbfe", "Nxub", "N2vn", "Nn83",
+    ]
+    # 8.0 m NE through Cowee Tunnel (Nfgs -> Nder -> Nh6i) for clean twin portals,
+    # tapering smoothly back to 4.45 m NE west of Nh6i.
+    tunnel_offs = {
+        "Nfgs": 8.0,
+        "Nder": 8.0,
+        "Nh6i": 8.0,
+        "Ntky0fu3p": 6.5,
+        "Ntky0wv29": 4.8,
+    }
+
+    nodes = {}
+    node_ids = []
+    for i, nid in enumerate(chain):
+        off = tunnel_offs.get(nid, 4.45)
+        nxt = chain[i + 1] if i < len(chain) - 1 else "Nla5"
+        new_id = f"{PREFIX}s5-{i:02d}-{nid.lower()}"
+        nodes[new_id] = north_offset_westbound(nid, nxt, off)
+        node_ids.append(new_id)
+
+    # Identify bridge & tunnel indices in chain:
+    # Nrt5 (2) -> Nen8 (3): Cowee Bridge (flags=2)
+    # Nfgs (4) -> Nder (5): Cowee Tunnel (flags=8)
+    # Nxub (28) -> N2vn (29): Barkers Creek Bridge (flags=2)
+    segments = {
+        PREFIX + "s5-east": {"a": "N9rz", "b": node_ids[0], "groupId": grp},
+    }
+    for i in range(len(node_ids) - 1):
+        u, v = chain[i], chain[i + 1]
+        if (u, v) == ("Nrt5", "Nen8"):
+            sid = PREFIX + "s5-cowee-bridge"
+            seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp, "flags": 2}
+        elif (u, v) == ("Nfgs", "Nder"):
+            sid = PREFIX + "s5-cowee-tunnel"
+            seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp, "flags": 8}
+        elif (u, v) == ("Nxub", "N2vn"):
+            sid = PREFIX + "s5-barkers-bridge"
+            seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp, "flags": 2}
+        else:
+            sid = f"{PREFIX}s5-{i + 1:02d}"
+            seg = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp}
+        segments[sid] = seg
+
+    segments[PREFIX + "s5-west"] = {"a": node_ids[-1], "b": "Nson", "groupId": grp}
+
+    groups = {
+        grp: {"enabled": True, "available": False},
+    }
+    return groups, nodes, segments
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
-    for builder in (build_stage1, build_stage2, build_stage3, build_stage4):
+    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5):
         g, n, s = builder()
         groups.update(g)
         nodes.update(n)

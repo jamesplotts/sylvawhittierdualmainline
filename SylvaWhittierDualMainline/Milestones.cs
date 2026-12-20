@@ -64,6 +64,16 @@ namespace SylvaWhittierDualMainline
                 Title = "Dual Mainline 4: Dillsboro Yard to West Dillsboro",
                 Description = "Survey and construct the short dual-mainline section on the west side of Dillsboro Yard (~0.22 miles). Doubles the mainline from just east of the Dillsboro Yard west switch along the northeast side into West Dillsboro Passing Siding while keeping a crossover at West Dillsboro. Stage your MoW train on West Dillsboro Siding to build east off the mainline.",
                 Cost = 250
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage5",
+                FeatureId = "swdm-stage5",
+                TrackGroupId = "jamesplotts/swdm/stage5",
+                PrerequisiteId = "swdm-stage4",
+                Title = "Dual Mainline 5: West Dillsboro to Barkers Creek",
+                Description = "Survey and construct the mountain dual-mainline section from West Dillsboro through Cowee to Barkers Creek (~1.94 miles). Includes a 60 m parallel wooden Cowee Bridge, a 269 m parallel second Cowee Tunnel bore (requiring explosives/blasting and tunnel portals), and a 35 m parallel wooden bridge east of Barkers Creek. Stage your MoW train on West Dillsboro Siding or Barkers Creek Siding to build off the mainline.",
+                Cost = 750
             }
         };
     }

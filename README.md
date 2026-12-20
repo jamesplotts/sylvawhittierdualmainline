@@ -32,7 +32,13 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Branches off `Sjkz` 60 m southeast of Dillsboro Yard's west switch (`N4jx`), runs 4.45 m northeast of the mainline past `N4jx`, `Nxfb`, `Nfqs`, and `N6cv`, and ties directly into West Dillsboro Passing Siding's northeast track (`N5ur`).
 - **Operations:** Keeps `Ssua` (`N5ur` ↔ `N6cv`) as the west crossover and stays completely clear of Dillsboro Yard, Dillsboro Engine Service, and Dillsboro Sanity. Park your MoW train on West Dillsboro Siding (`S3uf`) to build east off the mainline.
 
-*(Subsequent stages west through Cowee Bridge & Cowee Tunnel to Barkers Creek, Wilmot, and East Whittier Yard will be added in future releases.)*
+### Stage 5 — West Dillsboro to Barkers Creek (~1.94 mi / 3,124 m)
+- **Prerequisite:** *Dual Mainline 4: Dillsboro Yard to West Dillsboro* (`swdm-stage4`)
+- **Survey / Start Cost:** $750
+- **Layout:** Leaves West Dillsboro Passing Siding's northeast track (`N9rz`), crosses a **new 60.0 m parallel wooden Cowee Bridge** (`flags = 2`), widens smoothly to **8.0 m** track centers through a **new 268.9 m parallel Cowee Tunnel bore** (`flags = 8`, requiring blasting/explosives and tunnel portals with rock separation between portals), tapers smoothly back to 4.45 m NE, stays completely clear of Barkers Creek Pulpwood Spur (southwest side), crosses a **new 35.4 m parallel wooden bridge** beside `S2aq` (`flags = 2`), and ties directly into Barkers Creek Passing Siding's northeast track (`Nson`).
+- **Operations:** Zero existing segments split; keeps `Skm6` (`N9rz` ↔ `N3d7`) and `Sv8d` (`Nson` ↔ `Nn83`) as crossovers at both ends, letting MoW trains build from either West Dillsboro Siding or Barkers Creek Siding off the active mainline.
+
+*(Subsequent stages west from Barkers Creek to Wilmot and East Whittier Yard will be added in future releases.)*
 
 ## Installation
 
@@ -43,6 +49,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.5.0 (2026-12-20)
+- Added Stage 5: **Dual Mainline 5: West Dillsboro to Barkers Creek** (~1.94 mi / 3,124 m), chained onto Stage 4 (`swdm-stage4`), $750 survey fee, auto-enabled in Sandbox.
+- Includes a 60.0 m parallel wooden Cowee Bridge (`flags = 2`), a 268.9 m parallel Cowee Tunnel bore (`flags = 8`, explosives/blasting & portals) widened to 8.0 m centers for clean twin portals, and a 35.4 m parallel wooden bridge east of Barkers Creek (`flags = 2`).
+- Zero existing segments split (`N9rz` and `Nson` turnouts with built-in crossovers `Skm6` and `Sv8d`), verified 3D switch frogs (`dy = +0.002 cm` / `0.000 cm`), and full clearance from the Tuckasegee River and Barkers Creek Pulpwood Spur.
 
 ### 0.4.0 (2026-12-20)
 - Replaced the Dillsboro North Bypass with two short, clean Dillsboro Yard approach stages:

@@ -51,6 +51,7 @@ def main():
         "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu",
         "Nahq", "Njl4", "Nmt7", "Ntky0olv6",
         "Nhnf", "N4jx", "N5ur", "N6cv",
+        "N9rz", "N3d7", "Nson", "Nn83",
     }
     for nk in sorted(touched_nodes):
         if nk not in allN:
@@ -82,6 +83,9 @@ def main():
         # Stage 4 (Dillsboro Yard West -> West Dillsboro Siding)
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
+        # Stage 5 (West Dillsboro -> Barkers Creek, Cowee Bridge & Tunnel)
+        ("N9rz", "Skm6", P + "s5-east"),
+        ("Nson", "Sv8d", P + "s5-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -93,14 +97,22 @@ def main():
             if abs(diff_cm) >= 2.0:
                 errors.append(f"Switch {sw}: frog vertical diff {diff_cm:.2f} cm >= 2.0 cm")
 
-    # 3. Verify wooden bridge flags
-    for bseg in (P + "s1-bridge", P + "s2-bridge"):
+    # 3. Verify wooden bridge (flags=2) and tunnel (flags=8) flags
+    for bseg in (P + "s1-bridge", P + "s2-bridge", P + "s5-cowee-bridge", P + "s5-barkers-bridge"):
         br = allS.get(bseg)
         if not br or br.get("flags") != 2:
             errors.append(f"{bseg} missing flags=2 (wooden bridge)")
         else:
             L = length(bez(allN[br["a"]], allN[br["b"]], 60))
             print(f"BRDG OK  {bseg:32s}: flags=2 (wooden bridge, {L:.1f} m)")
+
+    for tseg in (P + "s5-cowee-tunnel",):
+        tn = allS.get(tseg)
+        if not tn or tn.get("flags") != 8:
+            errors.append(f"{tseg} missing flags=8 (tunnel / explosives)")
+        else:
+            L = length(bez(allN[tn["a"]], allN[tn["b"]], 60))
+            print(f"TUNL OK  {tseg:32s}: flags=8 (tunnel w/ blasting & portals, {L:.1f} m)")
 
     # 4. Clearance checks vs Sve0, SylvaTie, and CaptiveScottTie
     def stage_pts(grp):
@@ -189,6 +201,13 @@ def main():
     d_dby4 = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s4_pts for b in dby_pts)
     print(f"CLR  OK  {'S3 vs Dillsboro Yard':32s}: min_dist={d_dby3:.2f} m")
     print(f"CLR  OK  {'S4 vs Dillsboro Yard':32s}: min_dist={d_dby4:.2f} m")
+
+    s5_pts = stage_pts(P + "stage5")
+    bc_pts = [p for sk in ("Sl75", "Spgl") for p in bez(N[S[sk]["a"]], N[S[sk]["b"]], 30)]
+    d_bc = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s5_pts for b in bc_pts)
+    print(f"CLR  OK  {'S5 vs Barkers Pulpwood Spur':32s}: min_dist={d_bc:.2f} m")
+    if d_bc < 4.0:
+        errors.append(f"Stage 5 too close to Barkers Creek Pulpwood Spur: {d_bc:.2f} m")
 
     if errors:
         print("\nERRORS:")

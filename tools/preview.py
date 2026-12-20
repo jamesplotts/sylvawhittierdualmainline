@@ -17,6 +17,7 @@ DS_PATH = "/home/jamesp/railroadermods/dillsborosanity/Data/Map.json"
 OUT_STAGE1 = os.path.join(ROOT, "bin", "Screenshots", "stage1_overhead.png")
 OUT_STAGE2 = os.path.join(ROOT, "bin", "Screenshots", "stage2_overhead.png")
 OUT_STAGE3 = os.path.join(ROOT, "bin", "Screenshots", "stage3_overhead.png")
+OUT_STAGE5 = os.path.join(ROOT, "bin", "Screenshots", "stage5_overhead.png")
 P = "jamesplotts/swdm/"
 
 
@@ -85,6 +86,32 @@ def draw_bridge_ties(d, pts, color, width=2, half_w=5):
 
 
 def draw_roads(d, tp, x0, x1, z0, z1, scale):
+    # Rivers first (soft dark river blue)
+    for rid, obj in O.items():
+        if obj.get("builtinId") != "river":
+            continue
+        op = obj.get("position", [0, 0, 0])
+        pts_dict = obj.get("params", {}).get("points", {})
+        if not pts_dict:
+            continue
+        wpts = []
+        for k in sorted(pts_dict.keys()):
+            pt = pts_dict[k]
+            if not pt or "position" not in pt:
+                continue
+            rp = pt["position"]
+            wpts.append((op[0] + rp[0], op[1] + rp[1], op[2] + rp[2], pt.get("width", 28.0)))
+        for i in range(len(wpts) - 1):
+            a, b = wpts[i], wpts[i + 1]
+            if max(a[0], b[0]) < x0 - 80 or min(a[0], b[0]) > x1 + 80:
+                continue
+            if max(a[2], b[2]) < z0 - 80 or min(a[2], b[2]) > z1 + 80:
+                continue
+            rw = max(6, int(((a[3] + b[3]) * 0.5) * scale))
+            d.line([tp(a), tp(b)], fill=(25, 44, 66), width=rw)
+            if rw > 8:
+                d.line([tp(a), tp(b)], fill=(31, 56, 84), width=rw - 6)
+
     for rid, obj in O.items():
         if obj.get("builtinId") != "road":
             continue
@@ -178,9 +205,13 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
             continue
         pts = [tps(p) for p in bez(na, nb, 60)]
         is_br = (sv.get("flags") or 0) & 2
+        is_tun = (sv.get("flags") or 0) & 8
         if is_br:
             draw_bridge_ties(d, pts, (145, 115, 78), width=2, half_w=max(4, int(2.0 * scale)))
             d.line(pts, fill=(210, 185, 145), width=max(3, int(1.6 * scale)))
+        elif is_tun:
+            d.line(pts, fill=(115, 105, 130), width=max(6, int(3.2 * scale)))
+            draw_dashed(d, pts, fill=(215, 220, 228), width=max(2, int(1.3 * scale)), step=8)
         elif grp in ("sylva-paperboard", "db-yard", "dby-ext-2st"):
             d.line(pts, fill=(95, 155, 110), width=max(2, int(1.2 * scale)))
         elif grp in ("db-engsvc", "db-engsvc-lead"):
@@ -230,9 +261,13 @@ def draw_panel(im, box, bounds, allN, allS, compN, compS, highlight_grp, prev_gr
             continue
         pts = [tps(p) for p in bez(na, nb, 80)]
         is_br = (sv.get("flags") or 0) & 2
+        is_tun = (sv.get("flags") or 0) & 8
         if is_br:
             draw_bridge_ties(d, pts, (255, 185, 45), width=2, half_w=max(5, int(2.4 * scale)))
             d.line(pts, fill=(255, 200, 60), width=max(4, int(2.0 * scale)))
+        elif is_tun:
+            d.line(pts, fill=(140, 60, 175), width=max(7, int(3.5 * scale)))
+            draw_dashed(d, pts, fill=(255, 130, 235), width=max(3, int(1.7 * scale)), step=8)
         else:
             d.line(pts, fill=(255, 90, 54), width=max(3, int(1.8 * scale)))
 
@@ -479,10 +514,124 @@ def render_stage3_4(allN, allS, compN, compS):
     print("Saved:", OUT_STAGE3)
 
 
+def render_stage5(allN, allS, compN, compS):
+    W, H = 1800, 1200
+    im = Image.new("RGB", (W, H), (14, 16, 20))
+    d = ImageDraw.Draw(im)
+
+    h1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 5 Overhead Track Plan (v0.5.0)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "3,124 m (1.94 mi)  |  60m Cowee Wood Bridge + 269m Cowee Tunnel (8m twin bore, explosives) + 35m Barkers Bridge  |  Prereq: Stage 4 ($750)", font=small, fill=(165, 175, 190))
+
+    d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
+    row1 = [
+        ((255, 90, 54), "Stage 5 New Track"),
+        ((255, 200, 60), "New Wooden Bridges (flags=2)"),
+        ((255, 130, 235), "New Cowee Tunnel (flags=8)"),
+    ]
+    row2 = [
+        ((215, 220, 228), "Existing Mainline / Sidings"),
+        ((31, 56, 84), "Tuckasegee River"),
+    ]
+    lx = 985
+    for col, txt in row1:
+        d.line([(lx, 26), (lx + 22, 26)], fill=col, width=5)
+        d.text((lx + 28, 26), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 22
+    lx = 985
+    for col, txt in row2:
+        d.line([(lx, 49), (lx + 22, 49)], fill=col, width=5)
+        d.text((lx + 28, 49), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 26
+    d.text((W - 42, 38), "N ↑", font=title_f, fill=(200, 210, 225), anchor="mm")
+
+    # Top panel: Full Stage 5 overview (Barkers Creek Siding -> Cowee Tunnel & Bridge -> West Dillsboro Siding)
+    overview_labels = [
+        ("Nson", "West Tie-In: Barkers Creek (Nson)", 115, 22, (255, 130, 95)),
+        (P + "s5-28-nxub", "NEW Barkers Wood Bridge (35m)", 115, -24, (255, 200, 60)),
+        ("Nnns", "Pulpwood Spur (SW)", -72, 24, (215, 220, 228)),
+        ("Nosq", "River Valley Parallel (4.45m NE)", 0, 32, (255, 130, 95)),
+        (P + "s5-04-nfgs", "NEW Cowee Tunnel (269m, 8m centers, explosives)", -85, -38, (255, 150, 240)),
+        (P + "s5-02-nrt5", "NEW Cowee Wood Bridge (60m)", -115, 10, (255, 200, 60)),
+        ("N9rz", "East Tie-In: West Dillsboro (N9rz)", -125, -14, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (20, 78, W - 20, 620),
+        (18050, 20880, -1000, 520),
+        allN, allS, compN, compS,
+        {P + "stage5"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4"},
+        "FULL STAGE 5 OVERVIEW  —  Barkers Creek Siding (Nson)  ←  Cowee Tunnel & Bridge  ←  West Dillsboro (N9rz)",
+        overview_labels, small, title_f,
+    )
+
+    # Bottom-Left: Barkers Creek Detail (Nson, Nn83, Barkers Bridge, Pulpwood Spur)
+    west_labels = [
+        ("Nson", "Nson (New Turnout, dy=0.00cm)", 110, -18, (255, 130, 95)),
+        ("Nn83", "Nn83 (Sv8d Crossover)", -78, 22, (215, 220, 228)),
+        (P + "s5-28-nxub", "NEW Barkers Wood Bridge (35.4m)", 105, -28, (255, 200, 60)),
+        ("Nnns", "Pulpwood Spur (SW, 4.5m clear)", -90, 28, (215, 220, 228)),
+    ]
+    draw_panel(
+        im,
+        (20, 636, 595, H - 18),
+        (18140, 18540, 100, 490),
+        allN, allS, compN, compS,
+        {P + "stage5"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4"},
+        "WEST DETAIL  —  Barkers Creek Siding (Nson) & Bridge",
+        west_labels, small, title_f,
+    )
+
+    # Bottom-Center: Cowee Bridge & Cowee Tunnel Twin Bores Detail!
+    mid_labels = [
+        (P + "s5-02-nrt5", "NEW Cowee Bridge (60m, flags=2)", -125, 14, (255, 200, 60)),
+        (P + "s5-03-nen8", "Widen 4.45m -> 8.0m NE", -115, 26, (255, 130, 95)),
+        (P + "s5-04-nfgs", "NEW Cowee Tunnel E Portal (8m)", 22, -48, (255, 150, 240)),
+        (P + "s5-05-nder", "NEW Tunnel W Portal (flags=8)", 12, -36, (255, 150, 240)),
+        ("Nder", "Old Cowee Tunnel (264m)", -52, 34, (215, 220, 228)),
+        (P + "s5-07-ntky0fu3p", "Taper 8m -> 4.45m", 0, -28, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (607, 636, 1215, H - 18),
+        (20160, 20810, -790, -420),
+        allN, allS, compN, compS,
+        {P + "stage5"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4"},
+        "COWEE DETAIL  —  Parallel Wood Bridge (60m) & Twin Tunnel (8m centers)",
+        mid_labels, small, title_f,
+    )
+
+    # Bottom-Right: West Dillsboro West End Detail (N9rz, Nxvg, N3d7, Cowee Bridge approach)
+    east_labels = [
+        ("N9rz", "N9rz (New Turnout, dy=+0.002cm)", 118, 12, (255, 130, 95)),
+        ("Nxvg", "West Dillsboro SW Siding", -96, 16, (215, 220, 228)),
+        ("N3d7", "N3d7 (Skm6 Crossover)", -84, 10, (215, 220, 228)),
+        (P + "s5-00-n3d7", "s5-00 (4.45m NE, R=194m)", 98, -10, (255, 130, 95)),
+        (P + "s5-02-nrt5", "NEW Cowee Bridge (60m)", 92, -16, (255, 200, 60)),
+    ]
+    draw_panel(
+        im,
+        (1227, 636, W - 20, H - 18),
+        (20560, 20870, -965, -650),
+        allN, allS, compN, compS,
+        {P + "stage5"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4"},
+        "EAST DETAIL  —  West Dillsboro (N9rz / Skm6) & Cowee Bridge",
+        east_labels, small, title_f,
+    )
+
+    os.makedirs(os.path.dirname(OUT_STAGE5), exist_ok=True)
+    im.save(OUT_STAGE5)
+    print("Saved:", OUT_STAGE5)
+
+
 def main():
     mod, allN, allS, compN, compS = load_merged()
     render_stage2(allN, allS, compN, compS)
     render_stage3_4(allN, allS, compN, compS)
+    render_stage5(allN, allS, compN, compS)
 
 
 if __name__ == "__main__":

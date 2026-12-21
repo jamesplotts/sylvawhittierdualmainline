@@ -250,6 +250,7 @@ namespace SylvaWhittierDualMainline
                             new SpanSlice(P + "s7-03", 0f, 1f),
                             new SpanSlice(P + "s7-02", 0f, 1f),
                             new SpanSlice(P + "s7-01", 0f, 1f),
+                            new SpanSlice(P + "s7-00", 0f, 1f),
                         },
                     },
                 },

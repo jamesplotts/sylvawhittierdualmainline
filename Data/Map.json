@@ -1147,6 +1147,30 @@
           0.0
         ]
       },
+      "jamesplotts/swdm/s7-east-sw": {
+        "position": [
+          15143.3896,
+          568.4674,
+          2920.1213
+        ],
+        "rotation": [
+          -0.0352,
+          357.9742,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s7-pre-nd8q": {
+        "position": [
+          15140.3385,
+          568.4758,
+          2982.064
+        ],
+        "rotation": [
+          0.0,
+          2.1222,
+          0.0
+        ]
+      },
       "jamesplotts/swdm/s7-00-nd8q": {
         "position": [
           15140.8909,
@@ -1831,8 +1855,25 @@
         "b": "Nwrb",
         "groupId": "jamesplotts/swdm/stage6"
       },
+      "Stky0uaua": {
+        "a": "Nv9t",
+        "b": "jamesplotts/swdm/s7-east-sw",
+        "groupId": "s1",
+        "speedLimit": 45
+      },
+      "jamesplotts/swdm/uaua-north": {
+        "a": "jamesplotts/swdm/s7-east-sw",
+        "b": "Nss8",
+        "groupId": "s1",
+        "speedLimit": 45
+      },
       "jamesplotts/swdm/s7-east": {
-        "a": "Nss8",
+        "a": "jamesplotts/swdm/s7-east-sw",
+        "b": "jamesplotts/swdm/s7-pre-nd8q",
+        "groupId": "jamesplotts/swdm/stage7"
+      },
+      "jamesplotts/swdm/s7-00": {
+        "a": "jamesplotts/swdm/s7-pre-nd8q",
         "b": "jamesplotts/swdm/s7-00-nd8q",
         "groupId": "jamesplotts/swdm/stage7"
       },

@@ -820,21 +820,21 @@ def render_stage7(allN, allS, compN, compS):
         west_labels, small, title_f,
     )
 
-    # Bottom-Right: Wilmot Siding West End Detail (Nss8, Nhes, Nd8q, S7so crossover, N2cc)
+    # Bottom-Right: Wilmot / Thomas Valley Siding North End Detail (s7-east-sw, Nss8, Nhes, s7-pre-nd8q, Nd8q, N2cc)
     east_labels = [
-        ("Nhes", "Wilmot NE Siding (Nhes, MoW staging)", 150, 14, (215, 220, 228)),
-        ("Nss8", "Nss8 (New Turnout, R=113m, dy=0.00cm)", -160, 14, (255, 130, 95)),
-        ("Nd8q", "Nd8q (S7so Crossover)", 105, -10, (215, 220, 228)),
-        (P + "s7-00-nd8q", "s7-00-nd8q (4.45m SW, flat)", -125, -14, (255, 130, 95)),
+        ("Nhes", "Thomas Valley NE Siding (Nhes, MoW staging)", 165, 10, (215, 220, 228)),
+        (P + "s7-east-sw", "s7-east-sw (25m S, R=163m, dy=0.00cm)", -160, 14, (255, 130, 95)),
+        ("Nd8q", "Nd8q (4.45m clear!)", 100, -10, (215, 220, 228)),
+        (P + "s7-pre-nd8q", "s7-pre-nd8q (4.45m SW, 15m before Nd8q)", -165, -8, (255, 130, 95)),
         ("N2cc", "Mainline Westbound (Ssl8)", 110, -14, (215, 220, 228)),
     ]
     draw_panel(
         im,
         (W // 2 + 8, 636, W - 20, H - 18),
-        (14980, 15320, 2890, 3190),
+        (14980, 15320, 2870, 3170),
         allN, allS, compN, compS,
         {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
-        "EAST DETAIL  —  Wilmot Passing Siding West (Nss8 / S7so Crossover)",
+        "EAST DETAIL  —  Thomas Valley / Wilmot Siding North (s7-east-sw / Nd8q — 4.45m Clear)",
         east_labels, small, title_f,
     )
 

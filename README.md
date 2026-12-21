@@ -62,6 +62,9 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.7.4 (2026-12-20)
+- Fixed the Thomas Valley (Wilmot) Siding north tie-in squeeze in Stage 7 (`s7-east` previously branched from `Nss8` right beside `S7so` on a tight `R = 113 m` curve, staying `< 4 m` from `S7so` almost all the way to `Nd8q`): moved the Stage 7 east turnout **25 m south onto `Stky0uaua`** (`s7-east-sw`, `18.6 m` north of `TV-W Main`, `R = 163 m`, frog `dy = -0.003 cm`) so Track 2 reaches **full `4.45 m` separation 15 m BEFORE `Nd8q`** (`s7-pre-nd8q`) and runs dead-straight parallel past `Nd8q`.
+
 ### 0.7.3 (2026-12-20)
 - Fixed the Barkers Creek Siding north tie-in pinch in Stage 6 (`s6-east` was passing `2.71 m` from switch `N8ua` due to short `Sn4t = 33.7 m`): moved the Stage 6 east turnout 35 m south onto `Sekk` (`s6-east-sw`, `R = 280 m`, frog `dy = +0.72 cm`) so Track 2 reaches full **`4.45 m`** separation before `N8ua` (`s6-00-n8ua`).
 - Audited all 12 siding tie-ins across Stages 1–7 and caught & fixed the matching pinch at Dillsboro Depot East in Stage 2 (`Navi` was `2.66 m` due to short `S3wh = 34.1 m`): moved the Stage 2 west turnout 30 m west onto `S2kj` (`s2-west-sw`, `R = 173 m`, frog `dy = -0.11 cm`) so Track 2 reaches full **`4.45 m`** separation past `Navi` (`s2-navi`).

@@ -97,7 +97,7 @@ def main():
         (P + "s6-schist-xo-sw", P + "s6-20-w", P + "s6-schist-xo"),
         ("Nwrb", "Soe2", P + "s6-west"),
         # Stage 7 (Wilmot West -> East Whittier Yard East)
-        ("Nss8", "S7so", P + "s7-east"),
+        (P + "s7-east-sw", P + "uaua-north", P + "s7-east"),
         ("Ntky0wvtf", "Stky02qiu", P + "s7-west"),
     ]
     for sw, s1, s2 in switches:
@@ -269,7 +269,7 @@ def main():
         ("S5 W vs Nn83", P + "s5-west", "Nn83"),
         ("S6 E vs N8ua", P + "s6-east", "N8ua"),
         ("S6 W vs Nfif", P + "s6-west", "Nfif"),
-        ("S7 E vs Nd8q", P + "s7-east", "Nd8q"),
+        ("S7 E vs Nd8q", P + "s7-00", "Nd8q"),
     ]
     for label, seg_id, sw_nid in adj_sw_checks:
         sv = allS[seg_id]

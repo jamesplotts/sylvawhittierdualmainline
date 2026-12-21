@@ -524,12 +524,29 @@ def build_stage7():
     ]
 
     nodes = {}
+    # Move east turnout 25 m south of Nss8 onto Stky0uaua (18.6 m north of TV-W Main) so Stage 7
+    # reaches full 4.45 m SW separation 15 m BEFORE Nd8q (s7-pre-nd8q) on a smooth R=163 m curve
+    # (frog=20.9 m, dy=-0.003 cm) and runs straight parallel past Nd8q.
+    uaua_s = bez(N["Nss8"], N["Nv9t"], 400)  # southbound Nss8 -> Nv9t
+    pe_sw, he_sw, pitche_sw = sample_at_dist(uaua_s, 25.0)
+    nodes[PREFIX + "s7-east-sw"] = node_obj(pe_sw, (he_sw + 180.0) % 360.0, -pitche_sw)
+
+    s7so_s = bez(N["Nd8q"], N["Nss8"], 200)  # southbound Nd8q -> Nss8
+    p_pre, h_pre_s, _ = sample_at_dist(s7so_s, 15.0)
+    h_pre = (h_pre_s + 180.0) % 360.0
+    hr_pre = math.radians(h_pre)
+    nodes[PREFIX + "s7-pre-nd8q"] = node_obj(
+        [p_pre[0] - math.cos(hr_pre) * off, p_pre[1], p_pre[2] + math.sin(hr_pre) * off],
+        h_pre,
+        0.0,
+    )
+
     node_ids = []
     for i, nid in enumerate(chain):
         nxt = chain[i + 1] if i < len(chain) - 1 else "Ntky0wvtf"
         new_id = f"{PREFIX}s7-{i:02d}-{nid.lower()}"
         nobj = south_offset_westbound(nid, nxt, off)
-        # Keep Nd8q offset flat (pitch=0.0) matching Nd8q's base grade break so Nss8 frog dy=0.000 cm
+        # Keep Nd8q offset flat (pitch=0.0) matching Nd8q's base grade break
         if nid == "Nd8q":
             nobj["rotation"][0] = 0.0
         nodes[new_id] = nobj
@@ -541,7 +558,21 @@ def build_stage7():
     nodes[PREFIX + "s7-west-turn"] = offset_pt(pw_base, hw, pitchw, off)
 
     segments = {
-        PREFIX + "s7-east": {"a": "Nss8", "b": node_ids[0], "groupId": grp},
+        # Split Stky0uaua 25 m south of Nss8 (both halves stay in s1)
+        "Stky0uaua": {
+            "a": "Nv9t",
+            "b": PREFIX + "s7-east-sw",
+            "groupId": "s1",
+            "speedLimit": 45,
+        },
+        PREFIX + "uaua-north": {
+            "a": PREFIX + "s7-east-sw",
+            "b": "Nss8",
+            "groupId": "s1",
+            "speedLimit": 45,
+        },
+        PREFIX + "s7-east": {"a": PREFIX + "s7-east-sw", "b": PREFIX + "s7-pre-nd8q", "groupId": grp},
+        PREFIX + "s7-00": {"a": PREFIX + "s7-pre-nd8q", "b": node_ids[0], "groupId": grp},
     }
     for i in range(len(node_ids) - 1):
         segments[f"{PREFIX}s7-{i + 1:02d}"] = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp}

@@ -62,6 +62,13 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.9.0 (2026-12-20)
+- **Added two regional Dual Mainline Signal Milestones (`Milestones.cs`, `Data/Map.json`, `Track2Signals.cs`):**
+  - **Dual Mainline Signals: Sylva to Wilmot** (`swdm-sig-tv-sy`, $4,500): requires Stage 6 (`swdm-stage6`) and base *Signals: Thomas Valley to Sylva* (`sig-tv-sy`); deliver **4× `XM*` boxcars of Signal Parts (`rr/signal-parts`)** to Wilmot Signal Staging to unlock Track 2 ABS/CTC signals across Stages 2–6 (8 blocks, 16 signals). Auto-enabled in Sandbox.
+  - **Dual Mainline Signals: Wilmot to East Whittier** (`swdm-sig-tv-wh`, $2,000): requires Stage 7 (`swdm-stage7`) and base *Signals: Whittier to Bryson* (`sctc`); deliver **2× `XM*` boxcars of Signal Parts (`rr/signal-parts`)** to Wilmot Signal Staging to unlock Track 2 ABS/CTC signals across Stage 7 (2 blocks, 4 signals). Auto-enabled in Sandbox.
+  - Added dedicated `ProgressionIndustryComponent`s (`wilmot-sig-staging.swdm-tv-sy` and `wilmot-sig-staging.swdm-tv-wh`) on the existing Wilmot Signal Staging spans (`Sip2`/`S92v`) so there is zero conflict with the base game's `sig-tv-sy` milestone or between the two milestones.
+- **Symmetric 2+2 CTC mast layout (`SceneryAdjuster.cs`):** Relocated all 8 shifted base-game Track 1 CTC masts (`SY-W EB`, `CW-E Enter`, `CW-BC W`, `BC-E Enter`, `BC-W Enter`, `BC-TV E`, `TV-W Enter`, `TV-WH E`) onto **Track 1's own outside** (`3.50 m` clear of Track 1, `7.95 m` clear of Track 2, staggered `5.94–7.58 m` from partner Track 1 masts) instead of across Track 2 — replacing the lopsided 3+1 groupings at `TV-WH`, `BC-TV`, and `CW-BC` with a clean **2-on-Track-1 / 2-on-Track-2** layout where every signal stands directly beside the track it governs.
+
 ### 0.8.1 (2026-12-20)
 - **Fixed Scott Tie Plant road crossing covering Track 2 (`ModCompatPatch.cs`):** When **Captive Scott Tie** (`CaptiveScottTie`) is installed, its access road (`jamesplotts/cst/plant-road`) ramped upward from Track 1 (`y = 613.71`) directly across Stage 2's Track 2 (`y = 613.95`, 24 cm above the `613.715` railhead), burying Track 2 under the roadway. Added a conditional post-merge patch on `MapDataScriptManager.ExecuteOnMapData` that activates only when `jamesplotts/cst/plant-road` is present — flattening point `b` to `y = 613.71` (`-0.08 m` offset = flush with ties across both tracks) 2.05 m south of Track 2 and extending point `a` south to meet the shifted `sy-w-main-st-hwy` cleanly.
 

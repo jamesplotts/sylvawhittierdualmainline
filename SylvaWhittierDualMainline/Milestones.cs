@@ -4,6 +4,8 @@ using System.Linq;
 using System.Reflection;
 using Game.Progression;
 using HarmonyLib;
+using Model.Ops;
+using Track.Signals;
 using UnityEngine;
 
 namespace SylvaWhittierDualMainline
@@ -19,8 +21,23 @@ namespace SylvaWhittierDualMainline
         public int Cost;
     }
 
+    internal sealed class SignalMilestoneDef
+    {
+        public string MilestoneId;
+        public string FeatureId;
+        public string[] PrerequisiteIds;
+        public string Title;
+        public string Description;
+        public int Cost;
+        public int SignalPartsCarCount;
+        public string IndustryComponentId;
+    }
+
     internal static class StageCatalog
     {
+        public const string SigFeatureTvSy = "swdm-sig-tv-sy";
+        public const string SigFeatureTvWh = "swdm-sig-tv-wh";
+
         // Base game milestone "s1" = "East to Dillsboro & Sylva".
         // Each subsequent dual-mainline stage chains onto the previous stage's MilestoneId.
         public static readonly StageDef[] Stages =
@@ -96,6 +113,51 @@ namespace SylvaWhittierDualMainline
                 Cost = 500
             }
         };
+
+        // Two regional signal DeliveryMilestones matching the base game's CTC modules
+        // (sig-tv-sy = Thomas Valley to Sylva, sctc = Whittier to Bryson).
+        public static readonly SignalMilestoneDef[] SignalMilestones =
+        {
+            new SignalMilestoneDef
+            {
+                MilestoneId = "swdm-sig-tv-sy",
+                FeatureId = SigFeatureTvSy,
+                PrerequisiteIds = new[] { "swdm-stage6", "sig-tv-sy" },
+                Title = "Dual Mainline Signals: Sylva to Wilmot",
+                Description = "Install ABS/CTC semaphore signals and block occupancy detection along the new second mainline track from Sylva West through Dillsboro, Cowee, and Barkers Creek to Wilmot (Stages 2–6: 8 blocks, 16 signals). Deliver 4 boxcars of Signal Parts to Wilmot Signal Staging.",
+                Cost = 4500,
+                SignalPartsCarCount = 4,
+                IndustryComponentId = "wilmot-sig-staging.swdm-tv-sy",
+            },
+            new SignalMilestoneDef
+            {
+                MilestoneId = "swdm-sig-tv-wh",
+                FeatureId = SigFeatureTvWh,
+                PrerequisiteIds = new[] { "swdm-stage7", "sctc" },
+                Title = "Dual Mainline Signals: Wilmot to East Whittier",
+                Description = "Install ABS/CTC semaphore signals and block occupancy detection along the new second mainline track from Wilmot West to East Whittier Interchange (Stage 7: 2 blocks, 4 signals). Deliver 2 boxcars of Signal Parts to Wilmot Signal Staging.",
+                Cost = 2000,
+                SignalPartsCarCount = 2,
+                IndustryComponentId = "wilmot-sig-staging.swdm-tv-wh",
+            },
+        };
+
+        public static string SignalGateName(string featureId) => "SWDM_SignalGate_" + featureId;
+
+        public static bool IsSignalFeatureActive(string featureId)
+        {
+            if (string.IsNullOrEmpty(featureId))
+            {
+                return true;
+            }
+            MapFeatureManager mgr = MapFeatureManager.Shared;
+            if (mgr == null)
+            {
+                return false;
+            }
+            Transform gate = mgr.transform.Find(SignalGateName(featureId));
+            return gate != null && gate.gameObject.activeInHierarchy;
+        }
     }
 
     [HarmonyPatch(typeof(MapFeatureManager), "Awake")]
@@ -141,6 +203,42 @@ namespace SylvaWhittierDualMainline
                 existing.Add(stage.FeatureId);
                 ModEntry.Log?.Info($"Registered MapFeature '{stage.FeatureId}' for track group '{stage.TrackGroupId}' (sandbox=true).");
             }
+
+            foreach (SignalMilestoneDef sig in StageCatalog.SignalMilestones)
+            {
+                if (existing.Contains(sig.FeatureId))
+                {
+                    continue;
+                }
+
+                // Inactive gate GameObject toggled by MapFeatureManager when the signal milestone
+                // is unlocked (or in Sandbox). CTCMapFeatureTarget fires Track2Signals.SyncAll() live.
+                var gateGo = new GameObject(StageCatalog.SignalGateName(sig.FeatureId));
+                gateGo.SetActive(false);
+                gateGo.transform.SetParent(__instance.transform, false);
+                gateGo.AddComponent<CTCMapFeatureTarget>();
+
+                var go = new GameObject("SWDM_Feature_" + sig.FeatureId);
+                go.transform.SetParent(__instance.transform, false);
+
+                var feature = go.AddComponent<MapFeature>();
+                feature.identifier = sig.FeatureId;
+                feature.displayName = sig.Title;
+                feature.description = sig.Description;
+                feature.defaultEnableInSandbox = true;
+                feature.prerequisites = Array.Empty<MapFeature>();
+                feature.trackGroupsEnableOnUnlock = Array.Empty<string>();
+                feature.trackGroupsAvailableOnUnlock = Array.Empty<string>();
+                feature.gameObjectsEnableOnUnlock = new[] { gateGo };
+                feature.mapObjectsEnableOnUnlock = Array.Empty<string>();
+                feature.areaIdsEnableOnUnlock = Array.Empty<string>();
+                feature.excludeIndustryIds = Array.Empty<string>();
+                feature.includeIndustryIds = Array.Empty<string>();
+                feature.includeIndustryComponentIds = Array.Empty<string>();
+
+                existing.Add(sig.FeatureId);
+                ModEntry.Log?.Info($"Registered signal MapFeature '{sig.FeatureId}' (sandbox=true).");
+            }
         }
     }
 
@@ -152,6 +250,8 @@ namespace SylvaWhittierDualMainline
         private static readonly FieldInfo FieldDescription = AccessTools.Field(typeof(Milestone), "description");
         private static readonly FieldInfo FieldCost = AccessTools.Field(typeof(Milestone), "cost");
         private static readonly FieldInfo FieldPrerequisites = AccessTools.Field(typeof(Milestone), "prerequisites");
+        private static readonly FieldInfo FieldDeliveries = AccessTools.Field(typeof(DeliveryMilestone), "deliveries");
+        private static readonly FieldInfo FieldIndustryComponentId = AccessTools.Field(typeof(DeliveryMilestone), "industryComponentId");
 
         private static void Prefix(Progression __instance)
         {
@@ -220,6 +320,63 @@ namespace SylvaWhittierDualMainline
 
                 milestonesById[stage.MilestoneId] = ms;
                 ModEntry.Log?.Info($"Registered TrackConstructionMilestone '{stage.MilestoneId}' (cost=${stage.Cost}, prereq='{stage.PrerequisiteId}').");
+            }
+
+            foreach (SignalMilestoneDef sig in StageCatalog.SignalMilestones)
+            {
+                if (milestonesById.ContainsKey(sig.MilestoneId))
+                {
+                    continue;
+                }
+
+                if (!featuresById.TryGetValue(sig.FeatureId, out var feature))
+                {
+                    ModEntry.Log?.Warning($"MapFeature '{sig.FeatureId}' missing; skipping signal milestone '{sig.MilestoneId}'.");
+                    continue;
+                }
+
+                var prereqs = new List<Milestone>();
+                foreach (string pid in sig.PrerequisiteIds)
+                {
+                    if (milestonesById.TryGetValue(pid, out var prereq))
+                    {
+                        prereqs.Add(prereq);
+                    }
+                    else
+                    {
+                        ModEntry.Log?.Warning($"Prerequisite milestone '{pid}' not found for signal milestone '{sig.MilestoneId}'.");
+                    }
+                }
+
+                var go = new GameObject("SWDM_Milestone_" + sig.MilestoneId);
+                go.transform.SetParent(__instance.transform, false);
+
+                var ms = go.AddComponent<DeliveryMilestone>();
+                FieldIdentifier.SetValue(ms, sig.MilestoneId);
+                FieldTitle.SetValue(ms, sig.Title);
+                FieldDescription.SetValue(ms, sig.Description);
+                FieldCost.SetValue(ms, sig.Cost);
+                FieldPrerequisites.SetValue(ms, prereqs);
+
+                var deliveries = new[]
+                {
+                    new DeliveryMilestone.Delivery
+                    {
+                        carTypeFilter = new CarTypeFilter("XM*"),
+                        count = sig.SignalPartsCarCount,
+                        loadId = "rr/signal-parts",
+                        direction = DeliveryMilestone.Delivery.Direction.LoadToIndustry,
+                    }
+                };
+                FieldDeliveries.SetValue(ms, deliveries);
+                FieldIndustryComponentId.SetValue(ms, sig.IndustryComponentId);
+
+                ms.enableFeaturesOnStart = new List<MapFeature>();
+                ms.enableFeaturesOnComplete = new List<MapFeature> { feature };
+                ms.disableFeaturesOnComplete = new List<MapFeature>();
+
+                milestonesById[sig.MilestoneId] = ms;
+                ModEntry.Log?.Info($"Registered signal DeliveryMilestone '{sig.MilestoneId}' (cost=${sig.Cost}, {sig.SignalPartsCarCount}x rr/signal-parts -> '{sig.IndustryComponentId}', prereqs=[{string.Join(", ", sig.PrerequisiteIds)}]).");
             }
         }
     }

@@ -66,15 +66,17 @@ namespace SylvaWhittierDualMainline
             new ShiftSpec { Label = "Loc: Barker's (W)",   HierarchyPath = "World/Signs/Loc: Barker's",                               ExpectedX = 17793.5f, ExpectedZ = 1187.6f,  ShiftX = -4.45f, ShiftZ = -0.17f },
             new ShiftSpec { Label = "Loc: Wilmot (W)",     HierarchyPath = "World/Signs/Loc: Wilmot",                                 ExpectedX = 16376.9f, ExpectedZ = 2296.2f,  ShiftX = -0.17f, ShiftZ = -4.45f },
 
-            // CTC signal masts (found even while CTC module is inactive)
-            new ShiftSpec { Label = "CTC SY-W EB",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/SY-W/SY-W EB",        ExpectedX = 24336.4f, ExpectedZ = -922.7f,  ShiftX = -0.34f, ShiftZ = -4.44f },
-            new ShiftSpec { Label = "CTC CW-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-E/CW-E Enter",     ExpectedX = 21001.4f, ExpectedZ = -1343.6f, ShiftX = 3.28f,  ShiftZ = 3.01f },
-            new ShiftSpec { Label = "CTC CW-BC W",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-BC/CW-BC W",       ExpectedX = 19437.1f, ExpectedZ = -434.1f,  ShiftX = 1.27f,  ShiftZ = 4.26f },
-            new ShiftSpec { Label = "CTC BC-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-E/BC-E Enter",     ExpectedX = 18260.6f, ExpectedZ = 354.5f,   ShiftX = 3.93f,  ShiftZ = 2.09f },
-            new ShiftSpec { Label = "CTC BC-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-W/BC-W Enter",     ExpectedX = 17793.8f, ExpectedZ = 1182.4f,  ShiftX = -4.44f, ShiftZ = -0.32f },
-            new ShiftSpec { Label = "CTC BC-TV E",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-TV/BC-TV E",       ExpectedX = 17664.3f, ExpectedZ = 2327.0f,  ShiftX = 3.13f,  ShiftZ = -3.16f },
-            new ShiftSpec { Label = "CTC TV-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/TV-W/TV-W Enter",     ExpectedX = 15142.0f, ExpectedZ = 3004.0f,  ShiftX = -4.45f, ShiftZ = 0.16f },
-            new ShiftSpec { Label = "CTC TV-WH E",    HierarchyPath = "CTC/TV-WH Module/TV-WH E",                      ExpectedX = 14036.8f, ExpectedZ = 4188.8f,  ShiftX = -0.82f, ShiftZ = -4.37f },
+            // CTC signal masts relocated onto Track 1's own outside (3.50 m clear of Track 1,
+            // 7.95 m clear of Track 2, staggered 5.94-7.58 m from partner Track 1 masts) so every
+            // track's signals stand strictly beside the track they govern (symmetric 2+2 at intermediates).
+            new ShiftSpec { Label = "CTC SY-W EB",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/SY-W/SY-W EB",        ExpectedX = 24336.4f, ExpectedZ = -922.7f,  ShiftX =  6.99f, ShiftZ =  6.39f },
+            new ShiftSpec { Label = "CTC CW-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-E/CW-E Enter",     ExpectedX = 21001.4f, ExpectedZ = -1343.6f, ShiftX = -5.32f, ShiftZ = -4.71f },
+            new ShiftSpec { Label = "CTC CW-BC W",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-BC/CW-BC W",       ExpectedX = 19437.1f, ExpectedZ = -434.1f,  ShiftX =  4.40f, ShiftZ = -8.13f },
+            new ShiftSpec { Label = "CTC BC-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-E/BC-E Enter",     ExpectedX = 18260.6f, ExpectedZ = 354.5f,   ShiftX = -6.17f, ShiftZ = -3.41f },
+            new ShiftSpec { Label = "CTC BC-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-W/BC-W Enter",     ExpectedX = 17793.8f, ExpectedZ = 1182.4f,  ShiftX =  7.08f, ShiftZ =  0.62f },
+            new ShiftSpec { Label = "CTC BC-TV E",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-TV/BC-TV E",       ExpectedX = 17664.3f, ExpectedZ = 2327.0f,  ShiftX = -0.45f, ShiftZ =  9.57f },
+            new ShiftSpec { Label = "CTC TV-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/TV-W/TV-W Enter",     ExpectedX = 15142.0f, ExpectedZ = 3004.0f,  ShiftX =  7.10f, ShiftZ = -0.12f },
+            new ShiftSpec { Label = "CTC TV-WH E",    HierarchyPath = "CTC/TV-WH Module/TV-WH E",                      ExpectedX = 14036.8f, ExpectedZ = 4188.8f,  ShiftX =  6.88f, ShiftZ =  5.88f },
 
             // Highway overpass abutments (shifted along bridge deck axis to open a clean double-track bay)
             new ShiftSpec { Label = "Old Home Town Rd Bridge Abutment", HierarchyPath = "World/Roads Dillsboro/Old Home Town Road Bridge/Road Bridge Abutment", ExpectedX = 22829.91f, ExpectedZ = -1046.40f, ShiftX = 7.35f, ShiftZ = -3.15f },

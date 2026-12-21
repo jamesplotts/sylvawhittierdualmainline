@@ -1968,6 +1968,36 @@
       }
     }
   },
+  "ops": {
+    "areas": {
+      "wilmot": {
+        "industries": {
+          "wilmot-sig-staging": {
+            "components": {
+              "swdm-tv-sy": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Wilmot Signal Staging (Dual Mainline: Sylva-Wilmot)",
+                "trackSpans": [
+                  "a-0",
+                  "a-1"
+                ],
+                "carTypeFilter": "*"
+              },
+              "swdm-tv-wh": {
+                "kind": "ProgressionIndustryComponent",
+                "name": "Wilmot Signal Staging (Dual Mainline: Wilmot-Whittier)",
+                "trackSpans": [
+                  "a-0",
+                  "a-1"
+                ],
+                "carTypeFilter": "*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
   "objects": {
     "db-scotts-creek": {
       "params": {

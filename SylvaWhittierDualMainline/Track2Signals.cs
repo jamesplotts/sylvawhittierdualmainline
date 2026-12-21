@@ -42,6 +42,7 @@ namespace SylvaWhittierDualMainline
     {
         public string GroupName;
         public string ModulePath;
+        public string SignalFeatureId;
         public string TemplateSignalPath;
         public string ProbeSegmentId;
         public float OutsideSign; // +1 = right of westbound (NE/N), -1 = left of westbound (SW/S)
@@ -51,10 +52,11 @@ namespace SylvaWhittierDualMainline
 
     /// <summary>
     /// Creates and synchronizes real ABS/CTC Track 2 semaphore signals and occupancy blocks across
-    /// Stages 2-7 (10 blocks, 20 signals). Each stage's signal group only activates when BOTH:
-    ///   1. The parent base-game CTC module (TV-BC-CW-DB-SY Module or TV-WH Module) is active
-    ///      (i.e. the CTC milestone is completed / enabled), AND
-    ///   2. That Dual Mainline stage's Track 2 segments are enabled and available.
+    /// Stages 2-7 (10 blocks, 20 signals). Each stage's signal group only activates when ALL THREE hold:
+    ///   1. The parent base-game CTC module (TV-BC-CW-DB-SY Module or TV-WH Module) is active,
+    ///   2. That Dual Mainline stage's Track 2 segments are enabled and available, AND
+    ///   3. The regional Dual Mainline signal milestone MapFeature (swdm-sig-tv-sy for Stages 2-6,
+    ///      swdm-sig-tv-wh for Stage 7) is unlocked (auto-enabled in Sandbox).
     ///
     /// Stage 1 (Sylva Depot -> Paperboard) lies east of "Begin CTC Sylva" (yard limits) and stays
     /// unsignaled, matching base Railroader.
@@ -86,6 +88,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage2",
                 ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
                 TemplateSignalPath = TplSyTv,
                 ProbeSegmentId = P + "s2-06",
                 OutsideSign = -1f, // south side (left of WB)
@@ -116,6 +119,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage3",
                 ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
                 TemplateSignalPath = TplSyTv,
                 ProbeSegmentId = P + "s3-01",
                 OutsideSign = +1f, // north side (right of WB)
@@ -139,6 +143,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage4",
                 ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
                 TemplateSignalPath = TplSyTv,
                 ProbeSegmentId = P + "s4-01",
                 OutsideSign = +1f, // NE side (right of WB)
@@ -162,6 +167,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage5",
                 ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
                 TemplateSignalPath = TplSyTv,
                 ProbeSegmentId = P + "s5-15",
                 OutsideSign = +1f, // NE side (right of WB)
@@ -192,6 +198,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage6",
                 ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
                 TemplateSignalPath = TplSyTv,
                 ProbeSegmentId = P + "s6-14",
                 OutsideSign = -1f, // SW/S side (left of WB)
@@ -222,6 +229,7 @@ namespace SylvaWhittierDualMainline
             {
                 GroupName = "SWDM_Signals_Stage7",
                 ModulePath = ModTvWh,
+                SignalFeatureId = StageCatalog.SigFeatureTvWh,
                 TemplateSignalPath = TplTvWh,
                 ProbeSegmentId = P + "s7-08",
                 OutsideSign = -1f, // SW/S side (left of WB)
@@ -303,7 +311,8 @@ namespace SylvaWhittierDualMainline
 
             bool stageUnlocked = probe.GroupEnabled && probe.Available;
             bool moduleActive = moduleTransform.gameObject.activeInHierarchy;
-            bool shouldBeActive = stageUnlocked && moduleActive;
+            bool signalMilestoneActive = StageCatalog.IsSignalFeatureActive(spec.SignalFeatureId);
+            bool shouldBeActive = stageUnlocked && moduleActive && signalMilestoneActive;
 
             Transform existing = moduleTransform.Find(spec.GroupName);
             GameObject groupGo;

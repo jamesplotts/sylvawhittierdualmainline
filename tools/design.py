@@ -658,6 +658,35 @@ def build_road_adjustments():
     return objects
 
 
+def build_ops_additions():
+    """Add dedicated ProgressionIndustryComponents on Wilmot Signal Staging for the two
+    Dual Mainline regional signal DeliveryMilestones (zero conflict with base sig-tv-sy)."""
+    return {
+        "areas": {
+            "wilmot": {
+                "industries": {
+                    "wilmot-sig-staging": {
+                        "components": {
+                            "swdm-tv-sy": {
+                                "kind": "ProgressionIndustryComponent",
+                                "name": "Wilmot Signal Staging (Dual Mainline: Sylva-Wilmot)",
+                                "trackSpans": ["a-0", "a-1"],
+                                "carTypeFilter": "*",
+                            },
+                            "swdm-tv-wh": {
+                                "kind": "ProgressionIndustryComponent",
+                                "name": "Wilmot Signal Staging (Dual Mainline: Wilmot-Whittier)",
+                                "trackSpans": ["a-0", "a-1"],
+                                "carTypeFilter": "*",
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
     for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5, build_stage6, build_stage7):
@@ -672,6 +701,7 @@ def main():
             "nodes": nodes,
             "segments": segments,
         },
+        "ops": build_ops_additions(),
         "objects": build_road_adjustments(),
     }
 

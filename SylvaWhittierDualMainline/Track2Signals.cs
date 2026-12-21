@@ -232,6 +232,8 @@ namespace SylvaWhittierDualMainline
                         BlockId = "swdm-s7-blk-w",
                         Spans = new[]
                         {
+                            new SpanSlice(P + "s7-12", 0f, 1f),
+                            new SpanSlice(P + "s7-11", 0f, 1f),
                             new SpanSlice(P + "s7-10", 0f, 1f),
                             new SpanSlice(P + "s7-09", 0f, 1f),
                             new SpanSlice(P + "s7-08", 0.46f, 1f),

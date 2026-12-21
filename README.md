@@ -62,6 +62,11 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.7.5 (2026-12-20)
+- Eliminated the single-track gap at the East Whittier Yard / Interchange east approach: extended Stage 7's continuous double track past `Ntky0wvtf` and past the `Njk9` yard throat switch (`4.45 m` clear vanilla / `4.16 m` BMR) straight into **`Ntky0mkx8`** right alongside East Whittier Yard's parallel interchange tracks (`75 m` turnout, `R = 202 m` vanilla / `R = 244 m` BMR, frog `dy = 0.000 cm` in both, zero west-end segment splits, keeping `Stky05gr6` as the built-in yard crossover).
+- Shifted the south highway spline (`road` points `z`, `zn`, `zu`, `zx`, `zz`, `zzh`) smoothly **3.5–6.5 m south** in `Data/Map.json` so the highway stays **`≥ 9.1 m`** clear of Track 2 all the way to `Ntky0mkx8` (and `≥ 7.2 m` along `S2bi`).
+- Updated Stage 7 Track 2 west signal block (`swdm-s7-blk-w`) to cover the extended `s7-11` and `s7-12` segments into East Whittier Interchange.
+
 ### 0.7.4 (2026-12-20)
 - Fixed the Thomas Valley (Wilmot) Siding north tie-in squeeze in Stage 7 (`s7-east` previously branched from `Nss8` right beside `S7so` on a tight `R = 113 m` curve, staying `< 4 m` from `S7so` almost all the way to `Nd8q`): moved the Stage 7 east turnout **25 m south onto `Stky0uaua`** (`s7-east-sw`, `18.6 m` north of `TV-W Main`, `R = 163 m`, frog `dy = -0.003 cm`) so Track 2 reaches **full `4.45 m` separation 15 m BEFORE `Nd8q`** (`s7-pre-nd8q`) and runs dead-straight parallel past `Nd8q`.
 

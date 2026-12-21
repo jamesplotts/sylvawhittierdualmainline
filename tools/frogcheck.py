@@ -54,7 +54,7 @@ def main():
         "Nhnf", "N4jx", "N5ur", "N6cv",
         "N9rz", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
         "N97g", "N8ua", "N4a4", "Nwrb", "Nfif",
-        "Nss8", "Nd8q", "Ntky0wvtf", "Ntky0qmh8",
+        "Nss8", "Nd8q", "Ntky0wvtf", "Ntky0qmh8", "Njk9", "Ntky0mkx8",
     }
     for nk in sorted(touched_nodes):
         if nk not in allN:
@@ -96,9 +96,9 @@ def main():
         ("N4a4", "Snt3", P + "s6-schist-xo"),
         (P + "s6-schist-xo-sw", P + "s6-20-w", P + "s6-schist-xo"),
         ("Nwrb", "Soe2", P + "s6-west"),
-        # Stage 7 (Wilmot West -> East Whittier Yard East)
+        # Stage 7 (Wilmot West -> East Whittier Yard / Interchange)
         (P + "s7-east-sw", P + "uaua-north", P + "s7-east"),
-        ("Ntky0wvtf", "Stky02qiu", P + "s7-west"),
+        ("Ntky0mkx8", "Stky05gr6", P + "s7-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -270,6 +270,7 @@ def main():
         ("S6 E vs N8ua", P + "s6-east", "N8ua"),
         ("S6 W vs Nfif", P + "s6-west", "Nfif"),
         ("S7 E vs Nd8q", P + "s7-00", "Nd8q"),
+        ("S7 W vs Njk9", P + "s7-12", "Njk9"),
     ]
     for label, seg_id, sw_nid in adj_sw_checks:
         sv = allS[seg_id]

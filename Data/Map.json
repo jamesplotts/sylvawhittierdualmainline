@@ -1291,15 +1291,39 @@
           0.0
         ]
       },
-      "jamesplotts/swdm/s7-west-turn": {
+      "jamesplotts/swdm/s7-10-ntky0wvtf": {
         "position": [
-          13526.0827,
-          563.9995,
-          4256.285
+          13446.3192,
+          563.881,
+          4262.4312
         ],
         "rotation": [
-          -0.0849,
-          94.4062,
+          0.0848,
+          274.4062,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s7-11-njk9": {
+        "position": [
+          13359.9203,
+          563.602,
+          4276.6077
+        ],
+        "rotation": [
+          -0.0,
+          282.4546,
+          0.0
+        ]
+      },
+      "jamesplotts/swdm/s7-west-turn": {
+        "position": [
+          13322.6946,
+          563.602,
+          4285.3241
+        ],
+        "rotation": [
+          -0.0,
+          103.9117,
           0.0
         ]
       }
@@ -1924,13 +1948,73 @@
       },
       "jamesplotts/swdm/s7-10": {
         "a": "jamesplotts/swdm/s7-09-ntky0qmh8",
+        "b": "jamesplotts/swdm/s7-10-ntky0wvtf",
+        "groupId": "jamesplotts/swdm/stage7"
+      },
+      "jamesplotts/swdm/s7-11": {
+        "a": "jamesplotts/swdm/s7-10-ntky0wvtf",
+        "b": "jamesplotts/swdm/s7-11-njk9",
+        "groupId": "jamesplotts/swdm/stage7"
+      },
+      "jamesplotts/swdm/s7-12": {
+        "a": "jamesplotts/swdm/s7-11-njk9",
         "b": "jamesplotts/swdm/s7-west-turn",
         "groupId": "jamesplotts/swdm/stage7"
       },
       "jamesplotts/swdm/s7-west": {
         "a": "jamesplotts/swdm/s7-west-turn",
-        "b": "Ntky0wvtf",
+        "b": "Ntky0mkx8",
         "groupId": "jamesplotts/swdm/stage7"
+      }
+    }
+  },
+  "objects": {
+    "road": {
+      "params": {
+        "points": {
+          "z": {
+            "position": [
+              496.4784,
+              -2.74249268,
+              -279.6939
+            ]
+          },
+          "zn": {
+            "position": [
+              612.4513,
+              -2.043579,
+              -308.7679
+            ]
+          },
+          "zu": {
+            "position": [
+              686.222,
+              -1.80059814,
+              -320.1824
+            ]
+          },
+          "zx": {
+            "position": [
+              966.8838,
+              -0.1274414,
+              -343.2008
+            ]
+          },
+          "zz": {
+            "position": [
+              1085.7194,
+              -0.246582031,
+              -358.6412
+            ]
+          },
+          "zzh": {
+            "position": [
+              1229.3514,
+              -0.504760742,
+              -385.303
+            ]
+          }
+        }
       }
     }
   }

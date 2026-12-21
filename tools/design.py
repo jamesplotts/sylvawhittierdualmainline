@@ -13,7 +13,7 @@ Stage 2: Sylva Depot to Dillsboro Depot (~1,958 m / 1.22 mi, incl. 27.6 m wooden
 - Zero existing segments split in Stage 2!
 """
 import json, math, os
-from track import N, S, bez, length, min_radius, sample_at_dist, node_obj, tdir
+from track import N, S, O, bez, length, min_radius, sample_at_dist, node_obj, tdir
 
 PREFIX = "jamesplotts/swdm/"
 OUT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Data", "Map.json")
@@ -520,7 +520,7 @@ def build_stage7():
 
     chain = [
         "Nd8q", "N2cc", "Nju2", "N9kh", "N6og", "Ntky0530h",
-        "Nyww", "N64h", "N9m4", "Ntky0qmh8",
+        "Nyww", "N64h", "N9m4", "Ntky0qmh8", "Ntky0wvtf", "Njk9",
     ]
 
     nodes = {}
@@ -543,7 +543,7 @@ def build_stage7():
 
     node_ids = []
     for i, nid in enumerate(chain):
-        nxt = chain[i + 1] if i < len(chain) - 1 else "Ntky0wvtf"
+        nxt = chain[i + 1] if i < len(chain) - 1 else "Ntky0mkx8"
         new_id = f"{PREFIX}s7-{i:02d}-{nid.lower()}"
         nobj = south_offset_westbound(nid, nxt, off)
         # Keep Nd8q offset flat (pitch=0.0) matching Nd8q's base grade break
@@ -552,9 +552,12 @@ def build_stage7():
         nodes[new_id] = nobj
         node_ids.append(new_id)
 
-    # West tie-in turn node 80 m east of Ntky0wvtf along Stky02qiu, offset 4.45 m south
-    st2q_e = bez(N["Ntky0wvtf"], N["Ntky0qmh8"], 400)  # eastbound Ntky0wvtf -> Ntky0qmh8
-    pw_base, hw, pitchw = sample_at_dist(st2q_e, 80.0)
+    # Extend continuous double track all the way past Ntky0wvtf and Njk9 into Ntky0mkx8
+    # (East Whittier Yard / Interchange south main, deg 2 -> 3 in both vanilla and BMR!).
+    # Turn node at d=75 m east of Ntky0mkx8 along Stky05gr6, offset 4.45 m south (R=202 m vanilla /
+    # R=244 m BMR, frog dy=0.000 cm in both, full 4.45 m clear past Njk9).
+    st5_e = bez(N["Ntky0mkx8"], N["Njk9"], 400)  # eastbound Ntky0mkx8 -> Njk9
+    pw_base, hw, pitchw = sample_at_dist(st5_e, 75.0)
     nodes[PREFIX + "s7-west-turn"] = offset_pt(pw_base, hw, pitchw, off)
 
     segments = {
@@ -576,13 +579,47 @@ def build_stage7():
     }
     for i in range(len(node_ids) - 1):
         segments[f"{PREFIX}s7-{i + 1:02d}"] = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp}
-    segments[PREFIX + "s7-10"] = {"a": node_ids[-1], "b": PREFIX + "s7-west-turn", "groupId": grp}
-    segments[PREFIX + "s7-west"] = {"a": PREFIX + "s7-west-turn", "b": "Ntky0wvtf", "groupId": grp}
+    segments[PREFIX + "s7-12"] = {"a": node_ids[-1], "b": PREFIX + "s7-west-turn", "groupId": grp}
+    segments[PREFIX + "s7-west"] = {"a": PREFIX + "s7-west-turn", "b": "Ntky0mkx8", "groupId": grp}
 
     groups = {
         grp: {"enabled": True, "available": False},
     }
     return groups, nodes, segments
+
+
+def build_road_adjustments():
+    """
+    Shift the south highway spline (`road`) smoothly southward along the East Whittier Yard
+    approach (`z`, `zn`, `zu`, `zx`, `zz`, `zzh`) so it maintains >= 9.1 m centerline clearance
+    from Stage 7's Track 2 all the way to Ntky0mkx8.
+    """
+    rpts = O["road"]["params"]["points"]
+    shifts = {
+        "z":   6.0,
+        "zn":  6.5,
+        "zu":  6.5,
+        "zx":  5.5,
+        "zz":  5.0,
+        "zzh": 3.5,
+    }
+    out_pts = {}
+    for k, sh in shifts.items():
+        pt = rpts[k]
+        lp = list(pt["position"])
+        rot = pt.get("rotation", [0.0, 90.0, 0.0])
+        hr = math.radians(rot[1])
+        # Right (SOUTH) of eastbound road heading rot[1] is (+cos(h), -sin(h))
+        lp[0] = round(lp[0] + math.cos(hr) * sh, 4)
+        lp[2] = round(lp[2] - math.sin(hr) * sh, 4)
+        out_pts[k] = {"position": lp}
+    return {
+        "road": {
+            "params": {
+                "points": out_pts,
+            }
+        }
+    }
 
 
 def main():
@@ -598,7 +635,8 @@ def main():
             "groups": groups,
             "nodes": nodes,
             "segments": segments,
-        }
+        },
+        "objects": build_road_adjustments(),
     }
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)

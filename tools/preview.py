@@ -39,6 +39,15 @@ def load_merged():
         else:
             allS[k] = v
 
+    # Apply mod road/object point overrides into O for accurate preview rendering
+    for oid, ov in mod.get("objects", {}).items():
+        if oid in O and isinstance(ov, dict):
+            pts_ov = ov.get("params", {}).get("points", {})
+            pts_dst = O[oid].get("params", {}).get("points", {})
+            for pk, pv in pts_ov.items():
+                if pk in pts_dst and isinstance(pv, dict) and "position" in pv:
+                    pts_dst[pk]["position"] = pv["position"]
+
     compN = dict(N)
     compS = {}
     if os.path.exists(SYLVATIE_PATH):
@@ -759,8 +768,8 @@ def render_stage7(allN, allS, compN, compS):
     title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
 
-    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 7 Overhead Track Plan (v0.7.0)", font=h1, fill=(240, 244, 250))
-    d.text((22, 46), "2,397 m (1.49 mi)  |  4.45 m south centers (clear of river, road >= 4.0 m & BMR Yard >= 6.5 m)  |  Zero splits  |  Prereq: Stage 6 ($500)", font=small, fill=(165, 175, 190))
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 7 Overhead Track Plan (v0.7.5)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "2,621 m (1.63 mi)  |  Continuous double track straight into East Whittier Interchange (Ntky0mkx8)  |  South highway shifted >= 9.1 m clear  |  Prereq: Stage 6 ($500)", font=small, fill=(165, 175, 190))
 
     d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
     row1 = [
@@ -785,12 +794,11 @@ def render_stage7(allN, allS, compN, compS):
 
     # Top panel: Full Stage 7 overview (East Whittier Yard -> Valley Tangents -> Wilmot Siding West)
     overview_labels = [
-        ("Njk9", "East Whittier Yard / Interchange", -75, 28, (215, 220, 228)),
-        ("Ntky0wvtf", "West Tie-In (Ntky0wvtf)", 0, 34, (255, 130, 95)),
+        ("Ntky0mkx8", "West Tie-In: East Whittier Interchange (Ntky0mkx8)", -40, 34, (255, 130, 95)),
         ("N9m4", "BMR North Drill Track (dashed cyan)", 25, -34, (70, 215, 235)),
         ("N64h", "4.45 m South Parallel (R >= 208 m)", -10, 34, (255, 130, 95)),
         ("N6og", "770 m Valley Straight (Sa37)", -115, 22, (255, 130, 95)),
-        ("Nss8", "East Tie-In: Wilmot West (Nss8)", -125, -14, (255, 130, 95)),
+        ("Nss8", "East Tie-In: Thomas Valley North (s7-east-sw)", -145, -14, (255, 130, 95)),
     ]
     draw_panel(
         im,
@@ -798,25 +806,25 @@ def render_stage7(allN, allS, compN, compS):
         (13120, 15320, 2820, 4560),
         allN, allS, compN, compS,
         {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
-        "FULL STAGE 7 OVERVIEW  —  East Whittier Yard (Ntky0wvtf)  ←  River Valley  ←  Wilmot Siding West (Nss8)",
+        "FULL STAGE 7 OVERVIEW  —  East Whittier Interchange (Ntky0mkx8)  ←  River Valley  ←  Thomas Valley North (s7-east-sw)",
         overview_labels, small, title_f,
     )
 
-    # Bottom-Left: East Whittier Yard East Approach Detail (Ntky0wvtf, Njk9, road, BMR drill track!)
+    # Bottom-Left: East Whittier Yard / Interchange Detail (Ntky0mkx8, Njk9, shifted road, BMR yard!)
     west_labels = [
-        ("N4na", "East Whittier Yard Throat", 45, -72, (215, 220, 228)),
-        ("Njk9", "Njk9 (87m W vanilla / 58m BMR)", -10, 38, (215, 220, 228)),
-        ("Ntky0wvtf", "Ntky0wvtf (New Turnout, dy=-0.01cm)", 35, -52, (255, 130, 95)),
-        (P + "s7-west-turn", "s7-west-turn (80m, R=268m, road >= 4.0m)", 10, 42, (255, 130, 95)),
-        ("Ntky0qmh8", "BMR North Drill Ssc50hzl6 (10.9m clear)", -35, -36, (70, 215, 235)),
+        ("Ntky0mkx8", "Ntky0mkx8 (New Turnout, dy=0.00cm)", 15, 42, (255, 130, 95)),
+        (P + "s7-west-turn", "s7-west-turn (75m, R=202m / 244m BMR)", 35, 48, (255, 130, 95)),
+        ("Njk9", "Njk9 Yard Throat (4.45m clear!)", 18, -56, (215, 220, 228)),
+        (P + "s7-10-ntky0wvtf", "Shifted Highway (road >= 9.1m S clear)", 20, 42, (175, 182, 195)),
+        ("Ntky0qmh8", "BMR North Drill Ssc50hzl6 (10.9m clear)", -55, -36, (70, 215, 235)),
     ]
     draw_panel(
         im,
         (20, 636, W // 2 - 8, H - 18),
-        (13240, 13780, 4190, 4390),
+        (13180, 13720, 4195, 4405),
         allN, allS, compN, compS,
         {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
-        "WEST DETAIL  —  East Whittier Yard Approach (Ntky0wvtf) & BMR Yard Compatibility",
+        "WEST DETAIL  —  Continuous Double Track into East Whittier Interchange (Ntky0mkx8) & Shifted Highway",
         west_labels, small, title_f,
     )
 

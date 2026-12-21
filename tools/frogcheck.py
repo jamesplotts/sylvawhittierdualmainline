@@ -88,8 +88,10 @@ def main():
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
         (P + "s4-n4jx", P + "dills-08", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
-        # Stage 5 (West Dillsboro -> Barkers Creek, Cowee Bridge & Tunnel)
+        # Stage 5 (West Dillsboro -> SW Cowee Bridge & Tunnel -> Cowee West XO -> Barkers Creek)
         ("N9rz", "Skm6", P + "s5-east"),
+        ("Ntky0wv29", "Stky039f4", P + "s5-07"),
+        ("N9s8", "S3wp", P + "s5-09"),
         (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),
         (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
         ("Nson", "Sv8d", P + "s5-west"),

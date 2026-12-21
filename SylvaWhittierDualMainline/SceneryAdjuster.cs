@@ -62,6 +62,7 @@ namespace SylvaWhittierDualMainline
             new ShiftSpec { Label = "Loc: Sylva (W)",      HierarchyPath = "World/Signs/Loc: Sylva",                                  ExpectedX = 24343.8f, ExpectedZ = -923.7f,  ShiftX = -0.33f, ShiftZ = -4.44f },
             new ShiftSpec { Label = "Sylva Yard Limit",    HierarchyPath = "World/Large Scenery/Sylva/Sylva Signs/Yard Limit Trackside", ExpectedX = 24333.2f, ExpectedZ = -921.6f, ShiftX = -0.37f, ShiftZ = -4.79f },
             new ShiftSpec { Label = "Loc: Cowee (E)",      HierarchyPath = "World/Signs/Loc: Cowee",                                  ExpectedX = 21010.6f, ExpectedZ = -1352.8f, ShiftX = 3.28f,  ShiftZ = 3.01f },
+            new ShiftSpec { Label = "Loc: Cowee (W)",      HierarchyPath = "World/Signs/Loc: Cowee",                                  ExpectedX = 20709.9f, ExpectedZ = -838.5f,  ShiftX = -3.80f, ShiftZ = -1.20f },
             new ShiftSpec { Label = "Loc: Barker's (E)",   HierarchyPath = "World/Signs/Loc: Barker's",                               ExpectedX = 18456.7f, ExpectedZ = 160.5f,   ShiftX = 2.84f,  ShiftZ = 3.42f },
             new ShiftSpec { Label = "Loc: Barker's (W)",   HierarchyPath = "World/Signs/Loc: Barker's",                               ExpectedX = 17793.5f, ExpectedZ = 1187.6f,  ShiftX = -4.45f, ShiftZ = -0.17f },
             new ShiftSpec { Label = "Loc: Wilmot (W)",     HierarchyPath = "World/Signs/Loc: Wilmot",                                 ExpectedX = 16376.9f, ExpectedZ = 2296.2f,  ShiftX = -0.17f, ShiftZ = -4.45f },
@@ -71,6 +72,7 @@ namespace SylvaWhittierDualMainline
             // track's signals stand strictly beside the track they govern (symmetric 2+2 at intermediates).
             new ShiftSpec { Label = "CTC SY-W EB",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/SY-W/SY-W EB",        ExpectedX = 24336.4f, ExpectedZ = -922.7f,  ShiftX =  6.99f, ShiftZ =  6.39f },
             new ShiftSpec { Label = "CTC CW-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-E/CW-E Enter",     ExpectedX = 21001.4f, ExpectedZ = -1343.6f, ShiftX = -5.32f, ShiftZ = -4.71f },
+            new ShiftSpec { Label = "CTC CW-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-W/CW-W Enter",     ExpectedX = 20712.1f, ExpectedZ = -841.0f,  ShiftX =  6.60f, ShiftZ =  1.50f },
             new ShiftSpec { Label = "CTC CW-BC W",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-BC/CW-BC W",       ExpectedX = 19437.1f, ExpectedZ = -434.1f,  ShiftX =  4.40f, ShiftZ = -8.13f },
             new ShiftSpec { Label = "CTC BC-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-E/BC-E Enter",     ExpectedX = 18260.6f, ExpectedZ = 354.5f,   ShiftX = -6.17f, ShiftZ = -3.41f },
             new ShiftSpec { Label = "CTC BC-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-W/BC-W Enter",     ExpectedX = 17793.8f, ExpectedZ = 1182.4f,  ShiftX =  7.08f, ShiftZ =  0.62f },

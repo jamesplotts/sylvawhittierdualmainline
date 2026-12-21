@@ -186,7 +186,31 @@ namespace SylvaWhittierDualMainline
                 },
             },
 
-            // Stage 5: West Dillsboro <-> Barkers Creek (NE track, 2 blocks split at s5-15/s5-16 opposite CW-BC E/W)
+            // Stage 5 East: South Cowee Bridge & South Cowee Tunnel (SW inside-of-curve track, 1 block)
+            new StageSignalGroup
+            {
+                GroupName = "SWDM_Signals_Stage5_Cowee",
+                ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
+                TemplateSignalPath = TplSyTv,
+                ProbeSegmentId = P + "s5-cowee-tunnel",
+                OutsideSign = -1f, // SW side (left of WB)
+                Blocks = new[]
+                {
+                    new BlockSpec
+                    {
+                        BlockId = "swdm-s5-blk-cowee",
+                        Spans = FullSegs("s5-06", "s5-cowee-tunnel", "s5-04", "s5-cowee-bridge", "s5-01"),
+                    },
+                },
+                Signals = new[]
+                {
+                    new SignalSpec { SignalId = "swdm-s5-cowee-w-eb", DisplayName = "SWDM S5 Cowee W (EB)", SegmentId = P + "s5-07",   FracFromA = 0.15f, Direction = CTCDirection.Right, ProtectedBlockIndex = 0 },
+                    new SignalSpec { SignalId = "swdm-s5-e-wb",       DisplayName = "SWDM S5 Cowee E (WB)", SegmentId = P + "s5-east", FracFromA = 0.85f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 0 },
+                },
+            },
+
+            // Stage 5 West: Cowee West XO <-> Barkers Creek (NE track, 2 blocks split at s5-15/s5-16 opposite CW-BC E/W)
             new StageSignalGroup
             {
                 GroupName = "SWDM_Signals_Stage5",
@@ -205,15 +229,15 @@ namespace SylvaWhittierDualMainline
                     new BlockSpec
                     {
                         BlockId = "swdm-s5-blk-e",
-                        Spans = FullSegs("s5-15", "s5-14", "s5-13", "s5-12", "s5-11", "s5-10", "s5-09", "s5-08", "s5-07", "s5-06", "s5-cowee-tunnel", "s5-04", "s5-cowee-bridge", "s5-02", "s5-01"),
+                        Spans = FullSegs("s5-15", "s5-14", "s5-13", "s5-12", "s5-11", "s5-10"),
                     },
                 },
                 Signals = new[]
                 {
-                    new SignalSpec { SignalId = "swdm-s5-w-eb",   DisplayName = "SWDM S5 Barkers E (EB)", SegmentId = P + "s5-west", FracFromA = 0.15f, Direction = CTCDirection.Right, ProtectedBlockIndex = 0 },
-                    new SignalSpec { SignalId = "swdm-s5-mid-eb", DisplayName = "SWDM S5 Cowee-BC (EB)",  SegmentId = P + "s5-16",   FracFromA = 0.06f, Direction = CTCDirection.Right, ProtectedBlockIndex = 1 },
-                    new SignalSpec { SignalId = "swdm-s5-mid-wb", DisplayName = "SWDM S5 Cowee-BC (WB)",  SegmentId = P + "s5-15",   FracFromA = 0.94f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 0 },
-                    new SignalSpec { SignalId = "swdm-s5-e-wb",   DisplayName = "SWDM S5 Cowee W (WB)",   SegmentId = P + "s5-east", FracFromA = 0.85f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 1 },
+                    new SignalSpec { SignalId = "swdm-s5-w-eb",       DisplayName = "SWDM S5 Barkers E (EB)",  SegmentId = P + "s5-west", FracFromA = 0.15f, Direction = CTCDirection.Right, ProtectedBlockIndex = 0 },
+                    new SignalSpec { SignalId = "swdm-s5-mid-eb",     DisplayName = "SWDM S5 Cowee-BC (EB)",   SegmentId = P + "s5-16",   FracFromA = 0.06f, Direction = CTCDirection.Right, ProtectedBlockIndex = 1 },
+                    new SignalSpec { SignalId = "swdm-s5-mid-wb",     DisplayName = "SWDM S5 Cowee-BC (WB)",   SegmentId = P + "s5-15",   FracFromA = 0.94f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 0 },
+                    new SignalSpec { SignalId = "swdm-s5-cowee-ne-wb",DisplayName = "SWDM S5 Cowee W NE (WB)", SegmentId = P + "s5-09",   FracFromA = 0.85f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 1 },
                 },
             },
 

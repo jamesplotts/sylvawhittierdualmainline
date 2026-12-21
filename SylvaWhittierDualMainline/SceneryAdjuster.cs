@@ -4,6 +4,7 @@ using Game.Progression;
 using HarmonyLib;
 using Helpers;
 using Track;
+using Track.Signals;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -120,6 +121,10 @@ namespace SylvaWhittierDualMainline
 
                     // Adding a world-space horizontal delta is invariant under WorldTransformer floating-origin offsets.
                     target.position += new Vector3(spec.ShiftX, 0f, spec.ShiftZ);
+                    if (target.gameObject.activeInHierarchy)
+                    {
+                        target.GetComponent<CTCSignalCuller>()?.RequestUpdateCullingPosition();
+                    }
                     target.gameObject.AddComponent<SwdmAdjustedMarker>();
                     shifted++;
                 }
@@ -130,6 +135,7 @@ namespace SylvaWhittierDualMainline
                 }
 
                 SyncCrossingPads();
+                Track2Signals.SyncAll();
             }
             catch (Exception ex)
             {
@@ -218,7 +224,7 @@ namespace SylvaWhittierDualMainline
             }
         }
 
-        private static Transform FindFirstByPath(string path)
+        internal static Transform FindFirstByPath(string path)
         {
             List<Transform> matches = FindAllByPath(path);
             return matches.Count > 0 ? matches[0] : null;
@@ -311,6 +317,7 @@ namespace SylvaWhittierDualMainline
         private static void Postfix()
         {
             SceneryAdjuster.SyncCrossingPads();
+            Track2Signals.SyncAll();
         }
     }
 }

@@ -62,6 +62,13 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.7.2 (2026-12-20)
+- Added full working **ABS/CTC Track 2 Semaphore Signals & Block Occupancy** (`Track2Signals.cs`) across Stages 2–7 (**10 occupancy blocks, 20 animated semaphore signals**):
+  - Each stage's Track 2 signal group stays hidden until **both** the base-game CTC milestone for that territory (`TV-BC-CW-DB-SY Module` for Stages 2–6; `TV-WH Module` for Stage 7) **and** that Dual Mainline stage are unlocked — works regardless of unlock order and in Sandbox mode.
+  - Protects every section end, mid-block intermediate boundary (Scott Tie Plant XO, Cowee–Barkers Creek, Barkers Creek–Wilmot, Wilmot–East Whittier), Cowee Bridge/Tunnel, and all 3 industry backing crossovers (`thrownSwitchesSetOccupied = true`).
+  - Full live Green/Yellow/Red semaphore aspects, `CTCSignalPickable` tooltips, `SignalStorage` multiplayer sync, and Auto Engineer (AI Road Mode) compliance; Stage 1 east of Sylva's `Begin CTC Sylva` sign stays unsignaled yard territory matching base Railroader.
+  - Updated `SceneryAdjuster` to refresh `CTCSignalCuller` bounds when relocating existing CTC masts.
+
 ### 0.7.1 (2026-12-20)
 - Audited the entire `level5` game scene against all 8.10 miles of new dual-mainline track and added automatic runtime clearance adjustments (`SceneryAdjuster.cs`):
   - **Grade Crossings (Barkers Creek & Wilmot):** Slid both fouling crossbuck signs (`Sign-Crossing0`) outward along their road shoulders (`5.5 m` and `5.7 m` clear of Track 2) and cloned Track 2 `Crossing Pad` meshes + `TrackMarker(Crossing)` triggers onto `s5-26-w` and `s6-22` (activating cleanly with Stage 5 / Stage 6 so road planks cover both tracks and AI / Auto Engineer trains blow their whistle & bell on Track 2).

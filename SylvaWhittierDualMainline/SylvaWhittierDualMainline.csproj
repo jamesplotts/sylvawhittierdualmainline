@@ -13,6 +13,7 @@
     <GameAssembly Include="UnityEngine" />
     <GameAssembly Include="UnityEngine.CoreModule" />
     <GameAssembly Include="KeyValue.Runtime" />
+    <GameAssembly Include="Newtonsoft.Json" />
     <GameAssembly Include="0Harmony" />
     <GameAssembly Include="netstandard" />
   </ItemGroup>

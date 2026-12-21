@@ -64,7 +64,11 @@ def build_stage1():
 
     n_tr2 = offset_node("Ntr2", off)
     n_br_w = offset_node("Nomx", off)
-    n_br_e = offset_node("N11c", off)
+    # Extend Stage 1 wooden bridge 12 m east of N11c along S377 (58.3 m total) so s1-mid's
+    # earth embankment stays well clear of Scott's Creek's east bank.
+    s377_pts = bez(N["N11c"], N["Ntbb"], 400)
+    p_be, h_be, pitch_be = sample_at_dist(s377_pts, 12.0)
+    n_br_e = offset_pt(p_be, h_be, pitch_be, off)
     n_tan_e = offset_node("Ntbb", off)
 
     # Place east switch on Stvw at d=85 m (28.9 m west of N1oo, 10 m west of sy-cross-road).
@@ -170,15 +174,15 @@ def build_stage2():
     nodes[PREFIX + "s2-tie-xo-s"] = offset_pt(ps_xo_base, hs_xo, pitchs_xo, off)
 
     segments = {
-        # Split S27l at s2-tie-xo-n (both halves stay in sy-db so base track is intact pre-Stage 2)
+        # Split S27l at s2-tie-xo-n preserving base a->b orientation (Nscu -> Nrji)
         "S27l": {
-            "a": "Nrji",
-            "b": PREFIX + "s2-tie-xo-n",
+            "a": PREFIX + "s2-tie-xo-n",
+            "b": "Nrji",
             "groupId": "sy-db",
         },
         PREFIX + "s27l-west": {
-            "a": PREFIX + "s2-tie-xo-n",
-            "b": "Nscu",
+            "a": "Nscu",
+            "b": PREFIX + "s2-tie-xo-n",
             "groupId": "sy-db",
         },
         # East tie-in straight west off Nocr (Sylva Depot south siding; S5w1 stays as crossover)
@@ -294,9 +298,9 @@ def build_stage4():
     }
 
     segments = {
-        # Split Sjkz at s4-east-sw (both halves in sy-db)
-        "Sjkz": {"a": "Nhnf", "b": PREFIX + "s4-east-sw", "groupId": "sy-db"},
-        PREFIX + "sjkz-west": {"a": PREFIX + "s4-east-sw", "b": "N4jx", "groupId": "sy-db"},
+        # Split Sjkz at s4-east-sw preserving base a->b orientation (N4jx -> Nhnf)
+        "Sjkz": {"a": PREFIX + "s4-east-sw", "b": "Nhnf", "groupId": "sy-db"},
+        PREFIX + "sjkz-west": {"a": "N4jx", "b": PREFIX + "s4-east-sw", "groupId": "sy-db"},
         # Stage 4 new track
         PREFIX + "s4-east": {"a": PREFIX + "s4-east-sw", "b": PREFIX + "s4-n4jx", "groupId": grp},
         PREFIX + "s4-01": {"a": PREFIX + "s4-n4jx", "b": PREFIX + "s4-nfqs", "groupId": grp},
@@ -374,9 +378,9 @@ def build_stage5():
     # Nl0e (25) -> Nnns (26): split for Barkers Creek Pulpwood backing crossover
     # Nxub (28) -> N2vn (29): Barkers Creek Bridge (flags=2)
     segments = {
-        # Split Sgtv at s5-bc-xo-sw (both halves stay in s1 so base track is intact pre-Stage 5)
-        "Sgtv": {"a": "Nl0e", "b": PREFIX + "s5-bc-xo-sw", "groupId": "s1"},
-        PREFIX + "sgtv-west": {"a": PREFIX + "s5-bc-xo-sw", "b": "Nnns", "groupId": "s1"},
+        # Split Sgtv at s5-bc-xo-sw preserving base a->b orientation (Nnns -> Nl0e)
+        "Sgtv": {"a": PREFIX + "s5-bc-xo-sw", "b": "Nl0e", "groupId": "s1"},
+        PREFIX + "sgtv-west": {"a": "Nnns", "b": PREFIX + "s5-bc-xo-sw", "groupId": "s1"},
         PREFIX + "s5-east": {"a": "N9rz", "b": node_ids[0], "groupId": grp},
     }
     for i in range(len(node_ids) - 1):
@@ -590,36 +594,68 @@ def build_stage7():
 
 def build_road_adjustments():
     """
-    Shift the south highway spline (`road`) smoothly southward along the East Whittier Yard
-    approach (`z`, `zn`, `zu`, `zx`, `zz`, `zzh`) so it maintains >= 9.1 m centerline clearance
-    from Stage 7's Track 2 all the way to Ntky0mkx8.
+    Shift splines that would otherwise overlap Track 2 or get blocked by Track 2's embankment:
+    - `db-scotts-creek` (Stage 1 Sylva): shifts `ld`, `kr`, `kl`, `kf` south and normalizes `kl`
+      width (28 -> 13 m) so Scott's Creek flows cleanly under both `Srrh` and `s1-bridge` without
+      being dammed by `s1-mid`'s earth embankment.
+    - `sy-mill-st` (Stage 2 East): shifts `g`, `j`, `n` south (>= 11.7 m clear).
+    - `sy-w-main-st-hwy` (Stage 2 Scott Tie & valley): shifts `fo`..`qs` south (>= 9.3 m clear).
+    - `wm-wilmont-rds` (Stage 6 Wilmot): shifts `e`, `i`, `n`, `r` south (>= 16.2 m clear).
+    - `road` (Stage 7 East Whittier): shifts `z`..`zzn` south (>= 9.5 m clear).
     """
-    rpts = O["road"]["params"]["points"]
-    shifts = {
-        "z":   6.0,
-        "zn":  6.5,
-        "zu":  6.5,
-        "zx":  5.5,
-        "zz":  5.0,
-        "zzh": 3.5,
-    }
-    out_pts = {}
-    for k, sh in shifts.items():
-        pt = rpts[k]
-        lp = list(pt["position"])
-        rot = pt.get("rotation", [0.0, 90.0, 0.0])
-        hr = math.radians(rot[1])
-        # Right (SOUTH) of eastbound road heading rot[1] is (+cos(h), -sin(h))
-        lp[0] = round(lp[0] + math.cos(hr) * sh, 4)
-        lp[2] = round(lp[2] - math.sin(hr) * sh, 4)
-        out_pts[k] = {"position": lp}
-    return {
-        "road": {
-            "params": {
-                "points": out_pts,
-            }
-        }
-    }
+    objects = {}
+
+    def shift_pts(oid, deltas):
+        rpts = O[oid]["params"]["points"]
+        out_pts = {}
+        for k, spec in deltas.items():
+            pt = rpts[k]
+            lp = list(pt["position"])
+            dx, dz = spec[0], spec[1]
+            lp[0] = round(lp[0] + dx, 4)
+            lp[2] = round(lp[2] + dz, 4)
+            entry = {"position": lp}
+            if len(spec) >= 3 and spec[2] is not None:
+                entry["width"] = spec[2]
+            out_pts[k] = entry
+        objects[oid] = {"params": {"points": out_pts}}
+
+    shift_pts("db-scotts-creek", {
+        "ld": (0.0, -7.0, 9.0),
+        "kr": (0.0, -10.0, 12.0),
+        "kl": (0.0, -14.0, 13.0),
+        "kf": (0.0, -4.0, 11.3),
+    })
+    shift_pts("sy-mill-st", {
+        "g": (0.0, -6.5),
+        "j": (0.0, -6.5),
+        "n": (0.0, -4.5),
+    })
+    shift_pts("sy-w-main-st-hwy", {
+        "fo": (-2.0, -6.0),
+        "hl": (0.0, -6.5),
+        "jh": (0.5, -7.0),
+        "ld": (1.2, -7.5),
+        "nb": (1.2, -6.5),
+        "ow": (1.5, -6.5),
+        "qs": (1.5, -6.5),
+    })
+    shift_pts("wm-wilmont-rds", {
+        "e": (0.0, -4.0),
+        "i": (0.0, -10.0),
+        "n": (0.0, -14.0),
+        "r": (0.0, -5.0),
+    })
+    shift_pts("road", {
+        "z":   (-1.87, -5.70),
+        "zn":  (-1.31, -6.37),
+        "zu":  (-0.53, -6.48),
+        "zx":  (-0.44, -5.48),
+        "zz":  (-0.89, -4.92),
+        "zzh": (-0.65, -4.50),
+        "zzn": (-0.93, -4.91),
+    })
+    return objects
 
 
 def main():

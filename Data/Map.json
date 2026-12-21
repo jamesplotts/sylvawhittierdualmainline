@@ -57,13 +57,13 @@
       },
       "jamesplotts/swdm/s1-br-e": {
         "position": [
-          24810.2122,
-          621.002,
-          -938.6176
+          24822.2108,
+          621.068,
+          -938.4618
         ],
         "rotation": [
-          -0.3114,
-          89.2549,
+          -0.3187,
+          89.2568,
           0.0
         ]
       },
@@ -1371,13 +1371,13 @@
         "groupId": "jamesplotts/swdm/stage1"
       },
       "S27l": {
-        "a": "Nrji",
-        "b": "jamesplotts/swdm/s2-tie-xo-n",
+        "a": "jamesplotts/swdm/s2-tie-xo-n",
+        "b": "Nrji",
         "groupId": "sy-db"
       },
       "jamesplotts/swdm/s27l-west": {
-        "a": "jamesplotts/swdm/s2-tie-xo-n",
-        "b": "Nscu",
+        "a": "Nscu",
+        "b": "jamesplotts/swdm/s2-tie-xo-n",
         "groupId": "sy-db"
       },
       "jamesplotts/swdm/s2-east": {
@@ -1498,13 +1498,13 @@
         "groupId": "jamesplotts/swdm/stage3"
       },
       "Sjkz": {
-        "a": "Nhnf",
-        "b": "jamesplotts/swdm/s4-east-sw",
+        "a": "jamesplotts/swdm/s4-east-sw",
+        "b": "Nhnf",
         "groupId": "sy-db"
       },
       "jamesplotts/swdm/sjkz-west": {
-        "a": "jamesplotts/swdm/s4-east-sw",
-        "b": "N4jx",
+        "a": "N4jx",
+        "b": "jamesplotts/swdm/s4-east-sw",
         "groupId": "sy-db"
       },
       "jamesplotts/swdm/s4-east": {
@@ -1528,13 +1528,13 @@
         "groupId": "jamesplotts/swdm/stage4"
       },
       "Sgtv": {
-        "a": "Nl0e",
-        "b": "jamesplotts/swdm/s5-bc-xo-sw",
+        "a": "jamesplotts/swdm/s5-bc-xo-sw",
+        "b": "Nl0e",
         "groupId": "s1"
       },
       "jamesplotts/swdm/sgtv-west": {
-        "a": "jamesplotts/swdm/s5-bc-xo-sw",
-        "b": "Nnns",
+        "a": "Nnns",
+        "b": "jamesplotts/swdm/s5-bc-xo-sw",
         "groupId": "s1"
       },
       "jamesplotts/swdm/s5-east": {
@@ -1969,49 +1969,210 @@
     }
   },
   "objects": {
+    "db-scotts-creek": {
+      "params": {
+        "points": {
+          "ld": {
+            "position": [
+              2623.9883,
+              17.2159424,
+              576.3848
+            ],
+            "width": 9.0
+          },
+          "kr": {
+            "position": [
+              2673.6797,
+              17.6172485,
+              572.7467
+            ],
+            "width": 12.0
+          },
+          "kl": {
+            "position": [
+              2729.2227,
+              18.0793457,
+              571.0157
+            ],
+            "width": 13.0
+          },
+          "kf": {
+            "position": [
+              2792.9668,
+              18.62561,
+              568.6043
+            ],
+            "width": 11.3
+          }
+        }
+      }
+    },
+    "sy-mill-st": {
+      "params": {
+        "points": {
+          "g": {
+            "position": [
+              -172.9141,
+              1.21630859,
+              -34.6183
+            ]
+          },
+          "j": {
+            "position": [
+              -108.6973,
+              0.6791382,
+              -40.8348
+            ]
+          },
+          "n": {
+            "position": [
+              -14.8887,
+              1.22424316,
+              -48.2878
+            ]
+          }
+        }
+      }
+    },
+    "sy-w-main-st-hwy": {
+      "params": {
+        "points": {
+          "fo": {
+            "position": [
+              -218.1523,
+              2.02856445,
+              -34.7574
+            ]
+          },
+          "hl": {
+            "position": [
+              -271.0059,
+              0.713439941,
+              -21.4576
+            ]
+          },
+          "jh": {
+            "position": [
+              -392.9473,
+              -2.69342041,
+              -23.8583
+            ]
+          },
+          "ld": {
+            "position": [
+              -476.9719,
+              -5.441345,
+              -36.5925
+            ]
+          },
+          "nb": {
+            "position": [
+              -660.0812,
+              -5.16888428,
+              -65.6071
+            ]
+          },
+          "ow": {
+            "position": [
+              -912.4863,
+              -5.25061035,
+              -117.5215
+            ]
+          },
+          "qs": {
+            "position": [
+              -1181.3203,
+              -7.727722,
+              -179.4684
+            ]
+          }
+        }
+      }
+    },
+    "wm-wilmont-rds": {
+      "params": {
+        "points": {
+          "e": {
+            "position": [
+              -613.9102,
+              1.185791,
+              -72.6675
+            ]
+          },
+          "i": {
+            "position": [
+              -426.9473,
+              4.682434,
+              -82.5564
+            ]
+          },
+          "n": {
+            "position": [
+              -226.124,
+              7.64691162,
+              -86.3428
+            ]
+          },
+          "r": {
+            "position": [
+              13.4756,
+              4.6484375,
+              -32.9426
+            ]
+          }
+        }
+      }
+    },
     "road": {
       "params": {
         "points": {
           "z": {
             "position": [
-              496.4784,
+              496.4796,
               -2.74249268,
-              -279.6939
+              -279.6932
             ]
           },
           "zn": {
             "position": [
-              612.4513,
+              612.4468,
               -2.043579,
-              -308.7679
+              -308.7704
             ]
           },
           "zu": {
             "position": [
-              686.222,
+              686.2171,
               -1.80059814,
-              -320.1824
+              -320.1836
             ]
           },
           "zx": {
             "position": [
-              966.8838,
+              966.8881,
               -0.1274414,
-              -343.2008
+              -343.1988
             ]
           },
           "zz": {
             "position": [
-              1085.7194,
+              1085.7203,
               -0.246582031,
               -358.6412
             ]
           },
           "zzh": {
             "position": [
-              1229.3514,
+              1229.351,
               -0.504760742,
-              -385.303
+              -386.3638
+            ]
+          },
+          "zzn": {
+            "position": [
+              1527.82,
+              2.07940674,
+              -443.2044
             ]
           }
         }

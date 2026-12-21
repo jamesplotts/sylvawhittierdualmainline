@@ -45,8 +45,9 @@ def load_merged():
             pts_ov = ov.get("params", {}).get("points", {})
             pts_dst = O[oid].get("params", {}).get("points", {})
             for pk, pv in pts_ov.items():
-                if pk in pts_dst and isinstance(pv, dict) and "position" in pv:
-                    pts_dst[pk]["position"] = pv["position"]
+                if pk in pts_dst and isinstance(pv, dict):
+                    for k, v in pv.items():
+                        pts_dst[pk][k] = v
 
     compN = dict(N)
     compS = {}

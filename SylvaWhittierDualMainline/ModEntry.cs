@@ -23,6 +23,7 @@ namespace SylvaWhittierDualMainline
 
         public void OnModUnload()
         {
+            SplitSegmentFixer.Reset();
             _harmony?.UnpatchAll(HarmonyId);
             _harmony = null;
             Log = null;

@@ -79,7 +79,7 @@ def main():
         ("Nocr", "S5w1", P + "s2-east"),
         (P + "s2-tie-xo-n", "S27l", P + "s2-tie-xo"),
         (P + "s2-tie-xo-s", P + "s2-03-w", P + "s2-tie-xo"),
-        ("Nldf", "S3wh", P + "s2-west"),
+        (P + "s2-west-sw", P + "s2kj-east", P + "s2-west"),
         # Stage 3 (Dillsboro Depot -> Dillsboro Yard East)
         ("Nahq", "Ssag", P + "s3-east"),
         ("Ntky0olv6", "Stky0n9lg", P + "s3-west"),
@@ -92,7 +92,7 @@ def main():
         (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
         ("Nson", "Sv8d", P + "s5-west"),
         # Stage 6 (Barkers Creek -> Wilmot, Sley Mica & Schist XO)
-        ("N97g", "Sn4t", P + "s6-east"),
+        (P + "s6-east-sw", P + "sekk-north", P + "s6-east"),
         ("N4a4", "Snt3", P + "s6-schist-xo"),
         (P + "s6-schist-xo-sw", P + "s6-20-w", P + "s6-schist-xo"),
         ("Nwrb", "Soe2", P + "s6-west"),
@@ -255,6 +255,30 @@ def main():
         print(f"CLR  OK  {'S7 vs BMR East Whittier Yard':32s}: min_dist={min_bmr:.2f} m")
         if min_bmr < 4.5:
             errors.append(f"Stage 7 too close to bmr-east-whittier-yard: {min_bmr:.2f} m")
+
+    # 5. Adjacent siding-switch clearance checks across all 12 tie-ins (must be >= 4.0 m)
+    adj_sw_checks = [
+        ("S1 W vs Ngcv", P + "s1-west", "Ngcv"),
+        ("S2 E vs Nj2f", P + "s2-east", "Nj2f"),
+        ("S2 W vs Navi", P + "s2-west", "Navi"),
+        ("S3 E vs Njl4", P + "s3-east", "Njl4"),
+        ("S3 W vs Nmt7", P + "s3-west", "Nmt7"),
+        ("S4 E vs N4jx", P + "s4-east", "N4jx"),
+        ("S4 W vs N6cv", P + "s4-west", "N6cv"),
+        ("S5 E vs N3d7", P + "s5-east", "N3d7"),
+        ("S5 W vs Nn83", P + "s5-west", "Nn83"),
+        ("S6 E vs N8ua", P + "s6-east", "N8ua"),
+        ("S6 W vs Nfif", P + "s6-west", "Nfif"),
+        ("S7 E vs Nd8q", P + "s7-east", "Nd8q"),
+    ]
+    for label, seg_id, sw_nid in adj_sw_checks:
+        sv = allS[seg_id]
+        pts = bez(allN[sv["a"]], allN[sv["b"]], 120)
+        ps = allN[sw_nid]["position"]
+        d = min(math.hypot(p[0] - ps[0], p[2] - ps[2]) for p in pts)
+        print(f"SWC  OK  {label:32s}: clr={d:.2f} m")
+        if d < 4.0:
+            errors.append(f"{label} pinch at switch {sw_nid}: {d:.2f} m < 4.0 m")
 
     if errors:
         print("\nERRORS:")

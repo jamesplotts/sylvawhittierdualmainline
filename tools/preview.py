@@ -366,13 +366,13 @@ def render_stage2(allN, allS, compN, compS):
         overview_labels, small, title_f,
     )
 
-    # Bottom-Left: West Detail (Dillsboro Depot East, Nldf/Navi crossover, new 27.6m wooden bridge)
+    # Bottom-Left: West Detail (Dillsboro Depot East, s2-west-sw/Navi crossover, new 27.6m wooden bridge)
     west_labels = [
         ("Nceu", "Nceu (to Locust Pin Co.)", 72, 26, (215, 220, 228)),
         ("Nj85", "Dillsboro N Siding", -18, -36, (215, 220, 228)),
-        ("Nldf", "Nldf (New Turnout, dy=+0.07cm)", 76, 36, (255, 130, 95)),
-        ("Navi", "Navi (S3wh Crossover)", -52, -28, (215, 220, 228)),
-        (P + "s2-dill-curve", "s2-dill-curve (R=176m)", 74, 28, (255, 130, 95)),
+        (P + "s2-west-sw", "s2-west-sw (R=173m, dy=-0.11cm)", 92, 34, (255, 130, 95)),
+        ("Navi", "Navi (4.45m clear!)", -52, -28, (215, 220, 228)),
+        (P + "s2-navi", "s2-navi (4.45m SE)", 74, 24, (255, 130, 95)),
         ("N9hw", "Old Bridge Sa9y (27.6m)", -70, -24, (210, 185, 145)),
         (P + "s2-br-e", "NEW Wood Bridge (27.6m)", 55, 42, (255, 200, 60)),
     ]
@@ -728,20 +728,20 @@ def render_stage6(allN, allS, compN, compS):
         mid_labels, small, title_f,
     )
 
-    # Bottom-Right: Barkers Creek West End Detail (N97g, Nkih, N8ua, s6-saqz-25)
+    # Bottom-Right: Barkers Creek West End Detail (s6-east-sw, N97g, Nkih, N8ua, s6-00-n8ua)
     east_labels = [
-        ("Nkih", "Barkers NE Siding (Nkih)", 88, 10, (215, 220, 228)),
-        ("N97g", "N97g (New Turnout, dy=-0.16cm)", -98, 12, (255, 130, 95)),
-        ("N8ua", "N8ua (Sn4t Crossover)", 78, -6, (215, 220, 228)),
-        (P + "s6-saqz-25", "s6-saqz-25 (R=143m, 4.45m SW)", -96, -12, (255, 130, 95)),
+        ("Nkih", "Barkers NE Siding (Nkih)", 96, 12, (215, 220, 228)),
+        (P + "s6-east-sw", "s6-east-sw (35m S, R=280m)", -105, 16, (255, 130, 95)),
+        ("N8ua", "N8ua (4.45m clear!)", 82, -6, (215, 220, 228)),
+        (P + "s6-00-n8ua", "s6-00-n8ua (4.45m SW)", -96, -12, (255, 130, 95)),
     ]
     draw_panel(
         im,
         (1227, 636, W - 20, H - 18),
-        (17640, 17960, 1060, 1360),
+        (17640, 17960, 1020, 1320),
         allN, allS, compN, compS,
         {P + "stage6"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5"},
-        "EAST DETAIL  —  Barkers Creek West (N97g / Sn4t)",
+        "EAST DETAIL  —  Barkers Creek North (s6-east-sw / N8ua — 4.45m Clear)",
         east_labels, small, title_f,
     )
 

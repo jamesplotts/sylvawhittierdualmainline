@@ -152,11 +152,12 @@ def build_stage2():
     for i, name in enumerate(node_names):
         nodes[PREFIX + name] = south_offset_westbound(chain[i], chain[i + 1], off)
 
-    # Intermediate curve node 30 m NE of Navi along Svj2 (offset 4.45 m SE) for a clean
-    # R=174 m turnout into Nldf (frog at 22.5 m, dy=+0.067 cm).
-    svj2_pts = bez(N["Navi"], N["Nss3"], 400)
-    p_m, h_m, pitch_m = sample_at_dist(svj2_pts, 30.0)
-    nodes[PREFIX + "s2-dill-curve"] = offset_pt(p_m, h_m, pitch_m, off)
+    # Node directly opposite Navi (4.45 m SE) so Stage 2 stays full 4.45 m clear of Navi switch,
+    # then merges cleanly into s2-west-sw (30 m west of Nldf on S2kj, L=64.3 m, R=181 m, dy=-0.009 cm).
+    nodes[PREFIX + "s2-navi"] = south_offset_westbound("Navi", "Nldf", off)
+    s2kj_w = bez(N["Nldf"], N["Nceu"], 400)  # westbound Nldf -> Nceu
+    pw_sw, hw_sw, pitchw_sw = sample_at_dist(s2kj_w, 30.0)
+    nodes[PREFIX + "s2-west-sw"] = node_obj(pw_sw, hw_sw, pitchw_sw)
 
     # Scott Tie Plant crossover (east of Nscu along straight S27l):
     # Allows trains on Track 2 (south, opposite Scott Tie Plant) to back west across onto
@@ -210,11 +211,22 @@ def build_stage2():
             "flags": 2,  # 27.6 m parallel wooden bridge alongside Sa9y
         },
         PREFIX + "s2-11": {"a": PREFIX + "s2-br-w", "b": PREFIX + "s2-nss3", "groupId": grp},
-        PREFIX + "s2-12": {"a": PREFIX + "s2-nss3", "b": PREFIX + "s2-dill-curve", "groupId": grp},
-        # West tie-in into Nldf (Dillsboro Depot east; S3wh stays as crossover to Navi/siding)
-        PREFIX + "s2-west": {
-            "a": PREFIX + "s2-dill-curve",
+        PREFIX + "s2-12": {"a": PREFIX + "s2-nss3", "b": PREFIX + "s2-navi", "groupId": grp},
+        # Split S2kj 30 m west of Nldf (both halves stay in sy-db) so s2-west stays full 4.45 m clear of Navi
+        "S2kj": {
+            "a": "Nceu",
+            "b": PREFIX + "s2-west-sw",
+            "groupId": "sy-db",
+        },
+        PREFIX + "s2kj-east": {
+            "a": PREFIX + "s2-west-sw",
             "b": "Nldf",
+            "groupId": "sy-db",
+        },
+        # West tie-in into s2-west-sw (Dillsboro Depot east; S2kj-east + S3wh stays as 64 m crossover to Navi)
+        PREFIX + "s2-west": {
+            "a": PREFIX + "s2-navi",
+            "b": PREFIX + "s2-west-sw",
             "groupId": grp,
         },
     }
@@ -426,12 +438,15 @@ def build_stage6():
     ]
 
     nodes = {}
-    # East entry node 25 m west of N8ua along Saqz, offset 4.45 m SW (R=143 m turnout at N97g, dy=-0.16 cm)
-    saqz_pts = bez(N["N8ua"], N["Nvsj"], 400)
-    pm, hm, pitchm = sample_at_dist(saqz_pts, 25.0)
-    hr = math.radians(hm)
-    # Left of westbound heading hm is SW: (-cos h, sin h)
-    nodes[PREFIX + "s6-saqz-25"] = node_obj([pm[0] - math.cos(hr) * off, pm[1], pm[2] + math.sin(hr) * off], hm, pitchm)
+    # East turnout on Sekk 35 m south of N97g (68.7 m south of N8ua) so Stage 6 reaches full
+    # 4.45 m SW separation BEFORE N8ua (s6-00-n8ua), eliminating the pinch at N8ua (R=280 m turnout).
+    sekk_s = bez(N["N97g"], N["Nt3b"], 400)  # southbound N97g -> Nt3b
+    pe_sw, he_sw, pitche_sw = sample_at_dist(sekk_s, 35.0)
+    nodes[PREFIX + "s6-east-sw"] = node_obj(pe_sw, (he_sw + 180.0) % 360.0, -pitche_sw)
+
+    n8ua_sw = south_offset_westbound("N8ua", "Nvsj", off)
+    n8ua_sw["rotation"][0] = 0.0
+    nodes[PREFIX + "s6-00-n8ua"] = n8ua_sw
 
     node_ids = []
     for i, nid in enumerate(chain):
@@ -447,8 +462,21 @@ def build_stage6():
     nodes[PREFIX + "s6-schist-xo-sw"] = offset_pt(ps_base, hs, pitchs, off)
 
     segments = {
-        PREFIX + "s6-east": {"a": "N97g", "b": PREFIX + "s6-saqz-25", "groupId": grp},
-        PREFIX + "s6-00": {"a": PREFIX + "s6-saqz-25", "b": node_ids[0], "groupId": grp},
+        # Split Sekk 35 m south of N97g (both halves stay in s1)
+        "Sekk": {
+            "a": PREFIX + "s6-east-sw",
+            "b": "Nt3b",
+            "groupId": "s1",
+            "speedLimit": 45,
+        },
+        PREFIX + "sekk-north": {
+            "a": "N97g",
+            "b": PREFIX + "s6-east-sw",
+            "groupId": "s1",
+            "speedLimit": 45,
+        },
+        PREFIX + "s6-east": {"a": PREFIX + "s6-east-sw", "b": PREFIX + "s6-00-n8ua", "groupId": grp},
+        PREFIX + "s6-00": {"a": PREFIX + "s6-00-n8ua", "b": node_ids[0], "groupId": grp},
     }
     for i in range(len(node_ids) - 1):
         u, v = chain[i], chain[i + 1]

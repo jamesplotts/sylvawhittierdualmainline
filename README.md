@@ -62,6 +62,11 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.7.3 (2026-12-20)
+- Fixed the Barkers Creek Siding north tie-in pinch in Stage 6 (`s6-east` was passing `2.71 m` from switch `N8ua` due to short `Sn4t = 33.7 m`): moved the Stage 6 east turnout 35 m south onto `Sekk` (`s6-east-sw`, `R = 280 m`, frog `dy = +0.72 cm`) so Track 2 reaches full **`4.45 m`** separation before `N8ua` (`s6-00-n8ua`).
+- Audited all 12 siding tie-ins across Stages 1–7 and caught & fixed the matching pinch at Dillsboro Depot East in Stage 2 (`Navi` was `2.66 m` due to short `S3wh = 34.1 m`): moved the Stage 2 west turnout 30 m west onto `S2kj` (`s2-west-sw`, `R = 173 m`, frog `dy = -0.11 cm`) so Track 2 reaches full **`4.45 m`** separation past `Navi` (`s2-navi`).
+- Added automated adjacent-switch clearance verification (`≥ 4.0 m`) for all 12 siding tie-ins to `tools/frogcheck.py` (all 12 now `4.45–5.65 m`).
+
 ### 0.7.2 (2026-12-20)
 - Added full working **ABS/CTC Track 2 Semaphore Signals & Block Occupancy** (`Track2Signals.cs`) across Stages 2–7 (**10 occupancy blocks, 20 animated semaphore signals**):
   - Each stage's Track 2 signal group stays hidden until **both** the base-game CTC milestone for that territory (`TV-BC-CW-DB-SY Module` for Stages 2–6; `TV-WH Module` for Stage 7) **and** that Dual Mainline stage are unlocked — works regardless of unlock order and in Sandbox mode.

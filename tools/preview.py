@@ -14,11 +14,13 @@ MAP_PATH = os.path.join(ROOT, "Data", "Map.json")
 SYLVATIE_PATH = "/home/jamesp/railroadermods/sylvatie/Data/Map.json"
 CST_PATH = "/home/jamesp/railroadermods/captivescotttie/Data/Map.json"
 DS_PATH = "/home/jamesp/railroadermods/dillsborosanity/Data/Map.json"
+BMR_EWY_PATH = "/home/jamesp/.local/share/Steam/steamapps/compatdata/1683150/pfx/drive_c/users/steamuser/Documents/Railroader/Mods/bmr-east-whittier-yard/Data/Map.json"
 OUT_STAGE1 = os.path.join(ROOT, "bin", "Screenshots", "stage1_overhead.png")
 OUT_STAGE2 = os.path.join(ROOT, "bin", "Screenshots", "stage2_overhead.png")
 OUT_STAGE3 = os.path.join(ROOT, "bin", "Screenshots", "stage3_overhead.png")
 OUT_STAGE5 = os.path.join(ROOT, "bin", "Screenshots", "stage5_overhead.png")
 OUT_STAGE6 = os.path.join(ROOT, "bin", "Screenshots", "stage6_overhead.png")
+OUT_STAGE7 = os.path.join(ROOT, "bin", "Screenshots", "stage7_overhead.png")
 P = "jamesplotts/swdm/"
 
 
@@ -60,6 +62,14 @@ def load_merged():
                 compN[k] = v
         for k, v in ds["graph"]["segments"].items():
             if v is not None and k.startswith("jamesplotts/dillsborosanity/") and k != "jamesplotts/dillsborosanity/main-west":
+                compS[k] = v
+    if os.path.exists(BMR_EWY_PATH):
+        bmr = json.load(open(BMR_EWY_PATH))
+        for k, v in bmr["graph"]["nodes"].items():
+            if v is not None and "position" in v:
+                compN[k] = v
+        for k, v in bmr["graph"]["segments"].items():
+            if v is not None and k not in S and v.get("a") in compN and v.get("b") in compN:
                 compS[k] = v
     return mod, allN, allS, compN, compS
 
@@ -740,12 +750,106 @@ def render_stage6(allN, allS, compN, compS):
     print("Saved:", OUT_STAGE6)
 
 
+def render_stage7(allN, allS, compN, compS):
+    W, H = 1800, 1200
+    im = Image.new("RGB", (W, H), (14, 16, 20))
+    d = ImageDraw.Draw(im)
+
+    h1 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+    title_f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+
+    d.text((22, 18), "Sylva/Whittier Dual Mainline  —  Stage 7 Overhead Track Plan (v0.7.0)", font=h1, fill=(240, 244, 250))
+    d.text((22, 46), "2,397 m (1.49 mi)  |  4.45 m south centers (clear of river, road >= 4.0 m & BMR Yard >= 6.5 m)  |  Zero splits  |  Prereq: Stage 6 ($500)", font=small, fill=(165, 175, 190))
+
+    d.rectangle([970, 10, W - 18, 66], fill=(22, 24, 28), outline=(55, 60, 70), width=1)
+    row1 = [
+        ((255, 90, 54), "Stage 7 New Track (Final)"),
+        ((215, 220, 228), "Existing Mainline / Sidings"),
+    ]
+    row2 = [
+        ((70, 215, 235), "BMR East Whittier Yard (dashed)"),
+        ((31, 56, 84), "Tuckasegee River (North/NE)"),
+    ]
+    lx = 985
+    for col, txt in row1:
+        d.line([(lx, 26), (lx + 22, 26)], fill=col, width=5)
+        d.text((lx + 28, 26), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 30
+    lx = 985
+    for col, txt in row2:
+        d.line([(lx, 49), (lx + 22, 49)], fill=col, width=5)
+        d.text((lx + 28, 49), txt, font=small, fill=(220, 225, 232), anchor="lm")
+        lx += 28 + len(txt) * 7 + 30
+    d.text((W - 42, 38), "N ↑", font=title_f, fill=(200, 210, 225), anchor="mm")
+
+    # Top panel: Full Stage 7 overview (East Whittier Yard -> Valley Tangents -> Wilmot Siding West)
+    overview_labels = [
+        ("Njk9", "East Whittier Yard / Interchange", -75, 28, (215, 220, 228)),
+        ("Ntky0wvtf", "West Tie-In (Ntky0wvtf)", 0, 34, (255, 130, 95)),
+        ("N9m4", "BMR North Drill Track (dashed cyan)", 25, -34, (70, 215, 235)),
+        ("N64h", "4.45 m South Parallel (R >= 208 m)", -10, 34, (255, 130, 95)),
+        ("N6og", "770 m Valley Straight (Sa37)", -115, 22, (255, 130, 95)),
+        ("Nss8", "East Tie-In: Wilmot West (Nss8)", -125, -14, (255, 130, 95)),
+    ]
+    draw_panel(
+        im,
+        (20, 78, W - 20, 620),
+        (13120, 15320, 2820, 4560),
+        allN, allS, compN, compS,
+        {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
+        "FULL STAGE 7 OVERVIEW  —  East Whittier Yard (Ntky0wvtf)  ←  River Valley  ←  Wilmot Siding West (Nss8)",
+        overview_labels, small, title_f,
+    )
+
+    # Bottom-Left: East Whittier Yard East Approach Detail (Ntky0wvtf, Njk9, road, BMR drill track!)
+    west_labels = [
+        ("N4na", "East Whittier Yard Throat", 45, -72, (215, 220, 228)),
+        ("Njk9", "Njk9 (87m W vanilla / 58m BMR)", -10, 38, (215, 220, 228)),
+        ("Ntky0wvtf", "Ntky0wvtf (New Turnout, dy=-0.01cm)", 35, -52, (255, 130, 95)),
+        (P + "s7-west-turn", "s7-west-turn (80m, R=268m, road >= 4.0m)", 10, 42, (255, 130, 95)),
+        ("Ntky0qmh8", "BMR North Drill Ssc50hzl6 (10.9m clear)", -35, -36, (70, 215, 235)),
+    ]
+    draw_panel(
+        im,
+        (20, 636, W // 2 - 8, H - 18),
+        (13240, 13780, 4190, 4390),
+        allN, allS, compN, compS,
+        {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
+        "WEST DETAIL  —  East Whittier Yard Approach (Ntky0wvtf) & BMR Yard Compatibility",
+        west_labels, small, title_f,
+    )
+
+    # Bottom-Right: Wilmot Siding West End Detail (Nss8, Nhes, Nd8q, S7so crossover, N2cc)
+    east_labels = [
+        ("Nhes", "Wilmot NE Siding (Nhes, MoW staging)", 150, 14, (215, 220, 228)),
+        ("Nss8", "Nss8 (New Turnout, R=113m, dy=0.00cm)", -160, 14, (255, 130, 95)),
+        ("Nd8q", "Nd8q (S7so Crossover)", 105, -10, (215, 220, 228)),
+        (P + "s7-00-nd8q", "s7-00-nd8q (4.45m SW, flat)", -125, -14, (255, 130, 95)),
+        ("N2cc", "Mainline Westbound (Ssl8)", 110, -14, (215, 220, 228)),
+    ]
+    draw_panel(
+        im,
+        (W // 2 + 8, 636, W - 20, H - 18),
+        (14980, 15320, 2890, 3190),
+        allN, allS, compN, compS,
+        {P + "stage7"}, {P + "stage1", P + "stage2", P + "stage3", P + "stage4", P + "stage5", P + "stage6"},
+        "EAST DETAIL  —  Wilmot Passing Siding West (Nss8 / S7so Crossover)",
+        east_labels, small, title_f,
+    )
+
+    os.makedirs(os.path.dirname(OUT_STAGE7), exist_ok=True)
+    im.save(OUT_STAGE7)
+    print("Saved:", OUT_STAGE7)
+
+
 def main():
     mod, allN, allS, compN, compS = load_merged()
     render_stage2(allN, allS, compN, compS)
     render_stage3_4(allN, allS, compN, compS)
     render_stage5(allN, allS, compN, compS)
     render_stage6(allN, allS, compN, compS)
+    render_stage7(allN, allS, compN, compS)
 
 
 if __name__ == "__main__":

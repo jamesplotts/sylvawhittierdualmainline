@@ -472,9 +472,63 @@ def build_stage6():
     return groups, nodes, segments
 
 
+def build_stage7():
+    """
+    Stage 7: Wilmot Passing Siding West to East Whittier Yard / Interchange East (~2,403 m / 1.49 mi).
+    - Leaves Wilmot Passing Siding's SW main track (Nss8, deg 2 -> 3) straight onto a
+      4.45 m SW parallel second track opposite Nd8q (flat y=568.48, frog dy=0.000 cm),
+      keeping S7so (Nss8 <-> Nd8q) as a built-in east crossover while Wilmot's NE passing
+      siding (Nhes <-> Ntky0pl67) stays free for MoW staging.
+    - Runs 4.45 m SW/S of the entire mainline past the Tuckasegee River (on the NE side)
+      and clear of the south highway (road >= 4.0 m) and BMR East Whittier Yard's north
+      drill track (Ssc50hzl6, >= 10.9 m clear).
+    - Converges smoothly over 80 m (R=266 m) into existing degree-2 node Ntky0wvtf at the
+      East Whittier Yard east approach (87 m east of vanilla Njk9, 58 m east of BMR Njk9).
+    - Zero existing segments split in Stage 7! Works identically with or without
+      bmr-east-whittier-yard.
+    """
+    grp = PREFIX + "stage7"
+    off = 4.45
+
+    chain = [
+        "Nd8q", "N2cc", "Nju2", "N9kh", "N6og", "Ntky0530h",
+        "Nyww", "N64h", "N9m4", "Ntky0qmh8",
+    ]
+
+    nodes = {}
+    node_ids = []
+    for i, nid in enumerate(chain):
+        nxt = chain[i + 1] if i < len(chain) - 1 else "Ntky0wvtf"
+        new_id = f"{PREFIX}s7-{i:02d}-{nid.lower()}"
+        nobj = south_offset_westbound(nid, nxt, off)
+        # Keep Nd8q offset flat (pitch=0.0) matching Nd8q's base grade break so Nss8 frog dy=0.000 cm
+        if nid == "Nd8q":
+            nobj["rotation"][0] = 0.0
+        nodes[new_id] = nobj
+        node_ids.append(new_id)
+
+    # West tie-in turn node 80 m east of Ntky0wvtf along Stky02qiu, offset 4.45 m south
+    st2q_e = bez(N["Ntky0wvtf"], N["Ntky0qmh8"], 400)  # eastbound Ntky0wvtf -> Ntky0qmh8
+    pw_base, hw, pitchw = sample_at_dist(st2q_e, 80.0)
+    nodes[PREFIX + "s7-west-turn"] = offset_pt(pw_base, hw, pitchw, off)
+
+    segments = {
+        PREFIX + "s7-east": {"a": "Nss8", "b": node_ids[0], "groupId": grp},
+    }
+    for i in range(len(node_ids) - 1):
+        segments[f"{PREFIX}s7-{i + 1:02d}"] = {"a": node_ids[i], "b": node_ids[i + 1], "groupId": grp}
+    segments[PREFIX + "s7-10"] = {"a": node_ids[-1], "b": PREFIX + "s7-west-turn", "groupId": grp}
+    segments[PREFIX + "s7-west"] = {"a": PREFIX + "s7-west-turn", "b": "Ntky0wvtf", "groupId": grp}
+
+    groups = {
+        grp: {"enabled": True, "available": False},
+    }
+    return groups, nodes, segments
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
-    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5, build_stage6):
+    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5, build_stage6, build_stage7):
         g, n, s = builder()
         groups.update(g)
         nodes.update(n)

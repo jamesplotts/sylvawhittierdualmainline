@@ -14,6 +14,7 @@ MAP_PATH = os.path.join(ROOT, "Data", "Map.json")
 SYLVATIE_PATH = "/home/jamesp/railroadermods/sylvatie/Data/Map.json"
 CST_PATH = "/home/jamesp/railroadermods/captivescotttie/Data/Map.json"
 DS_PATH = "/home/jamesp/railroadermods/dillsborosanity/Data/Map.json"
+BMR_EWY_PATH = "/home/jamesp/.local/share/Steam/steamapps/compatdata/1683150/pfx/drive_c/users/steamuser/Documents/Railroader/Mods/bmr-east-whittier-yard/Data/Map.json"
 P = "jamesplotts/swdm/"
 
 
@@ -53,6 +54,7 @@ def main():
         "Nhnf", "N4jx", "N5ur", "N6cv",
         "N9rz", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
         "N97g", "N8ua", "N4a4", "Nwrb", "Nfif",
+        "Nss8", "Nd8q", "Ntky0wvtf", "Ntky0qmh8",
     }
     for nk in sorted(touched_nodes):
         if nk not in allN:
@@ -94,6 +96,9 @@ def main():
         ("N4a4", "Snt3", P + "s6-schist-xo"),
         (P + "s6-schist-xo-sw", P + "s6-20-w", P + "s6-schist-xo"),
         ("Nwrb", "Soe2", P + "s6-west"),
+        # Stage 7 (Wilmot West -> East Whittier Yard East)
+        ("Nss8", "S7so", P + "s7-east"),
+        ("Ntky0wvtf", "Stky02qiu", P + "s7-west"),
     ]
     for sw, s1, s2 in switches:
         hits = check_frog(seg_from(sw, s1), seg_from(sw, s2))
@@ -223,6 +228,33 @@ def main():
     print(f"CLR  OK  {'S6 vs Sley Mica & Schist':32s}: min_dist={d_sch:.2f} m")
     if d_sch < 4.0:
         errors.append(f"Stage 6 too close to Sley Mica & Schist: {d_sch:.2f} m")
+
+    s7_pts = stage_pts(P + "stage7")
+    if os.path.exists(BMR_EWY_PATH):
+        bmr = json.load(open(BMR_EWY_PATH))
+        node_clash = set(mod["graph"]["nodes"]) & set(bmr["graph"]["nodes"])
+        seg_clash = set(mod["graph"]["segments"]) & set(bmr["graph"]["segments"])
+        if node_clash:
+            errors.append(f"Node clash with bmr-east-whittier-yard: {node_clash}")
+        if seg_clash:
+            errors.append(f"Segment clash with bmr-east-whittier-yard: {seg_clash}")
+        bmrN = dict(allN)
+        for k, v in bmr["graph"]["nodes"].items():
+            if v is not None and "position" in v:
+                bmrN[k] = v
+        min_bmr = 1e9
+        for bsid, s in bmr["graph"]["segments"].items():
+            if s is None or bsid in S or s.get("a") not in bmrN or s.get("b") not in bmrN:
+                continue
+            pa, pb = bmrN[s["a"]]["position"], bmrN[s["b"]]["position"]
+            if pa[0] < 13300 and pb[0] < 13300:
+                continue
+            bpts = bez(bmrN[s["a"]], bmrN[s["b"]], 25)
+            d_b = min(math.hypot(a[0] - b[0], a[2] - b[2]) for a in s7_pts for b in bpts)
+            min_bmr = min(min_bmr, d_b)
+        print(f"CLR  OK  {'S7 vs BMR East Whittier Yard':32s}: min_dist={min_bmr:.2f} m")
+        if min_bmr < 4.5:
+            errors.append(f"Stage 7 too close to bmr-east-whittier-yard: {min_bmr:.2f} m")
 
     if errors:
         print("\nERRORS:")

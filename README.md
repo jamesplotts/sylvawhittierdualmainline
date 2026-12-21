@@ -38,13 +38,19 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Leaves West Dillsboro Passing Siding's northeast track (`N9rz`), crosses a **new 60.0 m parallel wooden Cowee Bridge** (`flags = 2`), widens smoothly to **8.0 m** track centers through a **new 268.9 m parallel Cowee Tunnel bore** (`flags = 8`, requiring blasting/explosives and tunnel portals with rock separation between portals), tapers smoothly back to 4.45 m NE, adds a **55 m backing crossover east of `Nnns`** (clear of the road crossing) so trains on the north track can back directly into Barkers Creek Pulpwood Spur (`Sl75`), crosses a **new 35.4 m parallel wooden bridge** beside `S2aq` (`flags = 2`), and ties directly into Barkers Creek Passing Siding's northeast track (`Nson`).
 - **Operations:** Keeps `Skm6` (`N9rz` ↔ `N3d7`), `s5-bc-xo` (Pulpwood Spur access), and `Sv8d` (`Nson` ↔ `Nn83`) as crossovers, letting MoW trains build from either West Dillsboro Siding or Barkers Creek Siding off the active mainline.
 
-### Stage 6 — Barkers Creek to Wilmot (~2.70 mi / 4,347 m)
+### Stage 6 — Barkers Creek to Wilmot (~2.72 mi / 4,383 m)
 - **Prerequisite:** *Dual Mainline 5: West Dillsboro to Barkers Creek* (`swdm-stage5`)
 - **Survey / Start Cost:** $750
 - **Layout:** Leaves Barkers Creek Passing Siding's southwest track (`N97g`), runs 4.45 m south/southwest of the mainline along the river valley (100% clear of the Tuckasegee River, Wilmot Station, and Sley Mica & Schist on the northeast side; all mainline curves `R ≥ 184 m`), adds a **60 m backing crossover into `N4a4`** (58 m east of `N28g`) so trains on the south track can back west straight into Sley Mica & Schist (`S92v`), and ties directly into Wilmot Passing Siding's southwest track (`Nwrb`).
 - **Operations:** Zero existing segments split; keeps `Sn4t` (`N97g` ↔ `N8ua`), `s6-schist-xo` (`N4a4`), and `Soe2` (`Nwrb` ↔ `Nfif`) as crossovers, letting MoW trains build from either Barkers Creek Siding or Wilmot Siding off the active mainline.
 
-*(Final stage west from Wilmot Siding to East Whittier Yard will be added next.)*
+### Stage 7 — Wilmot to East Whittier (~1.49 mi / 2,397 m — Final Stage)
+- **Prerequisite:** *Dual Mainline 6: Barkers Creek to Wilmot* (`swdm-stage6`)
+- **Survey / Start Cost:** $500
+- **Layout:** Leaves Wilmot Passing Siding's southwest track (`Nss8`) straight onto a 4.45 m south/southwest parallel track past `Nd8q`, runs along the south side of the river valley completely clear of the Tuckasegee River (on the northeast side), the south highway (`road ≥ 4.0 m`), and **BMR East Whittier Yard**'s north drill track (`Ssc50hzl6`, `≥ 10.9 m` clear), and converges smoothly over 80 m (`R = 268 m`) into existing node `Ntky0wvtf` at the East Whittier Yard / Interchange east approach.
+- **Operations:** Zero existing segments split; keeps `S7so` (`Nss8` ↔ `Nd8q`) as the Wilmot West crossover while Wilmot's northeast passing siding (`Nhes` ↔ `Ntky0pl67`) stays free for MoW staging. Works identically on vanilla East Whittier Yard and with `bmr-east-whittier-yard` installed.
+
+Total across all 7 stages: **~8.10 miles (13,030 m)** of new second mainline track from Sylva Paperboard to East Whittier Yard / Interchange.
 
 ## Installation
 
@@ -55,6 +61,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.7.0 (2026-12-20)
+- Added final Stage 7: **Dual Mainline 7: Wilmot to East Whittier** (~1.49 mi / 2,397 m), chained onto Stage 6 (`swdm-stage6`), $500 survey fee, auto-enabled in Sandbox.
+- Completes the full **8.10-mile (13,030 m)** Sylva Paperboard to East Whittier Yard / Interchange dual mainline across all 7 sequential Track Construction Milestones.
+- Zero existing segments split (`Nss8` and `Ntky0wvtf` turnouts, frog `dy = 0.000 cm` / `-0.008 cm`), verified all 20 switch frogs (< 0.5 cm), and full compatibility with both vanilla East Whittier Yard and `bmr-east-whittier-yard` (`≥ 6.49 m` clear at `Ntky0wvtf`, `≥ 10.9 m` clear of north drill track `Ssc50hzl6`).
 
 ### 0.6.0 (2026-12-20)
 - Added Stage 6: **Dual Mainline 6: Barkers Creek to Wilmot** (~2.70 mi / 4,347 m), chained onto Stage 5 (`swdm-stage5`), $750 survey fee, auto-enabled in Sandbox.

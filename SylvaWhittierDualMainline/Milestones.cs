@@ -84,6 +84,16 @@ namespace SylvaWhittierDualMainline
                 Title = "Dual Mainline 6: Barkers Creek to Wilmot",
                 Description = "Survey and construct the river-valley dual-mainline section from Barkers Creek Passing Siding west past Wilmot Station and Sley Mica & Schist to Wilmot Siding (~2.70 miles). Runs along the south side completely clear of the Tuckasegee River and Wilmot industries, with a backing crossover east of Wilmot for Sley Mica & Schist. Stage your MoW train on Barkers Creek Siding or Wilmot Siding to build off the mainline.",
                 Cost = 750
+            },
+            new StageDef
+            {
+                MilestoneId = "swdm-stage7",
+                FeatureId = "swdm-stage7",
+                TrackGroupId = "jamesplotts/swdm/stage7",
+                PrerequisiteId = "swdm-stage6",
+                Title = "Dual Mainline 7: Wilmot to East Whittier",
+                Description = "Survey and construct the final dual-mainline section from Wilmot Passing Siding west to the East Whittier Yard / Interchange east approach (~1.49 miles). Runs along the south side completely clear of the Tuckasegee River and East Whittier north yard leads, tying straight into the East Whittier Yard approach while keeping a crossover at Wilmot West. Stage your MoW train on Wilmot Passing Siding or East Whittier Yard to finish the full Sylva-to-East Whittier double track.",
+                Cost = 500
             }
         };
     }

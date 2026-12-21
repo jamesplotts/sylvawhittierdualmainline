@@ -88,10 +88,10 @@ def main():
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
         (P + "s4-n4jx", P + "dills-08", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
-        # Stage 5 (West Dillsboro -> SW Cowee Bridge & Tunnel -> Cowee West XO -> Barkers Creek)
+        # Stage 5 (West Dillsboro -> SW Cowee Bridge & Tunnel -> Diamond @ Ntky0wv29 -> Cowee West XO -> Barkers Creek)
         ("N9rz", "Skm6", P + "s5-east"),
-        ("Ntky0wv29", "Stky039f4", P + "s5-07"),
-        ("N9s8", "S3wp", P + "s5-09"),
+        ("N9s8", "S3wp", P + "s5-cowee-xo"),
+        (P + "s5-cowee-xo-ne", P + "s5-09", P + "s5-cowee-xo"),
         (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),
         (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
         ("Nson", "Sv8d", P + "s5-west"),
@@ -113,6 +113,26 @@ def main():
             print(f"FROG OK  {sw:32s}: {name} at {dist:5.1f}m, dy={diff_cm:+.3f} cm")
             if abs(diff_cm) >= 2.0:
                 errors.append(f"Switch {sw}: frog vertical diff {diff_cm:.2f} cm >= 2.0 cm")
+
+    # 2b. Verify Cowee West diamond crossing (Ntky0wv29 <-> s5-diamond)
+    da, db = allN.get("Ntky0wv29"), allN.get(P + "s5-diamond")
+    if not da or not db or not da.get("isDiamond") or not db.get("isDiamond"):
+        errors.append("Cowee West diamond nodes missing isDiamond=true")
+    else:
+        sep = math.dist(da["position"], db["position"])
+        if sep >= 0.1:
+            errors.append(f"Cowee West diamond nodes separated by {sep:.3f} m >= 0.1 m")
+        for lbl, s1, s2 in [("Diamond E", "Stky039f4", P + "s5-07"), ("Diamond W", "Stky07oxz", P + "s5-08")]:
+            sw1 = "Ntky0wv29"
+            sw2 = P + "s5-diamond"
+            hits = check_frog(seg_from(sw1, s1), seg_from(sw2, s2))
+            if not hits:
+                errors.append(f"{lbl}: no acute diamond frog found")
+            else:
+                name, dist, ya, yb, diff_cm = hits[0]
+                print(f"DIAM OK  {lbl:32s}: {name} at {dist:5.2f}m, dy={diff_cm:+.3f} cm")
+                if abs(diff_cm) >= 2.0:
+                    errors.append(f"{lbl}: diamond frog vertical diff {diff_cm:.2f} cm >= 2.0 cm")
 
     # 3. Verify wooden bridge (flags=2) and tunnel (flags=8) flags
     for bseg in (P + "s1-bridge", P + "s2-bridge", P + "s5-cowee-bridge", P + "s5-barkers-bridge"):

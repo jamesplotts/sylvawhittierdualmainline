@@ -229,7 +229,7 @@ namespace SylvaWhittierDualMainline
                     new BlockSpec
                     {
                         BlockId = "swdm-s5-blk-e",
-                        Spans = FullSegs("s5-15", "s5-14", "s5-13", "s5-12", "s5-11", "s5-10"),
+                        Spans = FullSegs("s5-15", "s5-14", "s5-13", "s5-12", "s5-11", "s5-10", "s5-09-w", "s5-cowee-xo", "s5-09"),
                     },
                 },
                 Signals = new[]
@@ -237,7 +237,7 @@ namespace SylvaWhittierDualMainline
                     new SignalSpec { SignalId = "swdm-s5-w-eb",       DisplayName = "SWDM S5 Barkers E (EB)",  SegmentId = P + "s5-west", FracFromA = 0.15f, Direction = CTCDirection.Right, ProtectedBlockIndex = 0 },
                     new SignalSpec { SignalId = "swdm-s5-mid-eb",     DisplayName = "SWDM S5 Cowee-BC (EB)",   SegmentId = P + "s5-16",   FracFromA = 0.06f, Direction = CTCDirection.Right, ProtectedBlockIndex = 1 },
                     new SignalSpec { SignalId = "swdm-s5-mid-wb",     DisplayName = "SWDM S5 Cowee-BC (WB)",   SegmentId = P + "s5-15",   FracFromA = 0.94f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 0 },
-                    new SignalSpec { SignalId = "swdm-s5-cowee-ne-wb",DisplayName = "SWDM S5 Cowee W NE (WB)", SegmentId = P + "s5-09",   FracFromA = 0.85f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 1 },
+                    new SignalSpec { SignalId = "swdm-s5-cowee-ne-wb",DisplayName = "SWDM S5 Cowee W NE (WB)", SegmentId = P + "s5-08",   FracFromA = 0.82f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 1 },
                 },
             },
 

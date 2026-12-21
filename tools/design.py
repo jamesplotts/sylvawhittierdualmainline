@@ -340,9 +340,9 @@ def build_stage5():
     # Tuckasegee River on a 96.7 m wooden bridge ~55 m SW of base Cowee Bridge, bores a
     # 304.5 m South Cowee Tunnel (flags=8) 72 m SW of Nfgs / 54 m SW of Nder (completely
     # clear of base TunnelRockForm ±21.7 m rock collars so both portals get 100% native
-    # punched terrain holes!), and ties into Ntky0wv29 (deg 2 -> 3).
-    # West half: leaves N9s8 (deg 2 -> 3, using Stky07oxz as a 69 m universal Cowee West
-    # crossover!) onto the NE river-valley track (s5-10-ns8i .. Nson).
+    # punched terrain holes!), then crosses Track 1 at a 16.3-deg steel diamond at Ntky0wv29
+    # (zero single-track section, zero base segments split!) onto the NE river-valley track,
+    # with a 60.4 m mainline crossover (s5-cowee-xo) at N9s8 right west of the diamond.
     nodes = {}
     n_sw01 = node_obj([20714.0, 602.00, -858.0], 342.0, 0.0)
     n_bre  = node_obj([20676.0, 602.28, -762.0], 322.0, 0.0)
@@ -350,7 +350,17 @@ def build_stage5():
     r_e = math.radians(300.0)
     n_brw  = node_obj([20599.0 - math.sin(r_e) * 14.0, 602.28, -684.5 - math.cos(r_e) * 14.0], 300.0, 0.0)
     n_tunw = node_obj([20314.0, 600.80, -582.0], 304.0, 0.0)
-    w_arc = bez(n_tunw, N["Ntky0wv29"], 200)
+
+    wv = N["Ntky0wv29"]
+    nodes["Ntky0wv29"] = {
+        "position": list(wv["position"]),
+        "rotation": list(wv["rotation"]),
+        "isDiamond": True,
+    }
+    n_dia = node_obj(list(wv["position"]), 276.0, -wv["rotation"][0])
+    n_dia["isDiamond"] = True
+
+    w_arc = bez(n_tunw, n_dia, 200)
     p_ex1 = w_arc[100]
     dx_e, dy_e, dz_e = w_arc[101][0] - w_arc[99][0], w_arc[101][1] - w_arc[99][1], w_arc[101][2] - w_arc[99][2]
     hl_e = math.hypot(dx_e, dz_e) or 1.0
@@ -362,10 +372,10 @@ def build_stage5():
     nodes[PREFIX + "s5-sw-tune"] = n_tune
     nodes[PREFIX + "s5-sw-tunw"] = n_tunw
     nodes[PREFIX + "s5-sw-ex1"]  = n_ex1
+    nodes[PREFIX + "s5-diamond"] = n_dia
 
-    # Preserve exact segment numbering s5-10 .. s5-30 from Ns8i (index 10) to Nn83 (index 30)
-    # so Track2Signals and Barkers Creek Crossing Pad references stay intact.
-    ne_start = 10  # "Ns8i"
+    # NE river-valley track from N9s8 (index 9) through Nn83 (index 30)
+    ne_start = 9  # "N9s8"
     node_ids = {}
     for i in range(ne_start, len(chain)):
         nid = chain[i]
@@ -373,6 +383,11 @@ def build_stage5():
         new_id = f"{PREFIX}s5-{i:02d}-{nid.lower()}"
         nodes[new_id] = north_offset_westbound(nid, nxt, 4.45)
         node_ids[i] = new_id
+
+    # Cowee West mainline crossover: N9s8 (base deg 2 -> 3) <-> s5-cowee-xo-ne (60 m west of s5-09-n9s8)
+    s09_pts = bez(nodes[node_ids[9]], nodes[node_ids[10]], 400)
+    p_cxo, h_cxo, pitch_cxo = sample_at_dist(s09_pts, 60.0)
+    nodes[PREFIX + "s5-cowee-xo-ne"] = node_obj(p_cxo, h_cxo, pitch_cxo)
 
     # Barkers Creek Pulpwood backing crossover east of Nnns along Sgtv (145.1 m, group s1):
     sgtv_e_pts = bez(N["Nnns"], N["Nl0e"], 400)  # Nnns -> Nl0e (SE)
@@ -391,20 +406,29 @@ def build_stage5():
         # Split Sgtv at s5-bc-xo-sw preserving base a->b orientation (Nnns -> Nl0e)
         "Sgtv": {"a": PREFIX + "s5-bc-xo-sw", "b": "Nl0e", "groupId": "s1"},
         PREFIX + "sgtv-west": {"a": "Nnns", "b": PREFIX + "s5-bc-xo-sw", "groupId": "s1"},
-        # SW Cowee Bridge & South Cowee Tunnel (inside of curve)
-        PREFIX + "s5-east":         {"a": "N9rz",              "b": PREFIX + "s5-sw-01",   "groupId": grp},
-        PREFIX + "s5-01":           {"a": PREFIX + "s5-sw-01", "b": PREFIX + "s5-sw-bre",  "groupId": grp},
-        PREFIX + "s5-cowee-bridge": {"a": PREFIX + "s5-sw-bre","b": PREFIX + "s5-sw-brw",  "groupId": grp, "flags": 2},
-        PREFIX + "s5-04":           {"a": PREFIX + "s5-sw-brw","b": PREFIX + "s5-sw-tune", "groupId": grp},
-        PREFIX + "s5-cowee-tunnel": {"a": PREFIX + "s5-sw-tune","b": PREFIX + "s5-sw-tunw","groupId": grp, "flags": 8},
-        PREFIX + "s5-06":           {"a": PREFIX + "s5-sw-tunw","b": PREFIX + "s5-sw-ex1", "groupId": grp},
-        PREFIX + "s5-07":           {"a": PREFIX + "s5-sw-ex1","b": "Ntky0wv29",           "groupId": grp},
-        # Cowee West Crossover (N9s8 -> NE river-valley Track 2)
-        PREFIX + "s5-09":           {"a": "N9s8",              "b": node_ids[ne_start],    "groupId": grp},
+        # SW Cowee Bridge & South Cowee Tunnel -> 16.3-deg Diamond at Ntky0wv29 -> NE river-valley track
+        PREFIX + "s5-east":         {"a": "N9rz",               "b": PREFIX + "s5-sw-01",   "groupId": grp},
+        PREFIX + "s5-01":           {"a": PREFIX + "s5-sw-01",  "b": PREFIX + "s5-sw-bre",  "groupId": grp},
+        PREFIX + "s5-cowee-bridge": {"a": PREFIX + "s5-sw-bre", "b": PREFIX + "s5-sw-brw",  "groupId": grp, "flags": 2},
+        PREFIX + "s5-04":           {"a": PREFIX + "s5-sw-brw", "b": PREFIX + "s5-sw-tune", "groupId": grp},
+        PREFIX + "s5-cowee-tunnel": {"a": PREFIX + "s5-sw-tune","b": PREFIX + "s5-sw-tunw", "groupId": grp, "flags": 8},
+        PREFIX + "s5-06":           {"a": PREFIX + "s5-sw-tunw","b": PREFIX + "s5-sw-ex1",  "groupId": grp},
+        PREFIX + "s5-07":           {"a": PREFIX + "s5-sw-ex1", "b": PREFIX + "s5-diamond", "groupId": grp},
+        PREFIX + "s5-08":           {"a": PREFIX + "s5-diamond","b": node_ids[9],           "groupId": grp},
     }
     for i in range(ne_start, len(chain) - 1):
         u, v = chain[i], chain[i + 1]
-        if (u, v) == ("Nl0e", "Nnns"):
+        if (u, v) == ("N9s8", "Ns8i"):
+            segments[PREFIX + "s5-09"] = {"a": node_ids[i], "b": PREFIX + "s5-cowee-xo-ne", "groupId": grp}
+            segments[PREFIX + "s5-09-w"] = {"a": PREFIX + "s5-cowee-xo-ne", "b": node_ids[i + 1], "groupId": grp}
+            segments[PREFIX + "s5-cowee-xo"] = {
+                "a": "N9s8",
+                "b": PREFIX + "s5-cowee-xo-ne",
+                "groupId": grp,
+                "priority": -1,
+            }
+            continue
+        elif (u, v) == ("Nl0e", "Nnns"):
             segments[f"{PREFIX}s5-{i + 1:02d}"] = {"a": node_ids[i], "b": PREFIX + "s5-bc-xo-ne", "groupId": grp}
             segments[f"{PREFIX}s5-{i + 1:02d}-w"] = {"a": PREFIX + "s5-bc-xo-ne", "b": node_ids[i + 1], "groupId": grp}
             segments[PREFIX + "s5-bc-xo"] = {

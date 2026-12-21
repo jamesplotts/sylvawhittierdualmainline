@@ -62,6 +62,9 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.12.0 (2026-12-20)
+- **Eliminated the Cowee West single-track section (`tools/design.py`, `Data/Map.json`, `Track2Signals.cs`):** Replaced the `69 m` shared track between `Ntky0wv29` and `N9s8` with a real **16.3° steel railroad diamond crossing** at `Ntky0wv29` / `s5-diamond` (`isDiamond: true`, acute frogs `dy = -0.011 cm` / `-0.002 cm`, `minR ≥ 178 m`, zero base segments split, and automatically stays plain Track 1 in Career until Stage 5 is built) so Stage 5 is 100% continuous double track from West Dillsboro to Barkers Creek, plus a dedicated **60.4 m mainline crossover (`s5-cowee-xo`)** at `N9s8` just west of the diamond (`minR = 123 m`, frogs `dy = +0.25 cm` / `+0.07 cm`).
+
 ### 0.11.0 (2026-12-20)
 - **Rerouted Stage 5 Cowee Bridge & South Cowee Tunnel onto the inside (SW) of the curve (`tools/design.py`, `Data/Map.json`):**
   - Base Railroader has no dual tunnel portal asset — each `Tunnel Portal Prefab` carries a `43.4 m` wide (`±21.7 m`) `TunnelRockForm` rock collar mesh with a single cutout, so closely spaced parallel portals overlapped each other's rock forms.

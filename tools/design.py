@@ -336,23 +336,68 @@ def build_stage5():
         "N9ph", "N2vz", "Nosq", "Nhfo", "Njdo", "Ntq5", "Noms", "Nstz",
         "N2hd", "Nuj8", "N3z0", "Nl0e", "Nnns", "Nbfe", "Nxub", "N2vn", "Nn83",
     ]
-    # 8.0 m NE through Cowee Tunnel (Nfgs -> Nder -> Nh6i) for clean twin portals,
-    # tapering smoothly back to 4.45 m NE west of Nh6i.
+    # Extended twin-bore Cowee Tunnel portals positioned on the natural +2..+4 m rock slope
+    # (32 m SE of Nfgs on S1ll, 34 m W of Nder on S0sj, 14.0 m NE) so Railroader's native
+    # TunnelHelper punches clean, full terrain holes behind both portals while keeping >= 7.9 m
+    # separation from base S17u and smooth R >= 142 m approach curves.
+    def offset_along_base_seg(sid, from_node, dist_m, off_ne, dyaw=0.0):
+        seg = S[sid]
+        pts = bez(N[seg["a"]], N[seg["b"]], 200)
+        if seg["a"] != from_node:
+            pts = list(reversed(pts))
+        acc = 0.0
+        idx = 0
+        while acc < dist_m and idx + 1 < len(pts):
+            acc += math.dist(pts[idx], pts[idx + 1])
+            idx += 1
+        p = pts[idx]
+        p0 = pts[max(0, idx - 1)]
+        p1 = pts[min(200, idx + 1)]
+        dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+        hl = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / hl, dz / hl
+        nx, nz = -uz, ux
+        if nz < 0:
+            nx, nz = -nx, -nz
+        if from_node == "Nfgs":
+            yaw = (math.degrees(math.atan2(-ux, -uz)) + dyaw) % 360.0
+            pitch = -math.degrees(math.atan2(-dy, hl))
+        else:
+            yaw = (math.degrees(math.atan2(ux, uz)) + dyaw) % 360.0
+            pitch = -math.degrees(math.atan2(dy, hl))
+        return node_obj([p[0] + nx * off_ne, p[1], p[2] + nz * off_ne], yaw, pitch)
+
     tunnel_offs = {
-        "Nfgs": 8.0,
-        "Nder": 8.0,
-        "Nh6i": 8.0,
-        "Ntky0fu3p": 6.5,
+        "Nrt5": 6.5,
+        "Nen8": 10.5,
+        "Ntky0fu3p": 9.0,
         "Ntky0wv29": 4.8,
     }
+    tunnel_dyaws = {
+        "Nrt5": 2.0,
+        "Nen8": 3.5,
+        "Ntky0fu3p": -3.5,
+    }
+    west_nh6i_seg = [k for k, v in S.items() if (v["a"] == "Nh6i" or v["b"] == "Nh6i") and k != "S0sj"][0]
 
     nodes = {}
     node_ids = []
     for i, nid in enumerate(chain):
-        off = tunnel_offs.get(nid, 4.45)
-        nxt = chain[i + 1] if i < len(chain) - 1 else "Nla5"
         new_id = f"{PREFIX}s5-{i:02d}-{nid.lower()}"
-        nodes[new_id] = north_offset_westbound(nid, nxt, off)
+        if nid == "Nfgs":
+            nodes[new_id] = offset_along_base_seg("S1ll", "Nfgs", 32.0, 14.0, 1.0)
+        elif nid == "Nder":
+            nodes[new_id] = offset_along_base_seg("S0sj", "Nder", 34.0, 14.0, -1.0)
+        elif nid == "Nh6i":
+            nodes[new_id] = offset_along_base_seg(west_nh6i_seg, "Nh6i", 22.0, 11.5, -4.5)
+        else:
+            off = tunnel_offs.get(nid, 4.45)
+            nxt = chain[i + 1] if i < len(chain) - 1 else "Nla5"
+            nd = north_offset_westbound(nid, nxt, off)
+            dyaw = tunnel_dyaws.get(nid, 0.0)
+            if dyaw != 0.0:
+                nd["rotation"][1] = round((nd["rotation"][1] + dyaw) % 360.0, 4)
+            nodes[new_id] = nd
         node_ids.append(new_id)
 
     # Barkers Creek Pulpwood backing crossover east of Nnns along Sgtv (145.1 m, group s1):
@@ -687,9 +732,43 @@ def build_ops_additions():
     }
 
 
+def build_dillsboro_bypass():
+    """
+    Conditional Dillsboro through-track (~924 m, group jamesplotts/swdm/dillsboro-bypass).
+    Connects Stage 3's north track (s3-nmt7) straight along the north/NE side of the mainline
+    (4.45 m centers, minR = 294 m, zero base segments split) into Stage 4's NE track (s4-n4jx).
+    Starts disabled in Map.json; DillsboroBypassController.cs automatically enables it when
+    Stages 3 & 4 are active AND Dillsboro Yard, Dillsboro Engine Service, and DillsboroSanity
+    side tracks are all disabled — and hides it automatically whenever any of those are enabled.
+    """
+    grp = PREFIX + "dillsboro-bypass"
+    base_chain = ["Ntky0olv6", "Ntky00ai9", "Ndig", "N5ko", "Nho9", "Nlbz", "Nhnf"]
+    nodes = {}
+    mid_ids = []
+    for i, nid in enumerate(base_chain):
+        nxt = base_chain[i + 1] if i + 1 < len(base_chain) else "N4jx"
+        new_id = f"{PREFIX}dills-{i + 1:02d}-{nid.lower()}"
+        nodes[new_id] = north_offset_westbound(nid, nxt, 4.45)
+        mid_ids.append(new_id)
+
+    full_ids = [PREFIX + "s3-nmt7"] + mid_ids + [PREFIX + "s4-n4jx"]
+    segments = {}
+    for i in range(len(full_ids) - 1):
+        segments[f"{PREFIX}dills-{i + 1:02d}"] = {
+            "a": full_ids[i],
+            "b": full_ids[i + 1],
+            "groupId": grp,
+        }
+
+    groups = {
+        grp: {"enabled": False, "available": False},
+    }
+    return groups, nodes, segments
+
+
 def main():
     groups, nodes, segments = {}, {}, {}
-    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_stage5, build_stage6, build_stage7):
+    for builder in (build_stage1, build_stage2, build_stage3, build_stage4, build_dillsboro_bypass, build_stage5, build_stage6, build_stage7):
         g, n, s = builder()
         groups.update(g)
         nodes.update(n)

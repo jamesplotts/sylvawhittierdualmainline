@@ -80,11 +80,13 @@ def main():
         (P + "s2-tie-xo-n", "S27l", P + "s2-tie-xo"),
         (P + "s2-tie-xo-s", P + "s2-03-w", P + "s2-tie-xo"),
         (P + "s2-west-sw", P + "s2kj-east", P + "s2-west"),
-        # Stage 3 (Dillsboro Depot -> Dillsboro Yard East)
+        # Stage 3 (Dillsboro Depot -> Dillsboro Yard East) + Dillsboro Conditional Bypass
         ("Nahq", "Ssag", P + "s3-east"),
+        (P + "s3-nmt7", P + "dills-01", P + "s3-west"),
         ("Ntky0olv6", "Stky0n9lg", P + "s3-west"),
-        # Stage 4 (Dillsboro Yard West -> West Dillsboro Siding)
+        # Stage 4 (Dillsboro Yard West -> West Dillsboro Siding) + Dillsboro Conditional Bypass
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
+        (P + "s4-n4jx", P + "dills-08", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
         # Stage 5 (West Dillsboro -> Barkers Creek, Cowee Bridge & Tunnel)
         ("N9rz", "Skm6", P + "s5-east"),

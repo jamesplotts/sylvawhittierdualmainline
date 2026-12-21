@@ -62,6 +62,10 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.10.0 (2026-12-20)
+- **Fixed Cowee Tunnel portal terrain holes (`tools/design.py`, `Data/Map.json`):** Previously, Stage 5's parallel Cowee Tunnel portals (`s5-04-nfgs` and `s5-05-nder`) sat inside the steep `+13–16 m` cliff face above Railroader's `TunnelHelper` `+6 m` terrain hole-punching ceiling, leaving solid rock walls behind both portals. Extended `s5-cowee-tunnel` (`335.6 m`, `minR = 296 m`, `7.93 m` clear of base `S17u`) outward onto the natural `+2–4 m` rock slope on both ends (`32 m` SE of `Nfgs`, `34 m` W of `Nder`, `14.0 m` NE) with smooth yaw-blended approaches (`minR ≥ 142 m`) so Railroader's native `TunnelHelper` punches crisp, full holes straight through the rock behind both portals.
+- **Added automatic Dillsboro Through-Track (`DillsboroBypassController.cs`, `Data/Map.json`, `Track2Signals.cs`):** Added a smooth `924 m` parallel north-side connecting track (`jamesplotts/swdm/dillsboro-bypass`, `minR = 294 m`, zero base segments split) linking Stage 3 (`s3-nmt7`) straight into Stage 4 (`s4-n4jx`), complete with its own ABS/CTC signal block (`SWDM_Signals_DillsboroBypass`). Automatically enables when Stages 3 & 4 are active and Dillsboro Yard (`db-yard`), Dillsboro Engine Service (`db-engsvc`/`db-engsvc-lead`), and `DillsboroSanity` side tracks are off — and automatically hides the moment any of those expansions is enabled.
+
 ### 0.9.0 (2026-12-20)
 - **Added two regional Dual Mainline Signal Milestones (`Milestones.cs`, `Data/Map.json`, `Track2Signals.cs`):**
   - **Dual Mainline Signals: Sylva to Wilmot** (`swdm-sig-tv-sy`, $4,500): requires Stage 6 (`swdm-stage6`) and base *Signals: Thomas Valley to Sylva* (`sig-tv-sy`); deliver **4× `XM*` boxcars of Signal Parts (`rr/signal-parts`)** to Wilmot Signal Staging to unlock Track 2 ABS/CTC signals across Stages 2–6 (8 blocks, 16 signals). Auto-enabled in Sandbox.

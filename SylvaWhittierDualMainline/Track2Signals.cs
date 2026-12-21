@@ -138,6 +138,30 @@ namespace SylvaWhittierDualMainline
                 },
             },
 
+            // Conditional Dillsboro Through-Track (auto-active only when Dillsboro Yard & Engine Service are off)
+            new StageSignalGroup
+            {
+                GroupName = "SWDM_Signals_DillsboroBypass",
+                ModulePath = ModSyTv,
+                SignalFeatureId = StageCatalog.SigFeatureTvSy,
+                TemplateSignalPath = TplSyTv,
+                ProbeSegmentId = P + "dills-04",
+                OutsideSign = +1f, // N/NE side (right of WB)
+                Blocks = new[]
+                {
+                    new BlockSpec
+                    {
+                        BlockId = "swdm-dills-blk",
+                        Spans = FullSegs("dills-07", "dills-06", "dills-05", "dills-04", "dills-03", "dills-02"),
+                    },
+                },
+                Signals = new[]
+                {
+                    new SignalSpec { SignalId = "swdm-dills-w-eb", DisplayName = "SWDM Dillsboro Bypass W (EB)", SegmentId = P + "dills-08", FracFromA = 0.15f, Direction = CTCDirection.Right, ProtectedBlockIndex = 0 },
+                    new SignalSpec { SignalId = "swdm-dills-e-wb", DisplayName = "SWDM Dillsboro Bypass E (WB)", SegmentId = P + "dills-01", FracFromA = 0.85f, Direction = CTCDirection.Left,  ProtectedBlockIndex = 0 },
+                },
+            },
+
             // Stage 4: Dillsboro Yard W <-> West Dillsboro Siding (NE track, 1 block)
             new StageSignalGroup
             {

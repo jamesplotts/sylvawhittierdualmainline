@@ -62,6 +62,13 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.7.1 (2026-12-20)
+- Audited the entire `level5` game scene against all 8.10 miles of new dual-mainline track and added automatic runtime clearance adjustments (`SceneryAdjuster.cs`):
+  - **Grade Crossings (Barkers Creek & Wilmot):** Slid both fouling crossbuck signs (`Sign-Crossing0`) outward along their road shoulders (`5.5 m` and `5.7 m` clear of Track 2) and cloned Track 2 `Crossing Pad` meshes + `TrackMarker(Crossing)` triggers onto `s5-26-w` and `s6-22` (activating cleanly with Stage 5 / Stage 6 so road planks cover both tracks and AI / Auto Engineer trains blow their whistle & bell on Track 2).
+  - **Whistle Signs, Mileposts & Location/Yard Signs:** Shifted 3 fouling whistle signs (`Sylva Allen W`, `Barkers E`, `Wilmot E`), 3 mileposts (`T-48`, `T-50`, `T-54`), and 6 location/yard limit signs (`Loc: Sylva W`, `Yard Limit`, `Loc: Cowee E`, `Loc: Barker's E & W`, `Loc: Wilmot W`) cleanly outside Track 2 (`3.17–4.16 m`).
+  - **CTC Signals:** Shifted all 8 fouling CTC signal masts (`SY-W EB`, `CW-E Enter`, `CW-BC W`, `BC-E Enter`, `BC-W Enter`, `BC-TV E`, `TV-W Enter`, `TV-WH E`) cleanly outside Track 2 (`3.00–3.92 m`), even while the CTC module is inactive.
+  - **Highway Overpass Abutments:** Shifted the two highway overpass concrete abutments fouling Track 2 (`Old Home Town Road Bridge` in Stage 2 and `US-441 / Dillsboro Road Bridge 1` in Stage 3) outward along their bridge decks to open clean double-track bays.
+
 ### 0.7.0 (2026-12-20)
 - Added final Stage 7: **Dual Mainline 7: Wilmot to East Whittier** (~1.49 mi / 2,397 m), chained onto Stage 6 (`swdm-stage6`), $500 survey fee, auto-enabled in Sandbox.
 - Completes the full **8.10-mile (13,030 m)** Sylva Paperboard to East Whittier Yard / Interchange dual mainline across all 7 sequential Track Construction Milestones.

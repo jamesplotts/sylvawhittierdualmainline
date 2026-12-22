@@ -320,8 +320,10 @@ def build_stage5():
     - Leaves West Dillsboro Passing Siding's SW track (Nxvg, deg 2 -> 3) DEAD STRAIGHT along 349.8 deg,
       keeping Sj2c (Nxvg <-> N3d7) as a single clean built-in east crossover while Track 1 runs straight
       through N9rz -> Skm6 -> N3d7 (zero X crossing, zero base segments split!).
-    - Crosses Tuckasegee River on a 96.7 m wooden South Cowee Bridge (flags=2, ~55 m SW of base Cowee
-      Bridge), bores a 304.5 m South Cowee Tunnel (flags=8 -> requires blasting/explosives & portals!)
+    - Crosses Tuckasegee River on a 79.6 m wooden South Cowee Bridge (flags=2, ~45 m SW of base Cowee
+      Bridge, east abutment set at -3.23 m on the river bank so the ballasted approach cuts cleanly
+      through the terrace and grades smoothly onto the trestle with zero dirt hump), bores a 304.5 m
+      South Cowee Tunnel (flags=8 -> requires blasting/explosives & portals!)
       72 m SW of Nfgs / 54 m SW of Nder (completely clear of base TunnelRockForm +-21.7 m rock collars),
       crosses Track 1 at a 16.3-deg steel diamond at Ntky0wv29 (zero single-track section) with a 60.4 m
       mainline crossover (s5-cowee-xo) at N9s8, then runs 4.45 m NE along the river valley past Barkers
@@ -353,7 +355,7 @@ def build_stage5():
         nx_wb_yaw,
         0.0,
     )
-    n_bre  = node_obj([20676.0, 602.28, -762.0], 322.0, 0.0)
+    n_bre  = node_obj([20667.0, 602.28, -747.0], 329.0, 0.0)
     n_tune = node_obj([20599.0, 602.28, -684.5], 300.0, 0.0)
     r_e = math.radians(300.0)
     n_brw  = node_obj([20599.0 - math.sin(r_e) * 14.0, 602.28, -684.5 - math.cos(r_e) * 14.0], 300.0, 0.0)

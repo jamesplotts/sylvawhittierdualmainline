@@ -70,6 +70,12 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.14.1 (2026-12-22)
+- **Full grade-crossing `Crossing Pad` audit & fixes (`SceneryAdjuster.cs`, `ModCompatPatch.cs`):**
+  - Added conditional native `7.0 m` **`SWDM_CrossingPad_ScottTie`** (`TrackCurveMeshBuilder` + `TrackMarker(Crossing)`) on Stage 2 Track 2 (`jamesplotts/swdm/s2-06` @ `138.54 m`) whenever **Captive Scott Tie Service** (`jamesplotts/cst/plant-road`) is installed, so both tracks at Scott Tie Plant have crossing track sections and AI whistle triggers.
+  - Tightened **`SWDM_CrossingPad_Barkers`** (`s5-26-w`: `78.52 m → 76.82 m`, fixing a `1.70 m` off-center shift) and **`SWDM_CrossingPad_Wilmot`** (`s6-22`: `128.18 m → 128.86 m`, fixing a `0.68 m` offset) to exact 2D road-centerline intersections.
+  - Removed inherited `TrackRelativePosition` on cloned `Crossing Pad`s, matched native `(0, -0.40, 0)` Y offset, and hooked `TrackConditionController.SetConstructionState` so Track 2 crossing pads and signals activate immediately in Career mode as soon as MoW finishes building a stage (no reload required).
+
 ### 0.14.0 (2026-12-21)
 - **Rerouted Cowee onto a 100% NE North Cowee Tunnel alignment and restored Barkers Creek valley opposite the Pulpwood Spur (`tools/design.py`, `Data/Map.json`, `Track2Signals.cs`, `SceneryAdjuster.cs`):**
   - Leaves West Dillsboro's NE track (`N9rz`, `Frog dy = +0.002 cm`, `Skm6` east crossover) onto a **118.0 m wooden North Cowee East Bridge** (`flags = 2`, `R = 167 m`, abutments `-3.21 m` / `-3.09 m`), through a **367.2 m North Cowee Tunnel** (`flags = 8`, `R = 478 m`, min cover `+8.6 m`, portals **`64.8 m` NE of `Nfgs`** at `+3.31 m` and **`69.5 m` NE of `Nder`** at `+4.05 m` — completely clear of base `TunnelRockForm` `±21.7 m` rock collars), and across a **35.5 m wooden North Cowee West Bridge** (`flags = 2`, `R = 292 m`, abutments `-3.38 m` / `-2.35 m`) directly onto `4.45 m` NE at `Ntky0wv29` — **zero track crossings and zero single-track sections**.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Mow;
 using Game.Progression;
 using HarmonyLib;
 using Helpers;
@@ -35,6 +36,7 @@ namespace SylvaWhittierDualMainline
         public string MarkerId;
         public string SegmentId;
         public float DistanceFromA;
+        public bool RequireCaptiveScottTie;
     }
 
     internal static class SceneryAdjuster
@@ -83,16 +85,26 @@ namespace SylvaWhittierDualMainline
             new ShiftSpec { Label = "US-441 Overpass Abutment (N)",     HierarchyPath = "World/Roads Dillsboro/Dillsboro Road Bridge 1/Road Bridge Abutment",   ExpectedX = 22030.67f, ExpectedZ = -1571.96f, ShiftX = -1.54f, ShiftZ = 4.23f },
         };
 
-        // Cloned Crossing Pads + AI Crossing Whistle TrackMarkers for the 2 grade crossings crossed by Track 2.
+        // Cloned Crossing Pads + AI Crossing Whistle TrackMarkers for grade crossings crossed by Track 2
+        // (exact 2D road-centerline intersections: Barkers Creek, Wilmot, and conditional Scott Tie Plant).
         private static readonly CrossingPadSpec[] CrossingPads =
         {
+            new CrossingPadSpec
+            {
+                CloneName = "SWDM_CrossingPad_ScottTie",
+                SourcePath = "World/Roads Sylva/Crossing Unprotected - Allen (1)/Crossing Pad",
+                MarkerId = "swdm-crossing-scotttie",
+                SegmentId = "jamesplotts/swdm/s2-06",
+                DistanceFromA = 138.54f,
+                RequireCaptiveScottTie = true,
+            },
             new CrossingPadSpec
             {
                 CloneName = "SWDM_CrossingPad_Barkers",
                 SourcePath = "World/Roads Barkers/Crossing Unprotected/Crossing Pad",
                 MarkerId = "swdm-crossing-barkers",
                 SegmentId = "jamesplotts/swdm/s5-26-w",
-                DistanceFromA = 78.52f,
+                DistanceFromA = 76.82f,
             },
             new CrossingPadSpec
             {
@@ -100,7 +112,7 @@ namespace SylvaWhittierDualMainline
                 SourcePath = "World/Roads Wilmot/Crossing Unprotected/Crossing Pad",
                 MarkerId = "swdm-crossing-wilmot",
                 SegmentId = "jamesplotts/swdm/s6-22",
-                DistanceFromA = 128.18f,
+                DistanceFromA = 128.86f,
             },
         };
 
@@ -161,7 +173,8 @@ namespace SylvaWhittierDualMainline
                     continue;
                 }
 
-                bool shouldBeActive = seg.GroupEnabled && seg.Available;
+                bool shouldBeActive = seg.GroupEnabled && seg.Available
+                    && (!spec.RequireCaptiveScottTie || ModCompatPatch.HasCaptiveScottTiePlantRoad);
                 Transform orig = FindFirstByPath(spec.SourcePath);
                 if (orig == null || orig.parent == null)
                 {
@@ -192,10 +205,18 @@ namespace SylvaWhittierDualMainline
                     padGo.name = spec.CloneName;
                     padGo.SetActive(false);
 
+                    // Remove TrackRelativePosition copied from the template so it never fights our placement.
+                    TrackRelativePosition relPos = padGo.GetComponent<TrackRelativePosition>();
+                    if (relPos != null)
+                    {
+                        UnityEngine.Object.Destroy(relPos);
+                    }
+
                     float clampedDist = Mathf.Clamp(spec.DistanceFromA, 0.5f, Mathf.Max(0.5f, seg.GetLength() - 0.5f));
                     Location loc = new Location(seg, clampedDist, TrackSegment.End.A);
                     Graph.PositionRotation pr = graph.GetPositionRotation(loc);
-                    padGo.transform.position = pr.Position.GameToWorld();
+                    // Match native Crossing Pad's TrackRelativePosition offset (0, -0.40, 0).
+                    padGo.transform.position = (pr.Position + new Vector3(0f, -0.40f, 0f)).GameToWorld();
                     padGo.transform.rotation = Quaternion.identity;
 
                     TrackMarker marker = padGo.GetComponent<TrackMarker>();
@@ -320,6 +341,20 @@ namespace SylvaWhittierDualMainline
         {
             SceneryAdjuster.SyncCrossingPads();
             Track2Signals.SyncAll();
+        }
+    }
+
+    [HarmonyPatch(typeof(TrackConditionController), nameof(TrackConditionController.SetConstructionState))]
+    internal static class TrackConstructionStateChangedPatch
+    {
+        private static void Postfix(TrackSegment segment)
+        {
+            if (segment != null && !string.IsNullOrEmpty(segment.id)
+                && segment.id.StartsWith("jamesplotts/swdm/", StringComparison.Ordinal))
+            {
+                SceneryAdjuster.SyncCrossingPads();
+                Track2Signals.SyncAll();
+            }
         }
     }
 }

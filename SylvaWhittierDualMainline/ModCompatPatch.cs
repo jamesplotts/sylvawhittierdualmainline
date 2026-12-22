@@ -12,8 +12,11 @@ namespace SylvaWhittierDualMainline
     [HarmonyPatch(typeof(MapDataScriptManager), nameof(MapDataScriptManager.ExecuteOnMapData))]
     internal static class ModCompatPatch
     {
+        internal static bool HasCaptiveScottTiePlantRoad { get; private set; }
+
         private static void Postfix(JObject mapJson)
         {
+            HasCaptiveScottTiePlantRoad = false;
             if (mapJson == null)
             {
                 return;
@@ -55,6 +58,7 @@ namespace SylvaWhittierDualMainline
                 return;
             }
 
+            HasCaptiveScottTiePlantRoad = true;
             ptA["position"] = new JArray(4.035, 0.440, -17.737);
             ptB["position"] = new JArray(1.401, -0.490, -6.347);
             ModEntry.Log?.Info("Adjusted CaptiveScottTie 'jamesplotts/cst/plant-road' grade crossing to stay level across both Stage 2 tracks and meet shifted sy-w-main-st-hwy.");

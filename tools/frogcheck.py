@@ -88,13 +88,13 @@ def main():
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
         (P + "s4-n4jx", P + "dills-08", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
-        # Stage 5 (100% SW: West Dillsboro -> South Cowee Bridge & Tunnel -> Cowee West XO -> SW valley -> Barkers Creek Nla5)
-        ("Nxvg", "Sj2c", P + "s5-east"),
+        # Stage 5 (100% NE: West Dillsboro N9rz -> North Cowee Bridges & Tunnel -> Cowee West XO -> NE valley -> Barkers Creek Nson)
+        ("N9rz", "Skm6", P + "s5-east"),
         ("N9s8", "S3wp", P + "s5-cowee-xo"),
-        (P + "s5-cowee-xo-sw", P + "s5-09", P + "s5-cowee-xo"),
-        (P + "s5-bc-xo-t1", "Sgtv", P + "s5-bc-xo"),
-        (P + "s5-bc-xo-sw", P + "s5-26-w", P + "s5-bc-xo"),
-        ("Nla5", "Sren", P + "s5-west"),
+        (P + "s5-cowee-xo-ne", P + "s5-09", P + "s5-cowee-xo"),
+        (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),
+        (P + "s5-bc-xo-ne", P + "s5-26-w", P + "s5-bc-xo"),
+        ("Nson", "Sv8d", P + "s5-west"),
         # Stage 6 (Barkers Creek -> Wilmot, Sley Mica & Schist XO)
         (P + "s6-east-sw", P + "sekk-north", P + "s6-east"),
         ("N4a4", "Snt3", P + "s6-schist-xo"),
@@ -115,7 +115,7 @@ def main():
                 errors.append(f"Switch {sw}: frog vertical diff {diff_cm:.2f} cm >= 2.0 cm")
 
     # 3. Verify wooden bridge (flags=2) and tunnel (flags=8) flags
-    for bseg in (P + "s1-bridge", P + "s2-bridge", P + "s5-cowee-bridge", P + "s5-barkers-bridge"):
+    for bseg in (P + "s1-bridge", P + "s2-bridge", P + "s5-cowee-bridge", P + "s5-cowee-w-bridge", P + "s5-barkers-bridge"):
         br = allS.get(bseg)
         if not br or br.get("flags") != 2:
             errors.append(f"{bseg} missing flags=2 (wooden bridge)")

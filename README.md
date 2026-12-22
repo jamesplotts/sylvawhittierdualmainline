@@ -32,11 +32,11 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Branches off `Sjkz` 60 m southeast of Dillsboro Yard's west switch (`N4jx`), runs 4.45 m northeast of the mainline past `N4jx`, `Nxfb`, `Nfqs`, and `N6cv`, and ties directly into West Dillsboro Passing Siding's northeast track (`N5ur`).
 - **Operations:** Keeps `Ssua` (`N5ur` ↔ `N6cv`) as the west crossover and stays completely clear of Dillsboro Yard, Dillsboro Engine Service, and Dillsboro Sanity. Park your MoW train on West Dillsboro Siding (`S3uf`) to build east off the mainline.
 
-### Stage 5 — West Dillsboro to Barkers Creek (~2.00 mi / 3,220 m)
+### Stage 5 — West Dillsboro to Barkers Creek (~2.03 mi / 3,260 m)
 - **Prerequisite:** *Dual Mainline 4: Dillsboro Yard to West Dillsboro* (`swdm-stage4`)
 - **Survey / Start Cost:** $750
-- **Layout:** Runs **100% along the SW (south/inside) side with zero track crossings**: continues dead straight off West Dillsboro Passing Siding's southwest track (`Nxvg`) across a **new 79.6 m wooden South Cowee Bridge** (`flags = 2`), bores a **new 301 m South Cowee Tunnel** (`flags = 8`, requiring blasting/explosives and tunnel portals with 45–72 m portal separation from the original tunnel), exits directly onto the SW parallel track with a **65.0 m Cowee West mainline crossover** (`s5-cowee-xo`) at `N9s8`, continues 4.45 m SW along the river valley (completely clear of the Tuckasegee River) with a **55 m backing crossover east of `Nnns`** for Barkers Creek Pulpwood Spur (`Sl75`), swings smoothly 11.1 m SW around the Pulpwood Spur across a **new 36.0 m parallel wooden creek bridge** (`flags = 2`), and ties directly into Barkers Creek Passing Siding's southwest track (`Nla5`).
-- **Operations:** Keeps `Sj2c` (`Nxvg` ↔ `N3d7`), `s5-cowee-xo` (`N9s8`), `s5-bc-xo` (Pulpwood Spur access), and `Sren` (`Nla5` ↔ `Nn83`) as clean crossovers, letting MoW trains build from either West Dillsboro Siding or Barkers Creek Siding off the active mainline. Track 2 stays continuously on the south/southwest side from West Dillsboro all the way through Barkers Creek and Wilmot to East Whittier.
+- **Layout:** Runs **100% along the NE (north/outside) side with zero track crossings**: leaves West Dillsboro Passing Siding's northeast track (`N9rz`), crosses the Tuckasegee River on a **new 118.0 m wooden North Cowee East Bridge** (`flags = 2`), bores a **new 367.2 m North Cowee Tunnel** (`flags = 8`, requiring blasting/explosives and tunnel portals with 65–70 m separation from the original portals), crosses the river bend west of the tunnel on a **new 35.5 m wooden North Cowee West Bridge** (`flags = 2`), adds a **60.4 m Cowee West mainline crossover** (`s5-cowee-xo`) at `N9s8`, runs 4.45 m NE along the valley opposite Barkers Creek Pulpwood Spur (`Sl75`) with a **55.4 m backing crossover east of `Nnns`**, crosses a **new 35.4 m parallel wooden bridge** beside `S2aq` (`flags = 2`), and ties directly into Barkers Creek Passing Siding's northeast track (`Nson`).
+- **Operations:** Keeps `Skm6` (`N9rz` ↔ `N3d7`), `s5-cowee-xo` (`N9s8`), `s5-bc-xo` (Pulpwood Spur access), and `Sv8d` (`Nson` ↔ `Nn83`) as clean crossovers, letting MoW trains build from either West Dillsboro Siding or Barkers Creek Siding off the active mainline.
 
 ### Stage 6 — Barkers Creek to Wilmot (~2.72 mi / 4,383 m)
 - **Prerequisite:** *Dual Mainline 5: West Dillsboro to Barkers Creek* (`swdm-stage5`)
@@ -61,6 +61,11 @@ Total across all 7 stages: **~8.10 miles (13,030 m)** of new second mainline tra
 Safe to add to both new and existing Career saves (Stage 1 appears under **Company → Milestones** once *East to Dillsboro & Sylva* is completed).
 
 ## Changelog
+
+### 0.14.0 (2026-12-21)
+- **Rerouted Cowee onto a 100% NE North Cowee Tunnel alignment and restored Barkers Creek valley opposite the Pulpwood Spur (`tools/design.py`, `Data/Map.json`, `Track2Signals.cs`, `SceneryAdjuster.cs`):**
+  - Leaves West Dillsboro's NE track (`N9rz`, `Frog dy = +0.002 cm`, `Skm6` east crossover) onto a **118.0 m wooden North Cowee East Bridge** (`flags = 2`, `R = 167 m`, abutments `-3.21 m` / `-3.09 m`), through a **367.2 m North Cowee Tunnel** (`flags = 8`, `R = 478 m`, min cover `+8.6 m`, portals **`64.8 m` NE of `Nfgs`** at `+3.31 m` and **`69.5 m` NE of `Nder`** at `+4.05 m` — completely clear of base `TunnelRockForm` `±21.7 m` rock collars), and across a **35.5 m wooden North Cowee West Bridge** (`flags = 2`, `R = 292 m`, abutments `-3.38 m` / `-2.35 m`) directly onto `4.45 m` NE at `Ntky0wv29` — **zero track crossings and zero single-track sections**.
+  - Fully restored the Cowee West → Barkers Creek valley back to the NE side opposite Barkers Creek Pulpwood Spur (`s5-cowee-xo` at `N9s8`, `s5-bc-xo` backing crossover on `Sgtv`, `35.4 m` parallel wooden bridge beside `S2aq`, straight into `Nson` with `Frog dy = 0.000 cm`), along with Stage 5 NE Track 2 signals (`OutsideSign = +1f`) and NE scenery/crossing pad placements.
 
 ### 0.13.0 (2026-12-21)
 - **Eliminated the track crossing west of Cowee Tunnel — Stage 5 is now 100% SW from West Dillsboro to Barkers Creek (`tools/design.py`, `Data/Map.json`, `Track2Signals.cs`, `SceneryAdjuster.cs`):**

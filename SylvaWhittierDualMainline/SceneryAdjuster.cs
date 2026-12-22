@@ -45,21 +45,24 @@ namespace SylvaWhittierDualMainline
         private static readonly ShiftSpec[] Shifts =
         {
             // Grade crossing crossbucks (slid straight back along road shoulder)
+            new ShiftSpec { Label = "Barkers Creek Crossbuck (NE)", HierarchyPath = "World/Roads Barkers/Crossing Unprotected/Sign-Crossing0 (1)", ExpectedX = 18426.54f, ExpectedZ = 188.58f, ShiftX = 5.66f, ShiftZ = 1.98f },
             new ShiftSpec { Label = "Wilmot Crossbuck (S)",         HierarchyPath = "World/Roads Wilmot/Crossing Unprotected/Sign-Crossing0 (2)",  ExpectedX = 16513.36f, ExpectedZ = 2287.51f, ShiftX = -0.47f, ShiftZ = -2.46f },
 
             // Whistle signs
             new ShiftSpec { Label = "Sylva Allen Whistle W",   HierarchyPath = "World/Roads Sylva/Crossing Unprotected - Allen (1)/Whistle Sign W", ExpectedX = 24857.18f, ExpectedZ = -936.76f, ShiftX = 0.06f, ShiftZ = -4.45f },
+            new ShiftSpec { Label = "Barkers Creek Whistle E", HierarchyPath = "World/Roads Barkers/Crossing Unprotected/Whistle Sign E",           ExpectedX = 18694.14f, ExpectedZ = -140.89f, ShiftX = 3.06f, ShiftZ = 3.23f },
             new ShiftSpec { Label = "Wilmot Whistle E",        HierarchyPath = "World/Roads Wilmot/Crossing Unprotected/Whistle Sign E",            ExpectedX = 16188.52f, ExpectedZ = 2280.74f, ShiftX = 0.99f, ShiftZ = -4.34f },
 
             // Mile posts
             new ShiftSpec { Label = "MilePost T-48", HierarchyPath = "World/Mile Posts/T-48", ExpectedX = 21988.3f, ExpectedZ = -1594.4f, ShiftX = -1.84f, ShiftZ = 4.05f },
+            new ShiftSpec { Label = "MilePost T-50", HierarchyPath = "World/Mile Posts/T-50", ExpectedX = 19454.9f, ExpectedZ = -439.4f,  ShiftX = 1.27f,  ShiftZ = 4.26f },
             new ShiftSpec { Label = "MilePost T-54", HierarchyPath = "World/Mile Posts/T-54", ExpectedX = 15908.2f, ExpectedZ = 2248.4f,  ShiftX = -0.44f, ShiftZ = -4.43f },
 
             // Station location & yard limit signs (disambiguated by expected game XZ)
             new ShiftSpec { Label = "Loc: Sylva (W)",      HierarchyPath = "World/Signs/Loc: Sylva",                                  ExpectedX = 24343.8f, ExpectedZ = -923.7f,  ShiftX = -0.33f, ShiftZ = -4.44f },
             new ShiftSpec { Label = "Sylva Yard Limit",    HierarchyPath = "World/Large Scenery/Sylva/Sylva Signs/Yard Limit Trackside", ExpectedX = 24333.2f, ExpectedZ = -921.6f, ShiftX = -0.37f, ShiftZ = -4.79f },
             new ShiftSpec { Label = "Loc: Cowee (E)",      HierarchyPath = "World/Signs/Loc: Cowee",                                  ExpectedX = 21010.6f, ExpectedZ = -1352.8f, ShiftX = 3.28f,  ShiftZ = 3.01f },
-            new ShiftSpec { Label = "Loc: Cowee (W)",      HierarchyPath = "World/Signs/Loc: Cowee",                                  ExpectedX = 20709.9f, ExpectedZ = -838.5f,  ShiftX = -4.50f, ShiftZ = -1.50f },
+            new ShiftSpec { Label = "Loc: Barker's (E)",   HierarchyPath = "World/Signs/Loc: Barker's",                               ExpectedX = 18456.7f, ExpectedZ = 160.5f,   ShiftX = 2.84f,  ShiftZ = 3.42f },
             new ShiftSpec { Label = "Loc: Barker's (W)",   HierarchyPath = "World/Signs/Loc: Barker's",                               ExpectedX = 17793.5f, ExpectedZ = 1187.6f,  ShiftX = -4.45f, ShiftZ = -0.17f },
             new ShiftSpec { Label = "Loc: Wilmot (W)",     HierarchyPath = "World/Signs/Loc: Wilmot",                                 ExpectedX = 16376.9f, ExpectedZ = 2296.2f,  ShiftX = -0.17f, ShiftZ = -4.45f },
 
@@ -68,8 +71,8 @@ namespace SylvaWhittierDualMainline
             // track's signals stand strictly beside the track they govern (symmetric 2+2 at intermediates).
             new ShiftSpec { Label = "CTC SY-W EB",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/SY-W/SY-W EB",        ExpectedX = 24336.4f, ExpectedZ = -922.7f,  ShiftX =  6.99f, ShiftZ =  6.39f },
             new ShiftSpec { Label = "CTC CW-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-E/CW-E Enter",     ExpectedX = 21001.4f, ExpectedZ = -1343.6f, ShiftX = -5.32f, ShiftZ = -4.71f },
-            new ShiftSpec { Label = "CTC CW-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-W/CW-W Enter",     ExpectedX = 20712.1f, ExpectedZ = -841.0f,  ShiftX =  6.95f, ShiftZ =  1.55f },
-            new ShiftSpec { Label = "CTC CW-BC E",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-BC/CW-BC E",       ExpectedX = 19436.0f, ExpectedZ = -440.0f,  ShiftX =  8.24f, ShiftZ =  4.27f },
+            new ShiftSpec { Label = "CTC CW-BC W",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/CW-BC/CW-BC W",       ExpectedX = 19437.1f, ExpectedZ = -434.1f,  ShiftX =  4.40f, ShiftZ = -8.13f },
+            new ShiftSpec { Label = "CTC BC-E Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-E/BC-E Enter",     ExpectedX = 18260.6f, ExpectedZ = 354.5f,   ShiftX = -6.17f, ShiftZ = -3.41f },
             new ShiftSpec { Label = "CTC BC-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-W/BC-W Enter",     ExpectedX = 17793.8f, ExpectedZ = 1182.4f,  ShiftX =  7.08f, ShiftZ =  0.62f },
             new ShiftSpec { Label = "CTC BC-TV E",    HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/BC-TV/BC-TV E",       ExpectedX = 17664.3f, ExpectedZ = 2327.0f,  ShiftX = -0.45f, ShiftZ =  9.57f },
             new ShiftSpec { Label = "CTC TV-W Enter", HierarchyPath = "CTC/TV-BC-CW-DB-SY Module/TV-W/TV-W Enter",     ExpectedX = 15142.0f, ExpectedZ = 3004.0f,  ShiftX =  7.10f, ShiftZ = -0.12f },
@@ -89,7 +92,7 @@ namespace SylvaWhittierDualMainline
                 SourcePath = "World/Roads Barkers/Crossing Unprotected/Crossing Pad",
                 MarkerId = "swdm-crossing-barkers",
                 SegmentId = "jamesplotts/swdm/s5-26-w",
-                DistanceFromA = 94.10f,
+                DistanceFromA = 78.52f,
             },
             new CrossingPadSpec
             {

@@ -4,7 +4,7 @@
   "name": "Sylva/Whittier Dual Mainline",
   "author": "jamesplotts",
   "url": "https://github.com/jamesplotts/sylvawhittierdualmainline",
-  "description": "Adds a staged dual-mainline expansion between Sylva and East Whittier Yard, built section by section as MOW track construction milestones. Stage 1 doubles the line between Sylva Depot and the Paperboard throat with a parallel wooden bridge.",
+  "description": "Adds an 8.2-mile staged dual-mainline second track between Sylva Paperboard and East Whittier Yard / Interchange across 7 sequential MoW Track Construction Milestones plus 2 regional Track 2 ABS/CTC Signal Delivery Milestones (all auto-enabled in Sandbox).",
   "assemblies": ["SylvaWhittierDualMainline.dll"],
   "dependencies": {
     "required": [

@@ -1,17 +1,19 @@
 # Sylva/Whittier Dual Mainline
 
-A staged track and milestone mod for Railroader 0.6 (Maintenance of Way) that adds a second mainline track between **Sylva** and **East Whittier Yard / Interchange**, divided into sequential **Track Construction Milestones** separated by existing sidings.
+![Twin Cowee Bridges and Tunnels](docs/cowee-twin-tunnels.jpg)
 
-Each stage must be constructed by the player with a Maintenance of Way (MoW) work train and materials (ballast, ties, rail, and bridge materials where applicable) before the next stage unlocks. Starting from the adjacent siding lets your MoW train build outward without backing up mainline traffic.
+A staged track and milestone mod for Railroader 0.6 (Maintenance of Way) that adds a continuous second mainline track between **Sylva Paperboard** and **East Whittier Yard / Interchange**, divided into **7 sequential Track Construction Milestones** separated by existing sidings plus **2 regional Signal Delivery Milestones**.
 
-In **Sandbox mode**, all dual-mainline stages are enabled automatically.
+Each track stage must be constructed by the player with a Maintenance of Way (MoW) work train and materials (ballast, ties, rail, wooden bridge materials, and tunnel explosives/portals where applicable) before the next stage unlocks. Starting from the adjacent siding lets your MoW train build outward without backing up mainline traffic.
+
+In **Sandbox mode**, all dual-mainline track and signal milestones are enabled automatically.
 
 ## Stages
 
-### Stage 1 — Sylva Depot to Paperboard (~0.24 mi / 385 m)
+### Stage 1 — Sylva Depot to Paperboard (~0.24 mi / 397 m)
 - **Prerequisite:** *East to Dillsboro & Sylva* (`s1`)
 - **Survey / Start Cost:** $250
-- **Layout:** Extends straight east from the east end of Sylva Depot's south siding (`No9a`), crosses Scott's Creek on a **new 46.3 m parallel wooden bridge** (requiring bridge beams/wood and abutments), runs 4.45 m south of the existing mainline (`S377`), and ties back in on the curve west of the Sylva wye (`N1oo`), clear of the road crossing.
+- **Layout:** Extends straight east from the east end of Sylva Depot's south siding (`No9a`), crosses Scott's Creek on a **new 58.3 m parallel wooden bridge** (requiring bridge beams/wood and abutments), runs 4.45 m south of the existing mainline (`S377`), and ties back in on the curve west of the Sylva wye (`N1oo`), clear of the road crossing.
 - **Operations:** Keeps the existing Sylva Depot east turnout (`Sqq3`) as a west-end crossover and stays completely clear of Sylva Coal & Lumber (`Sve0`) and the **Sylva Paperboard Tie-In** (`sylvatie`) mod on the north side of the main. Park your MoW train on the Sylva Depot south siding to build east off the active mainline.
 
 ### Stage 2 — Sylva Depot to Dillsboro (~1.28 mi / 2,063 m)
@@ -44,13 +46,19 @@ In **Sandbox mode**, all dual-mainline stages are enabled automatically.
 - **Layout:** Leaves Barkers Creek Passing Siding's southwest track (`N97g`), runs 4.45 m south/southwest of the mainline along the river valley (100% clear of the Tuckasegee River, Wilmot Station, and Sley Mica & Schist on the northeast side; all mainline curves `R ≥ 184 m`), adds a **60 m backing crossover into `N4a4`** (58 m east of `N28g`) so trains on the south track can back west straight into Sley Mica & Schist (`S92v`), and ties directly into Wilmot Passing Siding's southwest track (`Nwrb`).
 - **Operations:** Zero existing segments split; keeps `Sn4t` (`N97g` ↔ `N8ua`), `s6-schist-xo` (`N4a4`), and `Soe2` (`Nwrb` ↔ `Nfif`) as crossovers, letting MoW trains build from either Barkers Creek Siding or Wilmot Siding off the active mainline.
 
-### Stage 7 — Wilmot to East Whittier (~1.49 mi / 2,397 m — Final Stage)
+### Stage 7 — Wilmot to East Whittier (~1.62 mi / 2,610 m — Final Stage)
 - **Prerequisite:** *Dual Mainline 6: Barkers Creek to Wilmot* (`swdm-stage6`)
 - **Survey / Start Cost:** $500
-- **Layout:** Leaves Wilmot Passing Siding's southwest track (`Nss8`) straight onto a 4.45 m south/southwest parallel track past `Nd8q`, runs along the south side of the river valley completely clear of the Tuckasegee River (on the northeast side), the south highway (`road ≥ 4.0 m`), and **BMR East Whittier Yard**'s north drill track (`Ssc50hzl6`, `≥ 10.9 m` clear), and converges smoothly over 80 m (`R = 268 m`) into existing node `Ntky0wvtf` at the East Whittier Yard / Interchange east approach.
-- **Operations:** Zero existing segments split; keeps `S7so` (`Nss8` ↔ `Nd8q`) as the Wilmot West crossover while Wilmot's northeast passing siding (`Nhes` ↔ `Ntky0pl67`) stays free for MoW staging. Works identically on vanilla East Whittier Yard and with `bmr-east-whittier-yard` installed.
+- **Layout:** Leaves Wilmot Passing Siding's southwest track (`Stky0uaua`, `s7-east-sw`) onto a 4.45 m south/southwest parallel track past `Nd8q`, runs along the south side of the river valley completely clear of the Tuckasegee River, parallel highways, and **BMR East Whittier Yard**'s north drill track, and ties straight into **`Ntky0mkx8`** right alongside East Whittier Yard / Interchange's parallel yard tracks (keeping `Stky05gr6` as a built-in yard crossover).
+- **Operations:** Keeps `S7so` (`Nss8` ↔ `Nd8q`) as the Wilmot West crossover while Wilmot's northeast passing siding stays free for MoW staging. Works seamlessly on both vanilla East Whittier Yard and `bmr-east-whittier-yard`.
 
-Total across all 7 stages: **~8.10 miles (13,030 m)** of new second mainline track from Sylva Paperboard to East Whittier Yard / Interchange.
+## Signal Milestones & Features
+- **Dual Mainline Signals: Sylva to Wilmot** (`swdm-sig-tv-sy`, $4,500): Requires Stage 6 + base *Signals: Thomas Valley to Sylva*; deliver **4× `XM*` boxcars of Signal Parts** to Wilmot Signal Staging to activate full Track 2 ABS/CTC semaphore signals across Stages 2–6 (plus the conditional Dillsboro through-track).
+- **Dual Mainline Signals: Wilmot to East Whittier** (`swdm-sig-tv-wh`, $2,000): Requires Stage 7 + base *Signals: Whittier to Bryson*; deliver **2× `XM*` boxcars of Signal Parts** to Wilmot Signal Staging to activate Track 2 ABS/CTC semaphore signals across Stage 7.
+- **Automatic Dillsboro Through-Track:** When Stages 3 & 4 are active and Dillsboro Yard, Dillsboro Engine Service, and `DillsboroSanity` are all off (e.g., fresh Sandbox), a smooth 924 m north-side connecting track automatically bridges Dillsboro — and hides automatically the moment any of those expansions is enabled.
+- **Full Scene & Mod Compatibility:** Automatically relocates fouling lineside signs, whistle posts, mileposts, CTC masts (symmetric 2+2 layout), overpass abutments, and grade crossing pads/whistle triggers; shifts parallel roads & Scott's Creek clear of Track 2; and works cleanly alongside `SylvaTie`, `CaptiveScottTie`, `DillsboroSanity`, and `bmr-east-whittier-yard`.
+
+Total across all 7 stages: **~8.2 miles (~13.2 km)** of new second mainline track from Sylva Paperboard to East Whittier Yard / Interchange.
 
 ## Installation
 

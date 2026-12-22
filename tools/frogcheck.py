@@ -52,7 +52,7 @@ def main():
         "Nocr", "Nj2f", "Nldf", "Navi", "Nrji", "Nscu",
         "Nahq", "Njl4", "Nmt7", "Ntky0olv6",
         "Nhnf", "N4jx", "N5ur", "N6cv",
-        "N9rz", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
+        "N9rz", "Nxvg", "N3d7", "Nl0e", "Nnns", "Nson", "Nn83",
         "N97g", "N8ua", "N4a4", "Nwrb", "Nfif",
         "Nss8", "Nd8q", "Ntky0wvtf", "Ntky0qmh8", "Njk9", "Ntky0mkx8",
     }
@@ -88,8 +88,8 @@ def main():
         (P + "s4-east-sw", P + "sjkz-west", P + "s4-east"),
         (P + "s4-n4jx", P + "dills-08", P + "s4-east"),
         ("N5ur", "Ssua", P + "s4-west"),
-        # Stage 5 (West Dillsboro -> SW Cowee Bridge & Tunnel -> Diamond @ Ntky0wv29 -> Cowee West XO -> Barkers Creek)
-        ("N9rz", "Skm6", P + "s5-east"),
+        # Stage 5 (West Dillsboro SW -> South Cowee Bridge & Tunnel -> Diamond @ Ntky0wv29 -> Cowee West XO -> Barkers Creek)
+        ("Nxvg", "Sj2c", P + "s5-east"),
         ("N9s8", "S3wp", P + "s5-cowee-xo"),
         (P + "s5-cowee-xo-ne", P + "s5-09", P + "s5-cowee-xo"),
         (P + "s5-bc-xo-sw", "Sgtv", P + "s5-bc-xo"),

@@ -316,17 +316,17 @@ def build_stage4():
 
 def build_stage5():
     """
-    Stage 5: West Dillsboro to Barkers Creek (~3,124 m / 1.94 mi, Cowee Bridge & Cowee Tunnel).
-    - Leaves West Dillsboro Passing Siding's NE track (N9rz, deg 2 -> 3), keeping Skm6
-      (N9rz <-> N3d7) as a built-in east crossover.
-    - Runs 4.45 m NE of the mainline across a new 60.0 m parallel wooden Cowee Bridge
-      (flags=2), widens smoothly to 8.0 m NE through a new 268.9 m parallel Cowee Tunnel
-      bore (flags=8 -> requires blasting/explosives & portals!) so the twin portals have
-      clean rock separation, tapers smoothly back to 4.45 m NE, clears Barkers Creek
-      Pulpwood Spur (SW side), crosses a new 35.4 m parallel wooden bridge beside S2aq
-      (flags=2), and ties straight into Barkers Creek Passing Siding's NE track (Nson,
-      deg 2 -> 3), keeping Sv8d (Nson <-> Nn83) as a built-in west crossover.
-    - Zero existing segments split in Stage 5!
+    Stage 5: West Dillsboro to Barkers Creek (~3,220 m / 2.00 mi, South Cowee Bridge & South Cowee Tunnel).
+    - Leaves West Dillsboro Passing Siding's SW track (Nxvg, deg 2 -> 3) DEAD STRAIGHT along 349.8 deg,
+      keeping Sj2c (Nxvg <-> N3d7) as a single clean built-in east crossover while Track 1 runs straight
+      through N9rz -> Skm6 -> N3d7 (zero X crossing, zero base segments split!).
+    - Crosses Tuckasegee River on a 96.7 m wooden South Cowee Bridge (flags=2, ~55 m SW of base Cowee
+      Bridge), bores a 304.5 m South Cowee Tunnel (flags=8 -> requires blasting/explosives & portals!)
+      72 m SW of Nfgs / 54 m SW of Nder (completely clear of base TunnelRockForm +-21.7 m rock collars),
+      crosses Track 1 at a 16.3-deg steel diamond at Ntky0wv29 (zero single-track section) with a 60.4 m
+      mainline crossover (s5-cowee-xo) at N9s8, then runs 4.45 m NE along the river valley past Barkers
+      Creek Pulpwood Spur (with a 55 m backing crossover), crosses a 35.4 m parallel wooden bridge
+      beside S2aq (flags=2), and ties into Barkers Creek Passing Siding's NE track (Nson, deg 2 -> 3).
     """
     grp = PREFIX + "stage5"
 
@@ -336,15 +336,23 @@ def build_stage5():
         "N9ph", "N2vz", "Nosq", "Nhfo", "Njdo", "Ntq5", "Noms", "Nstz",
         "N2hd", "Nuj8", "N3z0", "Nl0e", "Nnns", "Nbfe", "Nxub", "N2vn", "Nn83",
     ]
-    # East half (Cowee): stays on the SW (INSIDE of the curve) straight off N9rz, crosses
-    # Tuckasegee River on a 96.7 m wooden bridge ~55 m SW of base Cowee Bridge, bores a
-    # 304.5 m South Cowee Tunnel (flags=8) 72 m SW of Nfgs / 54 m SW of Nder (completely
-    # clear of base TunnelRockForm ±21.7 m rock collars so both portals get 100% native
-    # punched terrain holes!), then crosses Track 1 at a 16.3-deg steel diamond at Ntky0wv29
-    # (zero single-track section, zero base segments split!) onto the NE river-valley track,
-    # with a 60.4 m mainline crossover (s5-cowee-xo) at N9s8 right west of the diamond.
+    # East half (Cowee): continues DEAD STRAIGHT off West Dillsboro's SW track (Nxvg, 349.8 deg)
+    # on the SW (inside) of the curve, keeping Sj2c (Nxvg <-> N3d7) as a clean single crossover
+    # while Track 1 continues straight along Skm6 (N9rz -> N3d7). Crosses Tuckasegee River on a
+    # 96.7 m wooden bridge ~55 m SW of base Cowee Bridge, bores a 304.5 m South Cowee Tunnel
+    # (flags=8) 72 m SW of Nfgs / 54 m SW of Nder (completely clear of base TunnelRockForm +-21.7 m
+    # rock collars so both portals get 100% native punched terrain holes!), then crosses Track 1 at
+    # a 16.3-deg steel diamond at Ntky0wv29 onto the NE river-valley track, with a 60.4 m mainline
+    # crossover (s5-cowee-xo) at N9s8 right west of the diamond.
     nodes = {}
-    n_sw01 = node_obj([20714.0, 602.00, -858.0], 342.0, 0.0)
+    nx = N["Nxvg"]["position"]
+    nx_wb_yaw = (N["Nxvg"]["rotation"][1] + 180.0) % 360.0  # 349.8241 deg (dead straight WB)
+    nx_wb_rad = math.radians(nx_wb_yaw)
+    n_sw01 = node_obj(
+        [nx[0] + math.sin(nx_wb_rad) * 68.3, 602.00, nx[2] + math.cos(nx_wb_rad) * 68.3],
+        nx_wb_yaw,
+        0.0,
+    )
     n_bre  = node_obj([20676.0, 602.28, -762.0], 322.0, 0.0)
     n_tune = node_obj([20599.0, 602.28, -684.5], 300.0, 0.0)
     r_e = math.radians(300.0)
@@ -407,7 +415,7 @@ def build_stage5():
         "Sgtv": {"a": PREFIX + "s5-bc-xo-sw", "b": "Nl0e", "groupId": "s1"},
         PREFIX + "sgtv-west": {"a": "Nnns", "b": PREFIX + "s5-bc-xo-sw", "groupId": "s1"},
         # SW Cowee Bridge & South Cowee Tunnel -> 16.3-deg Diamond at Ntky0wv29 -> NE river-valley track
-        PREFIX + "s5-east":         {"a": "N9rz",               "b": PREFIX + "s5-sw-01",   "groupId": grp},
+        PREFIX + "s5-east":         {"a": "Nxvg",               "b": PREFIX + "s5-sw-01",   "groupId": grp},
         PREFIX + "s5-01":           {"a": PREFIX + "s5-sw-01",  "b": PREFIX + "s5-sw-bre",  "groupId": grp},
         PREFIX + "s5-cowee-bridge": {"a": PREFIX + "s5-sw-bre", "b": PREFIX + "s5-sw-brw",  "groupId": grp, "flags": 2},
         PREFIX + "s5-04":           {"a": PREFIX + "s5-sw-brw", "b": PREFIX + "s5-sw-tune", "groupId": grp},

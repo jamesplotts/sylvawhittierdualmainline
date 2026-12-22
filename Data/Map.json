@@ -494,13 +494,13 @@
       },
       "jamesplotts/swdm/s5-sw-01": {
         "position": [
-          20714.0,
+          20713.2205,
           602.0,
-          -858.0
+          -858.4354
         ],
         "rotation": [
           0.0,
-          342.0,
+          349.8241,
           0.0
         ]
       },
@@ -1668,7 +1668,7 @@
         "groupId": "s1"
       },
       "jamesplotts/swdm/s5-east": {
-        "a": "N9rz",
+        "a": "Nxvg",
         "b": "jamesplotts/swdm/s5-sw-01",
         "groupId": "jamesplotts/swdm/stage5"
       },

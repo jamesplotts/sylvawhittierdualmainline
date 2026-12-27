@@ -70,6 +70,10 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.14.3 (2026-12-27)
+- **Fixed uncarved earth/rock lump in Scott's Creek at Dillsboro East (`tools/design.py`, `Data/Map.json`):**
+  - Widened `db-scotts-creek` point `vv` from `8.77 m` to `20.0 m` (matching `vj = 21.0 m` and `wh = 27.7 m`) and lowered its elevation `0.31 m` (`600.99 → 600.68`, smoothly between `vj = 600.94` and `wh = 600.27`). Because `RiverPath` carves terrain using flat-bottom radius `(width - 10) / 2`, the old `8.77 m` width had a negative carved radius (`-0.61 m`), leaving an uncarved mound in mid-channel after shifting the creek SE.
+
 ### 0.14.2 (2026-12-27)
 - **Shifted Scott's Creek clear of Stage 2's embankment at Dillsboro East (`tools/design.py`, `Data/Map.json`):**
   - Shifted `db-scotts-creek` spline control points `vv` (`+9.2 m E, -7.7 m N`, ~`12.0 m` SE) and `wh` (`+3.1 m E, -2.6 m N`, ~`4.0 m` SE) where Stage 2 (`s2-12` / `s2-west`) ties into the Dillsboro siding (`s2-navi` / `s2-west-sw`).

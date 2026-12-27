@@ -649,6 +649,8 @@ def build_road_adjustments():
             lp = list(pt["position"])
             dx, dz = spec[0], spec[1]
             lp[0] = round(lp[0] + dx, 4)
+            if len(spec) >= 4 and spec[3] is not None:
+                lp[1] = round(lp[1] + spec[3], 4)
             lp[2] = round(lp[2] + dz, 4)
             entry = {"position": lp}
             if len(spec) >= 3 and spec[2] is not None:
@@ -661,8 +663,10 @@ def build_road_adjustments():
         "kr": (0.0, -10.0, 12.0),
         "kl": (0.0, -14.0, 13.0),
         "kf": (0.0, -4.0, 11.3),
-        # Stage 2 Dillsboro East (s2-12 / s2-west): shift creek SE clear of Track 2 embankment
-        "vv": (9.2, -7.7),
+        # Stage 2 Dillsboro East (s2-12 / s2-west): shift creek SE clear of Track 2 embankment,
+        # widen vv (8.77 -> 20.0 m; RiverPath carves bed radius (width - 10)/2, so < 10 m left
+        # an uncarved lump of earth/rocks in mid-channel), and smooth vv's elevation between vj & wh.
+        "vv": (9.2, -7.7, 20.0, -0.31),
         "wh": (3.1, -2.6),
     })
     shift_pts("sy-mill-st", {

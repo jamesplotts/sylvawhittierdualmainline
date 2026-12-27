@@ -70,6 +70,11 @@ Safe to add to both new and existing Career saves (Stage 1 appears under **Compa
 
 ## Changelog
 
+### 0.14.2 (2026-12-27)
+- **Shifted Scott's Creek clear of Stage 2's embankment at Dillsboro East (`tools/design.py`, `Data/Map.json`):**
+  - Shifted `db-scotts-creek` spline control points `vv` (`+9.2 m E, -7.7 m N`, ~`12.0 m` SE) and `wh` (`+3.1 m E, -2.6 m N`, ~`4.0 m` SE) where Stage 2 (`s2-12` / `s2-west`) ties into the Dillsboro siding (`s2-navi` / `s2-west-sw`).
+  - Increases Track 2 clearance from `7.03 m` centerline / `+1.02 m` water's edge to `>= 19.52 m` centerline / `>= +10.87 m` water's edge so Track 2's embankment no longer fills the riverbed.
+
 ### 0.14.1 (2026-12-22)
 - **Full grade-crossing `Crossing Pad` audit & fixes (`SceneryAdjuster.cs`, `ModCompatPatch.cs`):**
   - Added conditional native `7.0 m` **`SWDM_CrossingPad_ScottTie`** (`TrackCurveMeshBuilder` + `TrackMarker(Crossing)`) on Stage 2 Track 2 (`jamesplotts/swdm/s2-06` @ `138.54 m`) whenever **Captive Scott Tie Service** (`jamesplotts/cst/plant-road`) is installed, so both tracks at Scott Tie Plant have crossing track sections and AI whistle triggers.

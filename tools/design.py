@@ -629,9 +629,11 @@ def build_stage7():
 def build_road_adjustments():
     """
     Shift splines that would otherwise overlap Track 2 or get blocked by Track 2's embankment:
-    - `db-scotts-creek` (Stage 1 Sylva): shifts `ld`, `kr`, `kl`, `kf` south and normalizes `kl`
-      width (28 -> 13 m) so Scott's Creek flows cleanly under both `Srrh` and `s1-bridge` without
-      being dammed by `s1-mid`'s earth embankment.
+    - `db-scotts-creek` (Stage 1 Sylva & Stage 2 Dillsboro East): shifts `ld`, `kr`, `kl`, `kf` south
+      and normalizes `kl` width (28 -> 13 m) so Scott's Creek flows cleanly under both `Srrh` and
+      `s1-bridge` without being dammed by `s1-mid`'s earth embankment; shifts `vv` and `wh` SE so
+      Scott's Creek clears Stage 2's embankment (`s2-12` / `s2-west` at Dillsboro East) by >= +10.8 m
+      water's edge (>= 19.5 m centerline).
     - `sy-mill-st` (Stage 2 East): shifts `g`, `j`, `n` south (>= 11.7 m clear).
     - `sy-w-main-st-hwy` (Stage 2 Scott Tie & valley): shifts `fo`..`qs` south (>= 9.3 m clear).
     - `wm-wilmont-rds` (Stage 6 Wilmot): shifts `e`, `i`, `n`, `r` south (>= 16.2 m clear).
@@ -659,6 +661,9 @@ def build_road_adjustments():
         "kr": (0.0, -10.0, 12.0),
         "kl": (0.0, -14.0, 13.0),
         "kf": (0.0, -4.0, 11.3),
+        # Stage 2 Dillsboro East (s2-12 / s2-west): shift creek SE clear of Track 2 embankment
+        "vv": (9.2, -7.7),
+        "wh": (3.1, -2.6),
     })
     shift_pts("sy-mill-st", {
         "g": (0.0, -6.5),
